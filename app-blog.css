@@ -821,3 +821,7 @@ a {
 .cover--stitch {
     background: linear-gradient(150deg, #d8b4fe 0%, #a855f7 50%, #7c3aed 100%);
 }
+
+.cover--swipe {
+    background: linear-gradient(150deg, #93c5fd 0%, #2563eb 55%, #0891b2 100%);
+}

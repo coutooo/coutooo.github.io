@@ -11,6 +11,14 @@
             --accent: #2563eb;
             --accent-gradient: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
         }
+        .blog-section { margin-top: 64px; }
+        .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+        .blog-card { display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: var(--radius-md); background: var(--bg-card); border: 1px solid var(--border); color: var(--text-primary); text-decoration: none; transition: transform .2s, background .2s; }
+        .blog-card:hover { transform: translateY(-3px); background: var(--bg-card-hover); }
+        .blog-card span { font-size: 2rem; }
+        .blog-card strong { font-size: 1.05rem; line-height: 1.35; }
+        .blog-section-more { text-align: center; margin-top: 18px; }
+        .blog-section-more a { color: var(--accent); font-weight: 600; text-decoration: none; }
     </style>
 </head>
 <body>
@@ -77,8 +85,19 @@
             </div>
         </section>
 
+        <section class="blog-section">
+            <h2 class="section-title">From the blog</h2>
+            <div class="blog-grid">
+                <a class="blog-card" href="swipeclean/blog/iphone-storage-full-after-deleting-photos.html"><span aria-hidden="true">💾</span><strong>iPhone storage still full after deleting photos? 6 fixes</strong></a>
+                <a class="blog-card" href="swipeclean/blog/delete-photos-from-iphone-keep-in-icloud.html"><span aria-hidden="true">☁️</span><strong>Can you delete photos from your iPhone but keep them in iCloud?</strong></a>
+                <a class="blog-card" href="swipeclean/blog/how-to-delete-screenshots-iphone.html"><span aria-hidden="true">🧹</span><strong>How to delete all your screenshots on iPhone</strong></a>
+            </div>
+            <p class="blog-section-more"><a href="swipeclean/blog/">All guides →</a></p>
+        </section>
+
         <footer class="app-footer">
             <div class="footer-links">
+                <a href="swipeclean/blog/">Blog</a>
                 <a href="policy.html">Privacy Policy</a>
                 <a href="support.html">Support</a>
                 <a href="index.html">Portfolio</a>

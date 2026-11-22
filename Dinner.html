@@ -4,1748 +4,548 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dinner – Swipe to Decide Where to Eat</title>
+    <title>Dinner: Where to Eat? Swipe Restaurants Together | iPhone App</title>
     <meta name="description"
-        content="Dinner ends the 'where should we eat?' debate. Swipe through nearby restaurants alone or with friends, filter by rating, price and cuisine, and match on the place everyone wants." />
-    <meta property="og:title" content="Dinner – Swipe to Decide Where to Eat" />
-    <meta property="og:description"
-        content="Swipe through nearby restaurants with friends. When everyone swipes right, dinner is decided." />
-    <meta property="og:image" content="https://coutooo.github.io/public/Dinner/red_logo.png" />
+        content="Stop arguing about where to eat. Dinner shows restaurants near you one card at a time: swipe alone, with your partner or a group of up to 12, and match on the place you all like. Free, no sign-up." />
+    <link rel="canonical" href="https://coutooo.github.io/Dinner.html" />
+    <meta name="apple-itunes-app" content="app-id=6761313943" />
+    <meta name="theme-color" content="#f4f4f5" />
+
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dinner" />
+    <meta property="og:title" content="Dinner: stop arguing about where to eat" />
+    <meta property="og:description"
+        content="Swipe nearby restaurants alone, with your partner or the whole group. When you all like the same place, it's a match." />
+    <meta property="og:url" content="https://coutooo.github.io/Dinner.html" />
+    <meta property="og:image" content="https://coutooo.github.io/dinner/img/og-dinner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dinner: stop arguing about where to eat" />
+    <meta name="twitter:description"
+        content="Swipe nearby restaurants together and match on the place you all like." />
+    <meta name="twitter:image" content="https://coutooo.github.io/dinner/img/og-dinner.jpg" />
+
     <link rel="icon" href="public/Dinner/red_logo.png" />
+    <link rel="apple-touch-icon" href="public/Dinner/red_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet" />
+    <link rel="preload" as="image" href="dinner/img/screen-deck.webp" type="image/webp" />
+
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "MobileApplication",
         "name": "Dinner: where to eat",
+        "description": "Swipe restaurants near you alone, with your partner or a group, and match on the place you all like.",
         "operatingSystem": "iOS",
         "applicationCategory": "LifestyleApplication",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-        "url": "https://apps.apple.com/pt/app/dinner-swipe-to-eat/id6761313943"
+        "url": "https://apps.apple.com/pt/app/dinner-swipe-to-eat/id6761313943",
+        "image": "https://coutooo.github.io/dinner/img/og-dinner.jpg",
+        "screenshot": [
+            "https://coutooo.github.io/dinner/img/screen-deck.webp",
+            "https://coutooo.github.io/dinner/img/screen-match.webp",
+            "https://coutooo.github.io/dinner/img/screen-group.webp"
+        ],
+        "author": { "@type": "Person", "name": "Manuel Couto", "url": "https://coutooo.github.io/" }
     }
     </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "Is Dinner free?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes. Dinner is free to download and gives you a free deck of restaurants every day. Dinner Premium adds unlimited decks, no ads and a wider search area." }
+            },
+            {
+                "@type": "Question",
+                "name": "Do I need an account?",
+                "acceptedAnswer": { "@type": "Answer", "text": "No. Open the app and start swiping. Friends join your table with a code or by scanning a QR code, without signing up." }
+            },
+            {
+                "@type": "Question",
+                "name": "How many people can swipe together?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Two in Duo mode and up to 12 in Group mode. Everyone swipes on their own phone, and the place most of you like wins." }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I search for a specific dish?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes. Type any dish or cuisine in the Cuisine filter, like francesinha, ramen or brunch, or pick one of the usual cuisines." }
+            },
+            {
+                "@type": "Question",
+                "name": "Where does the restaurant information come from?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Photos, ratings, opening hours and directions come from Google Maps, plus ratings from people who ate there with Dinner." }
+            },
+            {
+                "@type": "Question",
+                "name": "Does Dinner work in my city?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Dinner works wherever Google Maps lists restaurants, so in almost any city in the world." }
+            }
+        ]
+    }
+    </script>
+
     <style>
-        /* ============================================================
-           DINNER – LANDING PAGE
-           ============================================================ */
-
         :root {
-            --bg: #fdf6ee;
-            --bg-alt: #fbeadb;
-            --text-dark: #1c1210;
-            --text-muted: #77655d;
-            --accent: #e8473b;
-            --accent-deep: #c2321f;
-            --accent-soft: #fde2d6;
-            --green: #16a34a;
-            --card-dark: #1f1512;
-            --radius: 24px;
+            --bg: #f4f4f5;
+            --surface: #ffffff;
+            --ink: #1c1c1e;
+            --body: #3a3a3e;
+            --muted: #6c6c70;
+            --line: #e6e6e9;
+            --heart: #f2513e;
+            --radius: 22px;
             --radius-lg: 32px;
-            --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --wrap: 1140px;
+            --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
             font-family: var(--font);
             background: var(--bg);
-            color: var(--text-dark);
+            color: var(--body);
             line-height: 1.6;
-            overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
+        img { max-width: 100%; height: auto; display: block; }
+        a { color: inherit; text-decoration: none; }
+        .wrap { width: min(var(--wrap), 100% - 40px); margin: 0 auto; }
 
-        img {
-            display: block;
-        }
-
-        /* --- Nav ----------------------------------------------- */
+        /* --- Nav --------------------------------------------------- */
         .nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 14px 40px;
-            background: rgba(253, 246, 238, 0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(28, 18, 16, 0.06);
+            position: sticky; top: 0; z-index: 20;
+            background: rgba(244, 244, 245, 0.82);
+            backdrop-filter: saturate(160%) blur(14px);
+            -webkit-backdrop-filter: saturate(160%) blur(14px);
+            border-bottom: 1px solid transparent;
         }
+        .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; color: var(--ink); }
+        .brand img { width: 34px; height: 34px; border-radius: 9px; }
+        .nav-links { display: flex; align-items: center; gap: 28px; font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+        .nav-links a:hover { color: var(--ink); }
+        .nav-cta { background: var(--ink); color: #fff !important; padding: 10px 18px; border-radius: 999px; font-weight: 600; }
 
-        .nav-brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: var(--text-dark);
-            font-weight: 800;
-            font-size: 1.1rem;
-            letter-spacing: -0.02em;
+        /* --- Buttons ----------------------------------------------- */
+        .store {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: var(--ink); color: #fff; padding: 12px 22px 12px 18px;
+            border-radius: 14px; transition: transform .15s ease;
         }
+        .store:hover { transform: translateY(-1px); }
+        .store svg { width: 22px; height: 26px; }
+        .store small { display: block; font-size: 0.68rem; line-height: 1.1; opacity: .85; }
+        .store strong { display: block; font-size: 1.12rem; line-height: 1.15; font-weight: 600; }
+        .ghost { font-weight: 600; color: var(--ink); padding: 12px 6px; }
+        .ghost:hover { text-decoration: underline; }
 
-        .nav-logo {
-            width: 42px;
-            height: 42px;
-            border-radius: 11px;
-            object-fit: cover;
+        /* --- Hero -------------------------------------------------- */
+        .hero { padding: 56px 0 40px; overflow: hidden; }
+        .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+        .pill {
+            display: inline-flex; gap: 8px; align-items: center;
+            background: var(--surface); border: 1px solid var(--line);
+            padding: 7px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; color: var(--ink);
         }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-        }
-
-        .nav-links a {
-            color: var(--text-dark);
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 500;
-            transition: opacity 0.2s;
-        }
-
-        .nav-links a:hover {
-            opacity: 0.7;
-        }
-
-        .nav-cta {
-            background: var(--text-dark) !important;
-            color: #fff !important;
-            padding: 10px 22px;
-            border-radius: 50px;
-            font-weight: 600 !important;
-            transition: transform 0.2s, box-shadow 0.2s !important;
-        }
-
-        .nav-cta:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-            opacity: 1 !important;
-        }
-
-        /* --- Wrapper ------------------------------------------ */
-        .wrapper {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 40px;
-        }
-
-        /* --- Hero ---------------------------------------------- */
-        .hero {
-            padding: 64px 0 40px;
-        }
-
-        .hero-content {
-            display: flex;
-            align-items: center;
-            gap: 56px;
-        }
-
-        .hero-left {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .hero-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: #fff;
-            border: 1px solid rgba(28, 18, 16, 0.08);
-            padding: 6px 14px 6px 8px;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 24px;
-        }
-
-        .hero-pill-stars {
-            background: var(--accent-soft);
-            color: var(--accent-deep);
-            padding: 2px 10px;
-            border-radius: 50px;
-            letter-spacing: 1px;
-            font-size: 0.8rem;
-        }
-
         .hero-title {
-            font-size: clamp(2.8rem, 6vw, 4.4rem);
-            font-weight: 900;
-            line-height: 1.03;
-            letter-spacing: -0.035em;
-            margin-bottom: 24px;
-        }
-
-        .hero-title em {
-            font-style: normal;
-            color: var(--accent);
-        }
-
-        .hero-desc {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            max-width: 480px;
-            margin-bottom: 36px;
-            line-height: 1.7;
-        }
-
-        .hero-actions {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        .hero-note {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        .hero-right {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 16px;
-            padding: 40px 24px 28px;
-            border-radius: var(--radius-lg);
-            background:
-                radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.4), transparent 45%),
-                linear-gradient(155deg, #fb923c 0%, #ef4444 55%, #be123c 100%);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-hint {
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 0.02em;
-        }
-
-        /* --- Phone mockup -------------------------------------- */
-        .phone {
-            width: 300px;
-            height: 610px;
-            border-radius: 48px;
-            background: #111;
-            padding: 11px;
-            box-shadow: 0 30px 70px rgba(80, 10, 10, 0.4), inset 0 0 0 2px #333;
-            position: relative;
-            flex-shrink: 0;
-        }
-
-        .phone::before {
-            content: '';
-            position: absolute;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 90px;
-            height: 26px;
-            background: #111;
-            border-radius: 20px;
-            z-index: 5;
-        }
-
-        .screen {
-            width: 100%;
-            height: 100%;
-            border-radius: 38px;
-            background: var(--bg);
-            overflow: hidden;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .screen-head {
-            padding: 56px 20px 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .screen-head strong {
-            font-size: 1.2rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-        }
-
-        .screen-head small {
-            font-size: 0.72rem;
-            color: var(--text-muted);
-            display: block;
-            font-weight: 500;
-        }
-
-        .avatars {
-            display: flex;
-        }
-
-        .avatar {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            border: 2px solid var(--bg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.7rem;
-            font-weight: 700;
-            color: #fff;
-            margin-left: -8px;
-        }
-
-        .avatar:first-child {
-            margin-left: 0;
-        }
-
-        .av-1 {
-            background: #f97316;
-        }
-
-        .av-2 {
-            background: #8b5cf6;
-        }
-
-        .av-3 {
-            background: #0ea5e9;
-        }
-
-        .av-4 {
-            background: #16a34a;
-        }
-
-        /* --- Swipe deck ---------------------------------------- */
-        .deck {
-            position: relative;
-            flex: 1;
-            margin: 0 14px;
-        }
-
-        .r-card {
-            position: absolute;
-            inset: 0;
-            border-radius: 26px;
-            overflow: hidden;
-            background: #fff;
-            box-shadow: 0 12px 30px rgba(28, 18, 16, 0.14);
-            touch-action: none;
-            user-select: none;
-            -webkit-user-select: none;
-            transition: transform 0.35s ease, opacity 0.35s ease;
-            will-change: transform;
-        }
-
-        .r-card:nth-last-child(2) {
-            transform: scale(0.95) translateY(10px);
-        }
-
-        .r-card:nth-last-child(3) {
-            transform: scale(0.9) translateY(20px);
-        }
-
-        .r-card.is-top {
-            cursor: grab;
-        }
-
-        .r-card.is-dragging {
-            transition: none;
-            cursor: grabbing;
-        }
-
-        .r-photo {
-            height: 66%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 5.5rem;
-            position: relative;
-        }
-
-        .r-photo::after {
-            content: '';
-            position: absolute;
-            inset: auto 0 0 0;
-            height: 40%;
-            background: linear-gradient(transparent, rgba(0, 0, 0, 0.28));
-        }
-
-        .r-dots {
-            position: absolute;
-            top: 10px;
-            left: 12px;
-            right: 12px;
-            display: flex;
-            gap: 4px;
-        }
-
-        .r-dots span {
-            flex: 1;
-            height: 3px;
-            border-radius: 3px;
-            background: rgba(255, 255, 255, 0.45);
-        }
-
-        .r-dots span:first-child {
-            background: #fff;
-        }
-
-        .r-info {
-            padding: 14px 16px;
-        }
-
-        .r-name {
-            font-weight: 800;
-            font-size: 1.1rem;
-            letter-spacing: -0.01em;
-        }
-
-        .r-meta {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-
-        .r-tags {
-            display: flex;
-            gap: 6px;
-            margin-top: 10px;
-            flex-wrap: wrap;
-        }
-
-        .r-tag {
-            font-size: 0.7rem;
-            font-weight: 600;
-            padding: 3px 9px;
-            border-radius: 50px;
-            background: var(--bg-alt);
-        }
-
-        .r-tag--open {
-            background: #dcfce7;
-            color: #166534;
-        }
-
-        .stamp {
-            position: absolute;
-            top: 28px;
-            padding: 4px 12px;
-            border: 3px solid;
-            border-radius: 10px;
-            font-weight: 900;
-            font-size: 1.3rem;
-            letter-spacing: 0.06em;
-            opacity: 0;
-            z-index: 2;
-        }
-
-        .stamp--yes {
-            left: 18px;
-            color: var(--green);
-            transform: rotate(-14deg);
-        }
-
-        .stamp--no {
-            right: 18px;
-            color: var(--accent);
-            transform: rotate(14deg);
-        }
-
-        .deck-empty {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            gap: 12px;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            padding: 20px;
-        }
-
-        .deck-empty button {
-            font: inherit;
-            font-weight: 700;
-            background: var(--text-dark);
-            color: #fff;
-            border: 0;
-            padding: 10px 20px;
-            border-radius: 50px;
-            cursor: pointer;
-        }
-
-        .controls {
-            display: flex;
-            justify-content: center;
-            gap: 22px;
-            padding: 16px 0 22px;
-        }
-
-        .ctrl {
-            width: 58px;
-            height: 58px;
-            border-radius: 50%;
-            border: 0;
-            background: #fff;
-            box-shadow: 0 8px 20px rgba(28, 18, 16, 0.12);
-            font-size: 1.4rem;
-            cursor: pointer;
-            transition: transform 0.15s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .ctrl:hover {
-            transform: scale(1.08);
-        }
-
-        .ctrl:active {
-            transform: scale(0.95);
-        }
-
-        .ctrl--no {
-            color: var(--accent);
-        }
-
-        .ctrl--yes {
-            color: var(--green);
-        }
-
-        .ctrl:focus-visible {
-            outline: 3px solid #fff;
-            outline-offset: 2px;
-        }
-
-        /* Match overlay */
-        .match {
-            position: absolute;
-            inset: 0;
-            z-index: 10;
-            background: linear-gradient(160deg, rgba(239, 68, 68, 0.96), rgba(190, 18, 60, 0.97));
-            color: #fff;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 24px;
-            gap: 14px;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s;
-        }
-
-        .match.is-on {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .match-title {
-            font-size: 2rem;
-            font-weight: 900;
-            letter-spacing: -0.03em;
-            line-height: 1;
-        }
-
-        .match-emoji {
-            font-size: 4rem;
-            width: 110px;
-            height: 110px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.18);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .match p {
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
-
-        .match .avatars .avatar {
-            border-color: rgba(255, 255, 255, 0.9);
-        }
-
-        .match button {
-            font: inherit;
-            font-weight: 700;
-            background: #fff;
-            color: var(--accent-deep);
-            border: 0;
-            padding: 12px 24px;
-            border-radius: 50px;
-            cursor: pointer;
-            margin-top: 6px;
-        }
-
-        /* --- App Store badge ----------------------------------- */
-        .app-store-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            background: #000;
-            color: #fff;
-            padding: 14px 28px;
-            border-radius: 14px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .app-store-badge:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
-        }
-
-        .app-store-badge svg {
-            flex-shrink: 0;
-        }
-
-        .badge-text {
-            display: flex;
-            flex-direction: column;
-            line-height: 1.2;
-        }
-
-        .badge-text-small {
-            font-size: 0.65rem;
-            font-weight: 400;
-            letter-spacing: 0.02em;
-        }
-
-        .badge-text-big {
-            font-size: 1.1rem;
-            font-weight: 700;
-            letter-spacing: -0.01em;
-        }
-
-        /* --- Strip --------------------------------------------- */
-        .strip {
-            padding: 24px 0 40px;
-        }
-
-        .strip-list {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-            list-style: none;
-        }
-
-        .strip-list li {
-            background: #fff;
-            border: 1px solid rgba(28, 18, 16, 0.06);
-            border-radius: 18px;
-            padding: 18px 20px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .strip-list span {
-            font-size: 1.3rem;
-        }
-
-        /* --- How it works -------------------------------------- */
-        .how-section {
-            padding: 64px 0;
-        }
-
-        .section-title {
-            font-size: clamp(2rem, 4.5vw, 3rem);
-            font-weight: 900;
-            letter-spacing: -0.03em;
-            line-height: 1.1;
-            text-align: center;
-            margin-bottom: 12px;
-        }
-
-        .section-sub {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 1.1rem;
-            margin-bottom: 48px;
-        }
-
-        .how-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .how-card {
-            border-radius: var(--radius-lg);
-            padding: 36px 32px;
-            background: #fff;
-            border: 1px solid rgba(28, 18, 16, 0.06);
-            min-height: 260px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .how-card--red {
-            background: var(--accent);
-            color: #fff;
-            border: 0;
-        }
-
-        .how-card--dark {
-            background: var(--card-dark);
-            color: #fff;
-            border: 0;
-        }
-
-        .how-num {
-            font-size: 0.85rem;
-            font-weight: 800;
-            letter-spacing: 0.1em;
-            opacity: 0.6;
-            margin-bottom: auto;
-        }
-
-        .how-emoji {
-            font-size: 2.2rem;
-            margin: 28px 0 14px;
-        }
-
-        .how-card h3 {
-            font-size: 1.4rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            line-height: 1.2;
-            margin-bottom: 8px;
-        }
-
-        .how-card p {
-            opacity: 0.75;
-            font-size: 0.98rem;
-        }
-
-        /* --- Showcase Sections --------------------------------- */
-        .showcase {
-            padding: 32px 0;
-        }
-
-        .showcase-row {
-            display: flex;
-            gap: 24px;
-            align-items: stretch;
-            min-height: 500px;
-        }
-
-        .showcase-row--reverse {
-            flex-direction: row-reverse;
-        }
-
-        .showcase-text-card {
-            flex: 1;
-            background: var(--card-dark);
-            border-radius: var(--radius-lg);
-            padding: 48px 44px;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-        }
-
-        .showcase-kicker {
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: #fdba74;
-            margin-bottom: auto;
-        }
-
-        .showcase-text-card h2 {
-            font-size: clamp(2rem, 4vw, 2.8rem);
-            font-weight: 800;
-            color: #fff;
-            line-height: 1.12;
-            letter-spacing: -0.025em;
-            margin-top: 32px;
-        }
-
-        .showcase-text-card p {
-            font-size: 1.05rem;
-            color: rgba(255, 255, 255, 0.62);
-            margin-top: 16px;
-        }
-
-        .showcase-text-card--accent {
-            background: linear-gradient(160deg, #f97316 0%, #e8473b 100%);
-        }
-
-        .showcase-text-card--accent .showcase-kicker {
-            color: rgba(255, 255, 255, 0.8);
-        }
-
-        .showcase-text-card--accent p {
-            color: rgba(255, 255, 255, 0.85);
-        }
-
-        .showcase-visual {
-            flex: 1;
-            border-radius: var(--radius-lg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 40px 24px;
-            overflow: hidden;
-        }
-
-        .showcase-visual--peach {
-            background: linear-gradient(160deg, #fed7aa 0%, #fb923c 100%);
-        }
-
-        .showcase-visual--rose {
-            background: linear-gradient(160deg, #fecdd3 0%, #fb7185 100%);
-        }
-
-        .showcase-visual--cream {
-            background: linear-gradient(160deg, #fef3c7 0%, #fbbf24 100%);
-        }
-
-        /* Mini UI panels used inside showcases */
-        .panel {
-            width: 100%;
-            max-width: 340px;
-            background: #fff;
-            border-radius: 28px;
-            padding: 26px;
-            box-shadow: 0 24px 50px rgba(80, 20, 10, 0.2);
-        }
-
-        .panel-title {
-            font-weight: 800;
-            font-size: 1.15rem;
-            letter-spacing: -0.02em;
-            margin-bottom: 4px;
-        }
-
-        .panel-sub {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-bottom: 18px;
-        }
-
-        .qr {
-            width: 150px;
-            height: 150px;
-            margin: 0 auto 18px;
-            display: grid;
-            grid-template-columns: repeat(15, 1fr);
-            gap: 1px;
-            padding: 10px;
-            border-radius: 18px;
-            background: var(--bg);
-        }
-
-        .qr i {
-            border-radius: 2px;
-            background: var(--text-dark);
-        }
-
-        .qr i.o {
-            background: transparent;
-        }
-
-        .joined {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .joined-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-
-        .joined-row .avatar {
-            margin: 0;
-            border: 0;
-        }
-
-        .joined-row em {
-            margin-left: auto;
-            font-style: normal;
-            font-size: 0.75rem;
-            color: var(--green);
-            font-weight: 700;
-        }
-
-        .chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .chip {
-            font-size: 0.85rem;
-            font-weight: 600;
-            padding: 8px 14px;
-            border-radius: 50px;
-            background: var(--bg);
-            border: 1.5px solid rgba(28, 18, 16, 0.08);
-        }
-
-        .chip.on {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: #fff;
-        }
-
-        .panel-label {
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            margin: 16px 0 8px;
-        }
-
-        .panel-label:first-of-type {
-            margin-top: 0;
-        }
-
-        .photo-strip {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            grid-template-rows: 1fr 1fr;
-            gap: 8px;
-            height: 220px;
-            margin-bottom: 16px;
-        }
-
-        .photo-strip div {
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-        }
-
-        .photo-strip div:first-child {
-            grid-row: span 2;
-            font-size: 4rem;
-        }
-
-        /* --- FAQ ----------------------------------------------- */
-        .faq-section {
-            padding: 64px 0;
-        }
-
-        .faq-list {
-            max-width: 760px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .faq-item {
-            background: #fff;
-            border: 1px solid rgba(28, 18, 16, 0.06);
-            border-radius: 20px;
-            padding: 0 28px;
-        }
-
-        .faq-item summary {
-            list-style: none;
-            cursor: pointer;
-            padding: 22px 0;
-            font-weight: 700;
-            font-size: 1.05rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .faq-item summary::-webkit-details-marker {
-            display: none;
-        }
-
-        .faq-item summary::after {
-            content: '+';
-            font-size: 1.5rem;
-            font-weight: 400;
-            color: var(--accent);
-            transition: transform 0.25s;
-            flex-shrink: 0;
-        }
-
-        .faq-item[open] summary::after {
-            transform: rotate(45deg);
-        }
-
-        .faq-item p {
-            color: var(--text-muted);
-            padding-bottom: 22px;
-        }
-
-        /* --- From the blog ------------------------------------- */
-        .blog-section {
-            padding: 32px 0;
-        }
-
-        .blog-link {
-            display: flex;
-            align-items: center;
-            gap: 28px;
-            background: #fff;
-            border: 1px solid rgba(0, 0, 0, 0.06);
-            border-radius: var(--radius-lg);
-            padding: 20px;
-            text-decoration: none;
-            color: var(--text-dark);
-            transition: transform 0.25s, box-shadow 0.25s;
-        }
-
-        .blog-link:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
-        }
-
-        .blog-link-cover {
-            width: 180px;
-            height: 130px;
-            border-radius: 20px;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-        }
-
-        .blog-link-kicker {
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--accent);
-        }
-
-        .blog-link h3 {
-            font-size: clamp(1.25rem, 2.4vw, 1.6rem);
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            line-height: 1.2;
-            margin: 6px 0;
-        }
-
-        .blog-link p {
-            color: var(--text-muted);
-            font-size: 0.98rem;
-        }
-
-        @media (max-width: 600px) {
-            .blog-link {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 16px;
-            }
-
-            .blog-link-cover {
-                width: 100%;
-                height: 120px;
-            }
-        }
-
-        /* --- CTA Section --------------------------------------- */
-        .cta-section {
-            padding: 64px 0 80px;
-        }
-
-        .cta-card {
-            text-align: center;
-            border-radius: var(--radius-lg);
-            padding: 80px 32px;
-            background:
-                radial-gradient(circle at 85% 0%, rgba(251, 146, 60, 0.5), transparent 50%),
-                radial-gradient(circle at 10% 100%, rgba(232, 71, 59, 0.45), transparent 50%),
-                var(--card-dark);
-            color: #fff;
-        }
-
-        .cta-icon {
-            width: 88px;
-            height: 88px;
-            border-radius: 22px;
-            margin: 0 auto 28px;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
-        }
-
-        .cta-title {
-            font-size: clamp(2.2rem, 5vw, 3.2rem);
-            font-weight: 900;
-            letter-spacing: -0.03em;
-            line-height: 1.1;
-            margin-bottom: 16px;
-        }
-
-        .cta-sub {
-            font-size: 1.15rem;
-            color: rgba(255, 255, 255, 0.65);
-            margin-bottom: 40px;
-        }
-
-        .cta-card .app-store-badge {
-            background: #fff;
-            color: #000;
-        }
-
-        /* --- Footer -------------------------------------------- */
-        .site-footer {
-            border-top: 1px solid rgba(28, 18, 16, 0.08);
-            padding: 40px 0;
-            text-align: center;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 32px;
-            margin-bottom: 16px;
-        }
-
-        .footer-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .footer-links a:hover {
-            color: var(--text-dark);
-        }
-
-        .footer-copy {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        /* --- Animations ---------------------------------------- */
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .animate-in {
-            animation: fadeUp 0.8s ease-out both;
-        }
-
-        .delay-1 {
-            animation-delay: 0.1s;
-        }
-
-        .delay-2 {
-            animation-delay: 0.2s;
-        }
-
-        .reveal {
-            opacity: 0;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-
-            .animate-in,
-            .reveal {
-                animation: none;
-                opacity: 1;
-            }
-
-            html {
-                scroll-behavior: auto;
-            }
-        }
-
-        /* --- Responsive ---------------------------------------- */
-        @media (max-width: 900px) {
-            .nav {
-                padding: 12px 20px;
-            }
-
-            .wrapper {
-                padding: 0 20px;
-            }
-
-            .hero {
-                padding: 40px 0 24px;
-            }
-
-            .hero-content {
-                flex-direction: column;
-                gap: 40px;
-            }
-
-            .hero-right {
-                width: 100%;
-            }
-
-            .strip-list {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .how-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .how-card {
-                min-height: auto;
-            }
-
-            .showcase {
-                padding: 12px 0;
-            }
-
-            .showcase-row,
-            .showcase-row--reverse {
-                flex-direction: column;
-                min-height: auto;
-            }
-
-            .showcase-text-card {
-                padding: 36px 28px;
-                min-height: 260px;
-            }
-
-            .cta-card {
-                padding: 56px 24px;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .nav-links a:not(.nav-cta) {
-                display: none;
-            }
-
-            .hero-title {
-                font-size: 2.5rem;
-            }
-
-            .hero-desc {
-                font-size: 1.05rem;
-            }
-
-            .phone {
-                width: 270px;
-                height: 560px;
-            }
-
-            .strip-list li {
-                font-size: 0.85rem;
-                padding: 14px;
-            }
-
-            .showcase-text-card h2 {
-                font-size: 1.7rem;
-            }
-
-            .showcase-visual {
-                padding: 28px 16px;
-            }
-
-            .faq-item {
-                padding: 0 20px;
-            }
+            margin: 22px 0 18px; color: var(--ink);
+            font-size: clamp(2.6rem, 5.6vw, 4.4rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 800;
+        }
+        .hero-desc { font-size: 1.15rem; max-width: 520px; color: var(--muted); }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: center; margin-top: 30px; }
+        .hero-note { margin-top: 16px; font-size: 0.88rem; color: var(--muted); }
+        .hero-visual { position: relative; height: 620px; }
+        .hero-visual img { position: absolute; width: 285px; filter: drop-shadow(0 30px 50px rgba(0,0,0,.18)); }
+        .hero-visual .back { right: 2%; top: 40px; transform: rotate(4deg); }
+        .hero-visual .front { left: 6%; top: 0; transform: rotate(-3deg); }
+        .match-chip {
+            position: absolute; right: 0; bottom: 70px; z-index: 2;
+            display: flex; align-items: center; gap: 10px;
+            background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+            padding: 14px 18px; box-shadow: 0 18px 40px rgba(0,0,0,.12); font-weight: 600; color: var(--ink);
+        }
+        .match-chip small { display: block; font-weight: 500; color: var(--muted); font-size: .8rem; }
+        .heart { width: 34px; height: 34px; border-radius: 50%; background: #fff3f1; display: grid; place-items: center; color: var(--heart); }
+
+        /* --- Made for ---------------------------------------------- */
+        .made-for { padding: 8px 0 56px; }
+        .made-for ul { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; justify-content: center; }
+        .made-for li { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; font-weight: 600; color: var(--ink); font-size: .92rem; }
+        .made-for p { text-align: center; color: var(--muted); font-size: .85rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 16px; }
+
+        /* --- Sections ---------------------------------------------- */
+        section { scroll-margin-top: 80px; }
+        .band { padding: 96px 0; }
+        .band.white { background: var(--surface); }
+        .eyebrow { font-size: .82rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+        .h2 { font-size: clamp(2rem, 3.6vw, 2.9rem); line-height: 1.08; letter-spacing: -0.03em; color: var(--ink); font-weight: 800; margin: 10px 0 14px; }
+        .lead { font-size: 1.08rem; color: var(--muted); max-width: 620px; }
+        .center { text-align: center; }
+        .center .lead { margin: 0 auto; }
+
+        /* How it works */
+        .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 52px; }
+        .step { background: var(--bg); border-radius: var(--radius-lg); padding: 28px 26px 0; overflow: hidden; display: flex; flex-direction: column; }
+        .step b { font-size: .8rem; letter-spacing: .1em; color: var(--muted); }
+        .step h3 { color: var(--ink); font-size: 1.3rem; margin: 6px 0 8px; letter-spacing: -0.01em; }
+        .step p { color: var(--muted); font-size: .98rem; }
+        .step img { width: 72%; margin: 26px auto -38%; }
+
+        /* Modes */
+        .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 52px; }
+        .mode { position: relative; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 3 / 4; color: #fff; }
+        .mode img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .mode::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.78) 100%); }
+        .mode div { position: absolute; left: 24px; right: 24px; bottom: 24px; z-index: 1; }
+        .mode span { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+        .mode h3 { font-size: 1.55rem; letter-spacing: -0.02em; margin: 4px 0 6px; }
+        .mode p { font-size: .95rem; opacity: .9; }
+
+        /* Feature rows */
+        .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 56px 0; }
+        .feature + .feature { border-top: 1px solid var(--line); }
+        .feature.flip .copy { order: 2; }
+        .feature .shot { background: var(--bg); border-radius: var(--radius-lg); height: 520px; display: grid; place-items: end center; overflow: hidden; }
+        .band.white .feature .shot { background: var(--bg); }
+        .feature .shot img { width: 270px; transform: translateY(12%); filter: drop-shadow(0 24px 40px rgba(0,0,0,.16)); }
+        .feature ul { list-style: none; margin-top: 18px; display: grid; gap: 10px; }
+        .feature li { display: flex; gap: 10px; color: var(--body); }
+        .feature li::before { content: ""; width: 20px; height: 20px; flex: none; margin-top: 3px; border-radius: 50%; background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px no-repeat; }
+
+        /* Restaurants */
+        .owners { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; background: var(--ink); color: #d7d7db; border-radius: 40px; padding: 64px; }
+        .owners .h2 { color: #fff; }
+        .owners .eyebrow { color: #a1a1a6; }
+        .owners ol { margin: 22px 0 0 20px; display: grid; gap: 8px; }
+        .owners .card { background: #fff; border-radius: 26px; padding: 18px; max-width: 330px; margin: 0 auto; transform: rotate(2deg); box-shadow: 0 30px 60px rgba(0,0,0,.35); }
+
+        /* FAQ */
+        .faq { max-width: 780px; margin: 40px auto 0; display: grid; gap: 12px; }
+        .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; }
+        .faq summary { cursor: pointer; list-style: none; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between; gap: 16px; }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq summary::after { content: "+"; font-weight: 500; font-size: 1.3rem; line-height: 1; color: var(--muted); }
+        .faq details[open] summary::after { content: "–"; }
+        .faq p { margin-top: 10px; color: var(--muted); }
+
+        /* Blog */
+        .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; }
+        .post { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .15s ease, box-shadow .15s ease; }
+        .post:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(0,0,0,.08); }
+        .post img { aspect-ratio: 16 / 10; width: 100%; object-fit: cover; }
+        .post div { padding: 20px 22px 24px; }
+        .post span { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+        .post h3 { color: var(--ink); font-size: 1.12rem; line-height: 1.3; margin: 8px 0 8px; }
+        .post p { color: var(--muted); font-size: .94rem; }
+        .all-posts { display: inline-block; margin-top: 28px; font-weight: 700; color: var(--ink); }
+
+        /* Final CTA */
+        .cta { text-align: center; padding: 104px 0 96px; }
+        .cta img { width: 76px; height: 76px; border-radius: 18px; margin: 0 auto 22px; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+        .cta .store { margin-top: 26px; }
+
+        footer { border-top: 1px solid var(--line); padding: 36px 0 48px; }
+        footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: .9rem; color: var(--muted); }
+        footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
+        footer a:hover { color: var(--ink); }
+
+        /* --- Responsive -------------------------------------------- */
+        @media (max-width: 920px) {
+            .hero .wrap, .feature, .owners { grid-template-columns: 1fr; }
+            .hero { padding-top: 32px; }
+            .hero-visual { height: 470px; max-width: 460px; margin: 10px auto 0; width: 100%; }
+            .hero-visual img { width: 215px; }
+            .feature { gap: 32px; padding: 44px 0; }
+            .feature.flip .copy { order: 0; }
+            .feature .shot { height: 430px; }
+            .feature .shot img { width: 230px; }
+            .steps, .modes, .posts { grid-template-columns: 1fr; }
+            .mode { aspect-ratio: 4 / 3; }
+            .owners { padding: 40px 26px; border-radius: 30px; }
+            .band { padding: 72px 0; }
+            .nav-links a:not(.nav-cta) { display: none; }
+        }
+        @media (max-width: 520px) {
+            .hero-visual { height: 400px; }
+            .hero-visual img { width: 180px; }
+            .match-chip { bottom: 30px; padding: 11px 14px; font-size: .92rem; }
+            .step img { width: 64%; }
         }
     </style>
-    <noscript>
-        <style>
-            .reveal {
-                opacity: 1
-            }
-        </style>
-    </noscript>
 </head>
 
 <body>
-
-    <!-- Nav -->
-    <nav class="nav">
-        <a href="#top" class="nav-brand">
-            <img src="public/Dinner/red_logo.png" alt="" class="nav-logo" />
-            Dinner
-        </a>
-        <div class="nav-links">
-            <a href="index.html">Portfolio</a>
-            <a href="#how">How it works</a>
-            <a href="dinner/blog/index.html">Blog</a>
-            <a href="https://apps.apple.com/pt/app/dinner-swipe-to-eat/id6761313943?l=en-GB" target="_blank"
-                rel="noopener" class="nav-cta">Get the app</a>
+    <nav class="nav" aria-label="Main">
+        <div class="wrap">
+            <a href="Dinner.html" class="brand"><img src="public/Dinner/red_logo.png" alt="" width="34" height="34" />Dinner</a>
+            <div class="nav-links">
+                <a href="#how">How it works</a>
+                <a href="#features">Features</a>
+                <a href="#restaurants">For restaurants</a>
+                <a href="dinner/blog/index.html">Blog</a>
+                <a class="nav-cta" href="https://apps.apple.com/pt/app/dinner-swipe-to-eat/id6761313943?l=en-GB" target="_blank" rel="noopener">Get the app</a>
+            </div>
         </div>
     </nav>
 
-    <!-- Hero -->
     <header class="hero" id="top">
-        <div class="wrapper">
-            <div class="hero-content">
-                <div class="hero-left animate-in delay-1">
-                    <div class="hero-pill">
-                        <span class="hero-pill-stars">★★★★★</span>
-                        5.0 on the App Store
-                    </div>
-                    <h1 class="hero-title">"Where should we eat?" <em>Swipe.</em> Done.</h1>
-                    <p class="hero-desc">
-                        Dinner shows you restaurants nearby, one card at a time. Swipe alone or with friends — when
-                        everyone swipes right on the same place, dinner is decided.
-                    </p>
-                    <div class="hero-actions">
-                        <a href="https://apps.apple.com/pt/app/dinner-swipe-to-eat/id6761313943?l=en-GB"
-                            target="_blank" rel="noopener" class="app-store-badge">
-                            <svg width="24" height="28" viewBox="0 0 24 28" fill="currentColor" aria-hidden="true">
-                                <path
-                                    d="M19.67 23.36c-1.01 1.49-2.06 2.96-3.72 2.99-1.63.03-2.15-.97-4.01-.97-1.86 0-2.43.94-3.97.99-1.6.06-2.82-1.61-3.84-3.09C1.9 20.14.5 14.3.5 10.78c0-3.46 2.24-5.3 4.44-5.33 1.87-.04 3.22 1.13 4.37 1.13 1.15 0 2.7-1.4 4.89-1.23 1.27.05 3.49.5 4.81 2.28-.1.06-2.36 1.37-2.33 4.12.05 3.3 2.87 4.42 2.91 4.44-.04.09-.45 1.53-1.45 2.97l.53.2zM16.11 1C16.13 1.01 16.15 1.01 16.17 1.01c1.57.16 2.61 1.63 2.5 3.11-.01.15-.04.29-.09.43-1.35.16-2.65-1.02-2.77-2.51-.02-.17-.01-.35.02-.51.1-.17.19-.35.28-.53z" />
-                            </svg>
-                            <span class="badge-text">
-                                <span class="badge-text-small">Download on the</span>
-                                <span class="badge-text-big">App Store</span>
-                            </span>
-                        </a>
-                        <span class="hero-note">Free download · iPhone & iPad</span>
-                    </div>
+        <div class="wrap">
+            <div>
+                <span class="pill">Free · No sign-up · iPhone &amp; iPad</span>
+                <h1 class="hero-title">Stop arguing about where to&nbsp;eat.</h1>
+                <p class="hero-desc">Dinner shows you the restaurants around you, one card at a time. Swipe on your own, with your partner or with the whole table. When you all like the same place, it's a match.</p>
+                <div class="hero-actions">
+                    <a class="store" href="https://apps.apple.com/pt/app/dinner-swipe-to-eat/id6761313943?l=en-GB" target="_blank" rel="noopener" aria-label="Download Dinner on the App Store">
+                        <svg viewBox="0 0 24 28" fill="currentColor" aria-hidden="true"><path d="M19.67 23.36c-1.01 1.49-2.06 2.96-3.72 2.99-1.63.03-2.15-.97-4.01-.97-1.86 0-2.43.94-3.97.99-1.6.06-2.82-1.61-3.84-3.09C1.9 20.14.5 14.3.5 10.78c0-3.46 2.24-5.3 4.44-5.33 1.87-.04 3.22 1.13 4.37 1.13 1.15 0 2.7-1.4 4.89-1.23 1.27.05 3.49.5 4.81 2.28-.1.06-2.36 1.37-2.33 4.12.05 3.3 2.87 4.42 2.91 4.44-.04.09-.45 1.53-1.45 2.97l.53.2zM16.11 1c.02.01.04.01.06.01 1.57.16 2.61 1.63 2.5 3.11-.01.15-.04.29-.09.43-1.35.16-2.65-1.02-2.77-2.51-.02-.17-.01-.35.02-.51.1-.17.19-.35.28-.53z"/></svg>
+                        <span><small>Download on the</small><strong>App Store</strong></span>
+                    </a>
+                    <a class="ghost" href="#how">See how it works ↓</a>
                 </div>
-
-                <div class="hero-right animate-in delay-2">
-                    <div class="phone">
-                        <div class="screen">
-                            <div class="screen-head">
-                                <div>
-                                    <small>Friday night · 4 people</small>
-                                    <strong>Near you</strong>
-                                </div>
-                                <div class="avatars" aria-hidden="true">
-                                    <span class="avatar av-1">M</span>
-                                    <span class="avatar av-2">A</span>
-                                    <span class="avatar av-3">J</span>
-                                    <span class="avatar av-4">R</span>
-                                </div>
-                            </div>
-                            <div class="deck" id="deck" aria-live="polite"></div>
-                            <div class="controls">
-                                <button type="button" class="ctrl ctrl--no" id="btn-no"
-                                    aria-label="Skip this restaurant">✕</button>
-                                <button type="button" class="ctrl ctrl--yes" id="btn-yes"
-                                    aria-label="Like this restaurant">♥</button>
-                            </div>
-                            <div class="match" id="match" role="dialog" aria-label="It's a match">
-                                <div class="match-title">It's a match!</div>
-                                <div class="match-emoji" id="match-emoji"></div>
-                                <p id="match-text"></p>
-                                <div class="avatars" aria-hidden="true">
-                                    <span class="avatar av-1">M</span>
-                                    <span class="avatar av-2">A</span>
-                                    <span class="avatar av-3">J</span>
-                                    <span class="avatar av-4">R</span>
-                                </div>
-                                <button type="button" id="match-close">Keep swiping</button>
-                            </div>
-                        </div>
-                    </div>
-                    <span class="hero-hint">👆 Try it — drag a card or tap ✕ / ♥</span>
+                <p class="hero-note">Works wherever Google Maps lists restaurants.</p>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <img class="back" src="dinner/img/screen-match.webp" alt="" width="560" height="1196" />
+                <img class="front" src="dinner/img/screen-deck.webp" alt="" width="560" height="1196" fetchpriority="high" />
+                <div class="match-chip">
+                    <span class="heart"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2.3 4.5 6 4.5c2.1 0 3.4 1.1 4 2.2.6-1.1 1.9-2.2 4-2.2 3.7 0 5.6 3.9 4 7.2C19.5 16.4 12 21 12 21z"/></svg></span>
+                    <span>It's a match<small>You both liked this place</small></span>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Strip -->
-    <section class="strip">
-        <div class="wrapper">
-            <ul class="strip-list reveal">
-                <li><span>📍</span> Restaurants near you</li>
-                <li><span>👯</span> Solo or group swiping</li>
-                <li><span>📲</span> Invite by link or QR</li>
-                <li><span>🎛️</span> Rating, price & cuisine</li>
+    <div class="made-for">
+        <div class="wrap">
+            <p>Made for</p>
+            <ul>
+                <li>Date nights</li>
+                <li>Birthday dinners</li>
+                <li>Friday with friends</li>
+                <li>Team lunches</li>
+                <li>Trips to a new city</li>
             </ul>
         </div>
-    </section>
+    </div>
 
-    <!-- How it works -->
-    <section class="how-section" id="how">
-        <div class="wrapper">
-            <h2 class="section-title reveal">Decided in three swipes</h2>
-            <p class="section-sub reveal">No endless lists. No group-chat debates.</p>
-            <div class="how-grid reveal">
-                <div class="how-card">
-                    <span class="how-num">01</span>
-                    <div class="how-emoji">🍽️</div>
-                    <h3>Start a session</h3>
-                    <p>Go solo, or invite your partner and friends with a link or a QR code.</p>
-                </div>
-                <div class="how-card how-card--red">
-                    <span class="how-num">02</span>
-                    <div class="how-emoji">👉</div>
+    <section class="band white" id="how">
+        <div class="wrap">
+            <div class="center">
+                <span class="eyebrow">How it works</span>
+                <h2 class="h2">Decided in three steps</h2>
+                <p class="lead">No endless lists, no 40-message group chat. Everyone swipes, Dinner finds the overlap.</p>
+            </div>
+            <div class="steps">
+                <article class="step">
+                    <b>01</b>
+                    <h3>Pick the area</h3>
+                    <p>Use where you are or search any place: a neighbourhood, an address, the venue you're heading to.</p>
+                    <img src="dinner/img/screen-map.webp" alt="Dinner map screen with the search area" width="560" height="1196" loading="lazy" />
+                </article>
+                <article class="step">
+                    <b>02</b>
                     <h3>Swipe on places</h3>
-                    <p>Right if it sounds good, left if it doesn't. Tap the photo to see more.</p>
-                </div>
-                <div class="how-card how-card--dark">
-                    <span class="how-num">03</span>
-                    <div class="how-emoji">🎉</div>
+                    <p>Right if it sounds good, left if not. Every card shows photos, rating, price and distance.</p>
+                    <img src="dinner/img/screen-deck.webp" alt="A restaurant card in Dinner's swipe deck" width="560" height="1196" loading="lazy" />
+                </article>
+                <article class="step">
+                    <b>03</b>
                     <h3>It's a match</h3>
-                    <p>When everyone likes the same restaurant, you'll know straight away. Go eat.</p>
-                </div>
+                    <p>When you all like the same restaurant, you'll know straight away. Get directions and go.</p>
+                    <img src="dinner/img/screen-match.webp" alt="Dinner showing a restaurant match" width="560" height="1196" loading="lazy" />
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- Showcase 1: Group -->
-    <section class="showcase">
-        <div class="wrapper">
-            <div class="showcase-row reveal">
-                <div class="showcase-text-card">
-                    <span class="showcase-kicker">Swipe together</span>
-                    <h2>Couples, flatmates, the whole squad.</h2>
-                    <p>Share a session with a link or let friends scan your QR code at the table. Everyone swipes on
-                        their own phone — Dinner finds the overlap.</p>
-                </div>
-                <div class="showcase-visual showcase-visual--peach">
-                    <div class="panel" aria-hidden="true">
-                        <div class="panel-title">Friday dinner</div>
-                        <div class="panel-sub">Scan to join the session</div>
-                        <div class="qr" id="qr"></div>
-                        <div class="joined">
-                            <div class="joined-row"><span class="avatar av-1">M</span> Manuel <em>Host</em></div>
-                            <div class="joined-row"><span class="avatar av-2">A</span> Ana <em>Joined</em></div>
-                            <div class="joined-row"><span class="avatar av-3">J</span> João <em>Joined</em></div>
-                        </div>
-                    </div>
-                </div>
+    <section class="band" id="modes">
+        <div class="wrap">
+            <div class="center">
+                <span class="eyebrow">Solo, Duo or Group</span>
+                <h2 class="h2">One app for every dinner</h2>
+            </div>
+            <div class="modes">
+                <article class="mode">
+                    <img src="dinner/img/mode-solo.jpg" alt="Man reading at a café table on a Lisbon street" width="720" height="960" loading="lazy" />
+                    <div><span>Solo</span><h3>Find your spot</h3><p>Swipe places nearby at your own pace and keep the ones you like.</p></div>
+                </article>
+                <article class="mode">
+                    <img src="dinner/img/mode-duo.jpg" alt="Couple having dinner on a balcony at dusk" width="720" height="960" loading="lazy" />
+                    <div><span>Duo</span><h3>Date night, decided</h3><p>You both swipe. Agree on one and it's a match.</p></div>
+                </article>
+                <article class="mode">
+                    <img src="dinner/img/mode-group.jpg" alt="Friends toasting with wine glasses at dinner" width="720" height="960" loading="lazy" />
+                    <div><span>Group</span><h3>Everyone votes</h3><p>Up to 12 people swipe on their own phones. The top place wins.</p></div>
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- Showcase 2: Filters -->
-    <section class="showcase">
-        <div class="wrapper">
-            <div class="showcase-row showcase-row--reverse reveal">
-                <div class="showcase-text-card showcase-text-card--accent">
-                    <span class="showcase-kicker">Smart filters</span>
-                    <h2>Only places you'd actually go.</h2>
-                    <p>Filter by rating, price and cuisine, and hide anywhere that's closed. Craving sushi under
-                        €€? Done.</p>
+    <section class="band white" id="features">
+        <div class="wrap">
+            <div class="feature">
+                <div class="copy">
+                    <span class="eyebrow">Filters</span>
+                    <h2 class="h2">Craving something? Type any dish.</h2>
+                    <p class="lead">Francesinha, ramen, brunch: type it in, or pick a cuisine. Then narrow it down.</p>
+                    <ul>
+                        <li>Any dish or cuisine, not just a fixed list</li>
+                        <li>Price, minimum rating and distance</li>
+                        <li>Open now, or new places only</li>
+                    </ul>
                 </div>
-                <div class="showcase-visual showcase-visual--cream">
-                    <div class="panel" aria-hidden="true">
-                        <div class="panel-label">Open</div>
-                        <div class="chips"><span class="chip on">Open now</span></div>
-                        <div class="panel-label">Rating</div>
-                        <div class="chips">
-                            <span class="chip">Any</span>
-                            <span class="chip">4.0+</span>
-                            <span class="chip on">4.5+</span>
-                        </div>
-                        <div class="panel-label">Price</div>
-                        <div class="chips">
-                            <span class="chip on">€</span>
-                            <span class="chip on">€€</span>
-                            <span class="chip">€€€</span>
-                            <span class="chip">€€€€</span>
-                        </div>
-                        <div class="panel-label">Cuisine</div>
-                        <div class="chips">
-                            <span class="chip on">🍣 Sushi</span>
-                            <span class="chip">🍕 Pizza</span>
-                            <span class="chip on">🌮 Mexican</span>
-                            <span class="chip">🍔 Burgers</span>
-                            <span class="chip">🍜 Ramen</span>
-                            <span class="chip">🥗 Healthy</span>
-                        </div>
-                    </div>
+                <div class="shot"><img src="dinner/img/screen-cuisine.webp" alt="Cuisine filter with francesinha typed in" width="560" height="1196" loading="lazy" /></div>
+            </div>
+            <div class="feature flip">
+                <div class="copy">
+                    <span class="eyebrow">Group results</span>
+                    <h2 class="h2">The group chat, settled.</h2>
+                    <p class="lead">See who's done, how many liked each place and the top match. Share the table with a code or a QR.</p>
+                    <ul>
+                        <li>Up to 12 people, each on their own phone</li>
+                        <li>Still torn? “Pick for me” chooses for you</li>
+                        <li>No accounts, no sign-up for anyone</li>
+                    </ul>
                 </div>
+                <div class="shot"><img src="dinner/img/screen-group.webp" alt="Group results with the top pick" width="560" height="1196" loading="lazy" /></div>
+            </div>
+            <div class="feature">
+                <div class="copy">
+                    <span class="eyebrow">Restaurant page</span>
+                    <h2 class="h2">See it before you go.</h2>
+                    <p class="lead">Everything you need on one page, then one tap for directions.</p>
+                    <ul>
+                        <li>Photos, Google rating and number of reviews</li>
+                        <li>Opening hours, phone and website</li>
+                        <li>What other Dinner users ordered and paid</li>
+                    </ul>
+                </div>
+                <div class="shot"><img src="dinner/img/screen-page.webp" alt="Restaurant page with photos, rating and hours" width="560" height="1196" loading="lazy" /></div>
+            </div>
+            <div class="feature flip">
+                <div class="copy">
+                    <span class="eyebrow">Been there</span>
+                    <h2 class="h2">Remember every place you loved.</h2>
+                    <p class="lead">Rate where you ate and keep a list of every restaurant you've been to.</p>
+                    <ul>
+                        <li>“How was your meal?” after you go</li>
+                        <li>Your own list, newest first</li>
+                        <li>Hide them when you want somewhere new</li>
+                    </ul>
+                </div>
+                <div class="shot"><img src="dinner/img/screen-visited.webp" alt="Been there list of rated restaurants" width="560" height="1196" loading="lazy" /></div>
             </div>
         </div>
     </section>
 
-    <!-- Showcase 3: Photos -->
-    <section class="showcase">
-        <div class="wrapper">
-            <div class="showcase-row reveal">
-                <div class="showcase-text-card">
-                    <span class="showcase-kicker">See before you go</span>
-                    <h2>Tap through photos. Judge the vibe.</h2>
-                    <p>Every card shows the rating, price level and distance. Tap the side of the image to flip
-                        through more photos before you decide.</p>
-                </div>
-                <div class="showcase-visual showcase-visual--rose">
-                    <div class="panel" aria-hidden="true">
-                        <div class="photo-strip">
-                            <div style="background:linear-gradient(150deg,#fecaca,#f87171)">🍝</div>
-                            <div style="background:linear-gradient(150deg,#fde68a,#f59e0b)">🍷</div>
-                            <div style="background:linear-gradient(150deg,#bbf7d0,#4ade80)">🥗</div>
-                        </div>
-                        <div class="r-name">Trattoria Nonna</div>
-                        <div class="r-meta">Italian · €€ · ★ 4.7 · 0.6 km</div>
-                        <div class="r-tags">
-                            <span class="r-tag r-tag--open">Open now</span>
-                            <span class="r-tag">Pasta</span>
-                            <span class="r-tag">Wine bar</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="faq-section" id="faq">
-        <div class="wrapper">
-            <h2 class="section-title reveal">Questions</h2>
-            <p class="section-sub reveal">The short version.</p>
-            <div class="faq-list reveal">
-                <details class="faq-item">
-                    <summary>Can I use Dinner on my own?</summary>
-                    <p>Yes. Solo mode is a quick way to browse what's nearby and shortlist places you like.</p>
-                </details>
-                <details class="faq-item">
-                    <summary>How do friends join my session?</summary>
-                    <p>Share the session link, or show your QR code and let them scan it. Everyone swipes on their
-                        own phone at the same time.</p>
-                </details>
-                <details class="faq-item">
-                    <summary>Can I filter the restaurants?</summary>
-                    <p>Filter by rating, price level, cuisine and whether a place is open right now.</p>
-                </details>
-                <details class="faq-item">
-                    <summary>Is Dinner free?</summary>
-                    <p>Dinner is free to download, with an optional premium subscription inside the app.</p>
-                </details>
-            </div>
-        </div>
-    </section>
-
-    <!-- From the blog -->
-    <section class="blog-section">
-        <div class="wrapper">
-            <a class="blog-link reveal" href="dinner/blog/where-should-we-eat.html">
-                <div class="blog-link-cover" style="background:linear-gradient(155deg,#fb923c 0%,#ef4444 55%,#be123c 100%)" aria-hidden="true">🍽️</div>
+    <section class="band" id="restaurants">
+        <div class="wrap">
+            <div class="owners">
                 <div>
-                    <span class="blog-link-kicker">From the blog</span>
-                    <h3>"Where should we eat?" 7 ways to finally decide</h3>
-                    <p>From the 5-3-1 rule to swiping together — simple systems for couples and groups. Read the guide →</p>
+                    <span class="eyebrow">For restaurants</span>
+                    <h2 class="h2">Ask every table for a review.</h2>
+                    <p>Dinner makes a review QR for your restaurant. Diners scan it and rate their meal in the app, or get the app first if they don't have it.</p>
+                    <ol>
+                        <li>Find your restaurant in Dinner.</li>
+                        <li>Tap <strong>Share</strong>, then <strong>Review QR for the restaurant</strong>.</li>
+                        <li>Save or print it for your tables and menus.</li>
+                    </ol>
                 </div>
+                <div class="card"><img src="dinner/img/review-qr-card.webp" alt="Review QR card: How was your meal? Scan to rate it on Dinner" width="960" height="1149" loading="lazy" /></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="band white" id="faq">
+        <div class="wrap">
+            <div class="center">
+                <span class="eyebrow">Questions</span>
+                <h2 class="h2">The short version</h2>
+            </div>
+            <div class="faq">
+                <details>
+                    <summary>Is Dinner free?</summary>
+                    <p>Yes. Dinner is free to download and gives you a free deck of restaurants every day. Dinner Premium adds unlimited decks, no ads and a wider search area.</p>
+                </details>
+                <details>
+                    <summary>Do I need an account?</summary>
+                    <p>No. Open the app and start swiping. Friends join your table with a code or by scanning a QR code, without signing up.</p>
+                </details>
+                <details>
+                    <summary>How many people can swipe together?</summary>
+                    <p>Two in Duo mode and up to 12 in Group mode. Everyone swipes on their own phone, and the place most of you like wins.</p>
+                </details>
+                <details>
+                    <summary>Can I search for a specific dish?</summary>
+                    <p>Yes. Type any dish or cuisine in the Cuisine filter, like francesinha, ramen or brunch, or pick one of the usual cuisines.</p>
+                </details>
+                <details>
+                    <summary>Where does the restaurant information come from?</summary>
+                    <p>Photos, ratings, opening hours and directions come from Google Maps, plus ratings from people who ate there with Dinner.</p>
+                </details>
+                <details>
+                    <summary>Does Dinner work in my city?</summary>
+                    <p>Dinner works wherever Google Maps lists restaurants, so in almost any city in the world.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="band" id="blog">
+        <div class="wrap">
+            <div class="center">
+                <span class="eyebrow">From the blog</span>
+                <h2 class="h2">Guides for deciding where to eat</h2>
+            </div>
+            <div class="posts">
+                <a class="post" href="dinner/blog/best-apps-to-decide-where-to-eat.html">
+                    <img src="dinner/img/cover-apps.jpg" alt="" width="1600" height="1056" loading="lazy" />
+                    <div><span>Apps · 7 min</span><h3>Is there a Tinder for restaurants? The best apps to decide where to eat</h3><p>What to look for, and how the swipe-to-decide apps compare.</p></div>
+                </a>
+                <a class="post" href="dinner/blog/how-to-split-the-bill-group-dinner.html">
+                    <img src="dinner/img/photo-group-sm.jpg" alt="" width="800" height="528" loading="lazy" />
+                    <div><span>Group dinners · 6 min</span><h3>How to split the bill at a group dinner without the awkward moment</h3><p>Even split or itemised, birthdays, and the person who only had a salad.</p></div>
+                </a>
+                <a class="post" href="dinner/blog/why-couples-cant-decide-where-to-eat.html">
+                    <img src="dinner/img/photo-duo-sm.jpg" alt="" width="800" height="528" loading="lazy" />
+                    <div><span>Couples · 6 min</span><h3>Why couples can never decide where to eat (and how to stop)</h3><p>Decision fatigue, the “I don't mind” trap, and five fixes that work.</p></div>
+                </a>
+            </div>
+            <div class="center"><a class="all-posts" href="dinner/blog/index.html">All Dinner guides →</a></div>
+        </div>
+    </section>
+
+    <section class="cta band white">
+        <div class="wrap">
+            <img src="public/Dinner/red_logo.png" alt="" width="76" height="76" />
+            <h2 class="h2">Tonight's dinner, decided.</h2>
+            <p class="lead" style="margin: 0 auto;">Less arguing, more eating. Free on iPhone and iPad.</p>
+            <a class="store" href="https://apps.apple.com/pt/app/dinner-swipe-to-eat/id6761313943?l=en-GB" target="_blank" rel="noopener" aria-label="Download Dinner on the App Store">
+                <svg viewBox="0 0 24 28" fill="currentColor" aria-hidden="true"><path d="M19.67 23.36c-1.01 1.49-2.06 2.96-3.72 2.99-1.63.03-2.15-.97-4.01-.97-1.86 0-2.43.94-3.97.99-1.6.06-2.82-1.61-3.84-3.09C1.9 20.14.5 14.3.5 10.78c0-3.46 2.24-5.3 4.44-5.33 1.87-.04 3.22 1.13 4.37 1.13 1.15 0 2.7-1.4 4.89-1.23 1.27.05 3.49.5 4.81 2.28-.1.06-2.36 1.37-2.33 4.12.05 3.3 2.87 4.42 2.91 4.44-.04.09-.45 1.53-1.45 2.97l.53.2zM16.11 1c.02.01.04.01.06.01 1.57.16 2.61 1.63 2.5 3.11-.01.15-.04.29-.09.43-1.35.16-2.65-1.02-2.77-2.51-.02-.17-.01-.35.02-.51.1-.17.19-.35.28-.53z"/></svg>
+                <span><small>Download on the</small><strong>App Store</strong></span>
             </a>
         </div>
     </section>
 
-    <!-- CTA -->
-    <section class="cta-section">
-        <div class="wrapper">
-            <div class="cta-card reveal">
-                <img src="public/Dinner/red_logo.png" alt="Dinner app icon" class="cta-icon" />
-                <h2 class="cta-title">Tonight's dinner, decided.</h2>
-                <p class="cta-sub">Less arguing, more eating.</p>
-                <a href="https://apps.apple.com/pt/app/dinner-swipe-to-eat/id6761313943?l=en-GB" target="_blank"
-                    rel="noopener" class="app-store-badge">
-                    <svg width="24" height="28" viewBox="0 0 24 28" fill="currentColor" aria-hidden="true">
-                        <path
-                            d="M19.67 23.36c-1.01 1.49-2.06 2.96-3.72 2.99-1.63.03-2.15-.97-4.01-.97-1.86 0-2.43.94-3.97.99-1.6.06-2.82-1.61-3.84-3.09C1.9 20.14.5 14.3.5 10.78c0-3.46 2.24-5.3 4.44-5.33 1.87-.04 3.22 1.13 4.37 1.13 1.15 0 2.7-1.4 4.89-1.23 1.27.05 3.49.5 4.81 2.28-.1.06-2.36 1.37-2.33 4.12.05 3.3 2.87 4.42 2.91 4.44-.04.09-.45 1.53-1.45 2.97l.53.2zM16.11 1C16.13 1.01 16.15 1.01 16.17 1.01c1.57.16 2.61 1.63 2.5 3.11-.01.15-.04.29-.09.43-1.35.16-2.65-1.02-2.77-2.51-.02-.17-.01-.35.02-.51.1-.17.19-.35.28-.53z" />
-                    </svg>
-                    <span class="badge-text">
-                        <span class="badge-text-small">Download on the</span>
-                        <span class="badge-text-big">App Store</span>
-                    </span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-        <div class="wrapper">
-            <div class="footer-links">
+    <footer>
+        <div class="wrap">
+            <span>&copy; 2026 Manuel Couto · Dinner</span>
+            <nav aria-label="Footer">
+                <a href="dinner/blog/index.html">Blog</a>
                 <a href="policy.html">Privacy Policy</a>
                 <a href="support.html">Support</a>
-                <a href="dinner/blog/index.html">Blog</a>
                 <a href="index.html">Portfolio</a>
-            </div>
-            <p class="footer-copy">&copy; 2026 Manuel Couto · Dinner</p>
+            </nav>
         </div>
     </footer>
-
-    <script>
-        // Scroll reveal
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('animate-in');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.15 });
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-        // Decorative QR pattern
-        const QR = 15;
-        const finder = (x, y) => {
-            for (const [fx, fy] of [[0, 0], [QR - 7, 0], [0, QR - 7]]) {
-                const dx = x - fx, dy = y - fy;
-                if (dx >= 0 && dx < 7 && dy >= 0 && dy < 7) {
-                    const ring = Math.min(dx, dy, 6 - dx, 6 - dy);
-                    return ring !== 1;
-                }
-                if (dx >= -1 && dx <= 7 && dy >= -1 && dy <= 7) return false;
-            }
-            return null;
-        };
-        let qrHTML = '';
-        for (let y = 0; y < QR; y++) {
-            for (let x = 0; x < QR; x++) {
-                const f = finder(x, y);
-                const on = f === null ? ((x * 7 + y * 13 + x * y) % 5 < 2) : f;
-                qrHTML += on ? '<i></i>' : '<i class="o"></i>';
-            }
-        }
-        document.getElementById('qr').innerHTML = qrHTML;
-
-        // Swipe demo
-        const restaurants = [
-            { name: 'Sakura Sushi Bar', meta: 'Japanese · €€ · ★ 4.8 · 0.4 km', tags: ['Sushi', 'Omakase'], emoji: '🍣', bg: 'linear-gradient(150deg,#fecdd3,#fb7185)', group: true },
-            { name: 'Forno Napoletano', meta: 'Pizza · € · ★ 4.6 · 0.9 km', tags: ['Wood-fired', 'Vegan options'], emoji: '🍕', bg: 'linear-gradient(150deg,#fde68a,#f97316)', group: false },
-            { name: 'La Taquería', meta: 'Mexican · € · ★ 4.5 · 1.2 km', tags: ['Tacos', 'Margaritas'], emoji: '🌮', bg: 'linear-gradient(150deg,#bbf7d0,#22c55e)', group: true },
-            { name: 'Smash & Co.', meta: 'Burgers · €€ · ★ 4.4 · 0.7 km', tags: ['Smash burgers', 'Late night'], emoji: '🍔', bg: 'linear-gradient(150deg,#fed7aa,#ea580c)', group: false },
-            { name: 'Ramen Ichi', meta: 'Ramen · €€ · ★ 4.7 · 1.5 km', tags: ['Tonkotsu', 'Cosy'], emoji: '🍜', bg: 'linear-gradient(150deg,#e9d5ff,#a855f7)', group: true }
-        ];
-
-        const deck = document.getElementById('deck');
-        const match = document.getElementById('match');
-        let queue = [];
-
-        function cardHTML(r) {
-            return `
-                <span class="stamp stamp--yes">YUM</span>
-                <span class="stamp stamp--no">NOPE</span>
-                <div class="r-photo" style="background:${r.bg}">
-                    <div class="r-dots"><span></span><span></span><span></span></div>
-                    ${r.emoji}
-                </div>
-                <div class="r-info">
-                    <div class="r-name">${r.name}</div>
-                    <div class="r-meta">${r.meta}</div>
-                    <div class="r-tags"><span class="r-tag r-tag--open">Open now</span>${r.tags.map(t => `<span class="r-tag">${t}</span>`).join('')}</div>
-                </div>`;
-        }
-
-        function render() {
-            deck.innerHTML = '';
-            if (!queue.length) {
-                deck.innerHTML = '<div class="deck-empty"><div style="font-size:2.5rem">🍽️</div>That\'s everywhere nearby for now.<button type="button" id="deck-reset">Start again</button></div>';
-                document.getElementById('deck-reset').addEventListener('click', reset);
-                return;
-            }
-            // Render bottom-up so the first restaurant ends up on top
-            queue.slice(0, 3).reverse().forEach((r, i, arr) => {
-                const el = document.createElement('div');
-                el.className = 'r-card';
-                el.innerHTML = cardHTML(r);
-                if (i === arr.length - 1) {
-                    el.classList.add('is-top');
-                    el.setAttribute('aria-label', r.name + ', ' + r.meta);
-                    attachDrag(el);
-                }
-                deck.appendChild(el);
-            });
-        }
-
-        function reset() {
-            queue = restaurants.slice();
-            render();
-        }
-
-        function swipe(liked) {
-            const top = deck.querySelector('.r-card.is-top');
-            if (!top || top.dataset.leaving) return;
-            top.dataset.leaving = '1';
-            const r = queue[0];
-            top.querySelector(liked ? '.stamp--yes' : '.stamp--no').style.opacity = 1;
-            top.style.transform = `translateX(${liked ? 420 : -420}px) rotate(${liked ? 24 : -24}deg)`;
-            top.style.opacity = 0;
-            setTimeout(() => {
-                queue.shift();
-                render();
-                if (liked && r.group) showMatch(r);
-            }, 300);
-        }
-
-        function showMatch(r) {
-            document.getElementById('match-emoji').textContent = r.emoji;
-            document.getElementById('match-text').textContent = 'All 4 of you want ' + r.name + '.';
-            match.classList.add('is-on');
-            document.getElementById('match-close').focus({ preventScroll: true });
-        }
-
-        document.getElementById('match-close').addEventListener('click', () => match.classList.remove('is-on'));
-        document.getElementById('btn-yes').addEventListener('click', () => swipe(true));
-        document.getElementById('btn-no').addEventListener('click', () => swipe(false));
-
-        function attachDrag(el) {
-            let startX = 0, dx = 0, dragging = false;
-            const yes = el.querySelector('.stamp--yes');
-            const no = el.querySelector('.stamp--no');
-
-            el.addEventListener('pointerdown', e => {
-                dragging = true;
-                startX = e.clientX;
-                dx = 0;
-                el.setPointerCapture(e.pointerId);
-                el.classList.add('is-dragging');
-            });
-            el.addEventListener('pointermove', e => {
-                if (!dragging) return;
-                dx = e.clientX - startX;
-                el.style.transform = `translateX(${dx}px) rotate(${dx / 14}deg)`;
-                yes.style.opacity = Math.min(Math.max(dx / 90, 0), 1);
-                no.style.opacity = Math.min(Math.max(-dx / 90, 0), 1);
-            });
-            const end = () => {
-                if (!dragging) return;
-                dragging = false;
-                el.classList.remove('is-dragging');
-                if (Math.abs(dx) > 90) {
-                    swipe(dx > 0);
-                } else {
-                    el.style.transform = '';
-                    yes.style.opacity = no.style.opacity = 0;
-                }
-            };
-            el.addEventListener('pointerup', end);
-            el.addEventListener('pointercancel', end);
-        }
-
-        reset();
-    </script>
 
     <script>
         // Links shared from the app (Dinner.html?place=…&name=…): with Dinner
@@ -1766,7 +566,6 @@
             }
         })();
     </script>
-
 </body>
 
 </html>

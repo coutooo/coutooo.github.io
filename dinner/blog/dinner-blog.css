@@ -1,0 +1,75 @@
+/* Dinner's blog: the app's monochrome look on top of the shared
+   app-blog.css (Plus Jakarta Sans, ink accents, photo covers). */
+
+:root {
+    --bg: #f4f4f5;
+    --accent: #1c1c1e;
+    --accent-soft: #e9e9eb;
+    --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.post-cover,
+.post-card-cover {
+    position: relative;
+    background: #e9e9eb;
+}
+
+.post-cover {
+    min-height: 0;
+    aspect-ratio: 2.4 / 1;
+}
+
+.post-cover img,
+.post-card-cover img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* "Get the app" box inside an article */
+.prose .app-box {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    margin: 36px 0;
+    padding: 22px 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.prose .app-box img {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    flex: none;
+    margin: 0;
+}
+
+.prose .app-box p {
+    margin: 0;
+    font-size: 0.98rem;
+}
+
+.prose .app-box a {
+    white-space: nowrap;
+    font-weight: 700;
+}
+
+.prose .note {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+@media (max-width: 720px) {
+    .post-cover {
+        aspect-ratio: 16 / 10;
+    }
+
+    .prose .app-box {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

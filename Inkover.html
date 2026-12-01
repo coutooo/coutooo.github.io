@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inkover – AI Tattoo Cover-Up Designer for iPhone</title>
+    <meta name="description"
+        content="Inkover shows you a realistic tattoo cover-up on your own skin before you book. Photograph the old tattoo, paint over what to hide, describe your idea and drag to compare." />
+    <link rel="canonical" href="https://coutooo.github.io/Inkover.html" />
+    <meta name="apple-itunes-app" content="app-id=6804653220" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Inkover – see your tattoo cover-up before it's permanent" />
+    <meta property="og:description"
+        content="Photograph the tattoo you've outgrown, describe what it should become, and see a realistic cover-up on your own skin." />
+    <meta property="og:url" content="https://coutooo.github.io/Inkover.html" />
+    <meta property="og:image" content="https://coutooo.github.io/public/Inkover/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="public/Inkover/icon.png" />
+    <link rel="apple-touch-icon" href="public/Inkover/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Inkover: AI Tattoo Cover-Up",
+    "operatingSystem": "iOS 15.6 or later",
+    "applicationCategory": "DesignApplication",
+    "description": "See a realistic tattoo cover-up on your own skin before you book. Photograph the old tattoo, mark what to hide, describe your idea and compare before and after.",
+    "url": "https://coutooo.github.io/Inkover.html",
+    "downloadUrl": "https://apps.apple.com/us/app/inkover-ai-tattoo-cover-up/id6804653220",
+    "image": "https://coutooo.github.io/public/Inkover/og.jpg",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Manuel Couto", "url": "https://coutooo.github.io/" }
+}
+    </script>
+    <style>
+        :root {
+            --bg: #12100f;
+            --bg-alt: #1b1816;
+            --card: #211d1b;
+            --border: rgba(255, 255, 255, 0.08);
+            --text: #f4efe9;
+            --muted: #a8a09a;
+            --accent: #e0673b;
+            --accent-soft: rgba(224, 103, 59, 0.14);
+            --radius: 24px;
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: inherit; }
+        img { display: block; max-width: 100%; height: auto; }
+        .wrapper { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+        /* --- Nav ----------------------------------------------- */
+        .nav {
+            position: sticky; top: 0; z-index: 100;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 14px 32px;
+            background: rgba(18, 16, 15, 0.82);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-brand { display: flex; align-items: center; gap: 12px; font-weight: 800; text-decoration: none; letter-spacing: -0.01em; }
+        .nav-logo { width: 40px; height: 40px; border-radius: 10px; }
+        .nav-links { display: flex; align-items: center; gap: 24px; }
+        .nav-links a { text-decoration: none; font-size: 0.95rem; font-weight: 500; color: var(--muted); transition: color .2s; }
+        .nav-links a:hover { color: var(--text); }
+        .nav-links .nav-cta { background: var(--text); color: var(--bg); padding: 9px 18px; border-radius: 999px; font-weight: 600; }
+        .nav-links .nav-cta:hover { color: var(--bg); opacity: .9; }
+
+        /* --- Hero ---------------------------------------------- */
+        .hero { padding: 72px 0 40px; background: radial-gradient(ellipse at 70% 10%, rgba(224, 103, 59, .18), transparent 60%); }
+        .hero-content { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+        .eyebrow { display: inline-block; color: var(--accent); font-weight: 700; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 18px; }
+        .hero-title { font-size: clamp(2.6rem, 6vw, 4.4rem); font-weight: 900; line-height: 1.02; letter-spacing: -0.035em; margin-bottom: 22px; }
+        .hero-desc { font-size: 1.15rem; color: var(--muted); max-width: 520px; margin-bottom: 30px; }
+        .hero-points { list-style: none; display: grid; gap: 10px; margin-bottom: 34px; color: var(--text); }
+        .hero-points li { display: flex; gap: 10px; align-items: baseline; }
+        .hero-points li::before { content: "✦"; color: var(--accent); }
+        .hero-shot { border-radius: 32px; overflow: hidden; box-shadow: 0 40px 80px rgba(0, 0, 0, .55); max-width: 340px; margin-left: auto; }
+
+        .app-store-badge {
+            display: inline-flex; align-items: center; gap: 12px;
+            background: var(--text); color: var(--bg);
+            padding: 12px 24px; border-radius: 14px; text-decoration: none;
+            transition: transform .2s, box-shadow .2s;
+        }
+        .app-store-badge:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(224, 103, 59, .25); }
+        .badge-text { display: flex; flex-direction: column; line-height: 1.15; }
+        .badge-text-small { font-size: .72rem; font-weight: 500; }
+        .badge-text-big { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+
+        /* --- Steps --------------------------------------------- */
+        .section { padding: 72px 0; }
+        .section-title { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 14px; }
+        .section-sub { color: var(--muted); max-width: 620px; font-size: 1.05rem; margin-bottom: 40px; }
+        .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: step; }
+        .step { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; }
+        .step::before { counter-increment: step; content: "0" counter(step); display: block; color: var(--accent); font-weight: 800; font-size: .9rem; margin-bottom: 14px; }
+        .step h3 { font-size: 1.1rem; margin-bottom: 8px; }
+        .step p { color: var(--muted); font-size: .95rem; }
+
+        /* --- Showcase ------------------------------------------ */
+        .showcase-row { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 40px 0; }
+        .showcase-row--reverse .showcase-text { order: 2; }
+        .showcase-text h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 16px; }
+        .showcase-text p { color: var(--muted); font-size: 1.08rem; max-width: 460px; }
+        .showcase-img { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 32px; padding: 32px; display: flex; justify-content: center; }
+        .showcase-img img { max-width: 300px; width: 100%; border-radius: 22px; box-shadow: 0 30px 60px rgba(0, 0, 0, .5); }
+
+        /* --- Styles chips -------------------------------------- */
+        .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+        .chip { background: var(--accent-soft); color: #f3b39a; border-radius: 999px; padding: 7px 14px; font-size: .88rem; font-weight: 600; }
+
+        /* --- Audience ------------------------------------------ */
+        .audience { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .audience-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; }
+        .audience-card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+        .audience-card p { color: var(--muted); }
+
+        /* --- FAQ ----------------------------------------------- */
+        .faq { display: grid; gap: 12px; max-width: 780px; }
+        .faq details { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px 22px; }
+        .faq summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq summary::after { content: "+"; color: var(--accent); font-weight: 700; }
+        .faq details[open] summary::after { content: "–"; }
+        .faq details p { color: var(--muted); margin-top: 10px; }
+
+        /* --- Blog ---------------------------------------------- */
+        .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+        .blog-card { display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 20px; background: var(--card); border: 1px solid var(--border); text-decoration: none; transition: transform .2s, border-color .2s; }
+        .blog-card:hover { transform: translateY(-3px); border-color: rgba(224, 103, 59, .5); }
+        .blog-card span { font-size: 1.8rem; }
+        .blog-card strong { font-size: 1.02rem; line-height: 1.35; }
+        .blog-more { margin-top: 20px; }
+        .blog-more a { color: var(--accent); font-weight: 600; text-decoration: none; }
+
+        /* --- CTA ----------------------------------------------- */
+        .cta { text-align: center; padding: 88px 0; background: radial-gradient(ellipse at 50% 100%, rgba(224, 103, 59, .2), transparent 65%); }
+        .cta h2 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; letter-spacing: -0.035em; line-height: 1.05; margin-bottom: 14px; }
+        .cta p { color: var(--muted); margin-bottom: 30px; }
+
+        /* --- Footer -------------------------------------------- */
+        .site-footer { border-top: 1px solid var(--border); padding: 32px 0 40px; text-align: center; }
+        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin-bottom: 12px; }
+        .footer-links a { color: var(--muted); text-decoration: none; font-size: .92rem; }
+        .footer-links a:hover { color: var(--text); }
+        .footer-copy { color: var(--muted); font-size: .85rem; }
+
+        @media (max-width: 900px) {
+            .hero-content, .showcase-row, .audience { grid-template-columns: 1fr; }
+            .showcase-row--reverse .showcase-text { order: 0; }
+            .hero-shot { margin: 0 auto; }
+            .steps { grid-template-columns: 1fr 1fr; }
+            .showcase-row { gap: 28px; }
+        }
+
+        @media (max-width: 560px) {
+            .nav { padding: 12px 16px; }
+            .nav-links { gap: 14px; }
+            .nav-links a:not(.nav-cta) { display: none; }
+            .wrapper { padding: 0 16px; }
+            .hero { padding-top: 44px; }
+            .steps { grid-template-columns: 1fr; }
+            .showcase-img { padding: 20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="nav">
+        <a href="index.html" class="nav-brand">
+            <img src="public/Inkover/icon.png" alt="" class="nav-logo" />
+            Inkover
+        </a>
+        <div class="nav-links">
+            <a href="inkover/blog/">Blog</a>
+            <a href="index.html">Portfolio</a>
+            <a href="https://apps.apple.com/us/app/inkover-ai-tattoo-cover-up/id6804653220" target="_blank"
+                rel="noopener" class="nav-cta">Get the app</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="wrapper hero-content">
+            <div>
+                <span class="eyebrow">AI tattoo cover-ups</span>
+                <h1 class="hero-title">See your cover-up before it's permanent.</h1>
+                <p class="hero-desc">
+                    Outgrown a tattoo? Inkover designs a realistic cover-up over it, on a photo of your own
+                    skin, so you can walk into the studio knowing exactly what you want.
+                </p>
+                <ul class="hero-points">
+                    <li>Built around how real cover-ups work: dark, dense ink where the old tattoo sits</li>
+                    <li>Drag a divider to compare the old tattoo and the new piece</li>
+                    <li>Only pay for designs that finish</li>
+                </ul>
+                <a href="https://apps.apple.com/us/app/inkover-ai-tattoo-cover-up/id6804653220" target="_blank"
+                    rel="noopener" class="app-store-badge">
+                    <svg width="24" height="28" viewBox="0 0 24 28" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M19.67 23.36c-1.01 1.49-2.06 2.96-3.72 2.99-1.63.03-2.15-.97-4.01-.97-1.86 0-2.43.94-3.97.99-1.6.06-2.82-1.61-3.84-3.09C1.9 20.14.5 14.3.5 10.78c0-3.46 2.24-5.3 4.44-5.33 1.87-.04 3.22 1.13 4.37 1.13 1.15 0 2.7-1.4 4.89-1.23 1.27.05 3.49.5 4.81 2.28-.1.06-2.36 1.37-2.33 4.12.05 3.3 2.87 4.42 2.91 4.44-.04.09-.45 1.53-1.45 2.97l.53.2zM16.11 1C16.13 1.01 16.15 1.01 16.17 1.01c1.57.16 2.61 1.63 2.5 3.11-.01.15-.04.29-.09.43-1.35.16-2.65-1.02-2.77-2.51-.02-.17-.01-.35.02-.51.1-.17.19-.35.28-.53z" />
+                    </svg>
+                    <span class="badge-text">
+                        <span class="badge-text-small">Download on the</span>
+                        <span class="badge-text-big">App Store</span>
+                    </span>
+                </a>
+            </div>
+            <div class="hero-shot">
+                <img src="public/Inkover/01_cover_any_tattoo.jpg" width="640" height="1391"
+                    alt="Inkover before and after: a plain forearm tattoo covered by a Japanese koi and waves design" />
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="wrapper">
+            <h2 class="section-title">From old ink to new piece in four steps</h2>
+            <p class="section-sub">No guessing, no sketches that look nothing like your arm. You see the cover-up where
+                it will actually live.</p>
+            <div class="steps">
+                <div class="step">
+                    <h3>Snap the tattoo</h3>
+                    <p>Take a clear, well-lit photo of the tattoo you want gone, or pick one from your library.</p>
+                </div>
+                <div class="step">
+                    <h3>Paint what to hide</h3>
+                    <p>Brush over the exact ink you want covered, from faded lettering to an old name.</p>
+                </div>
+                <div class="step">
+                    <h3>Describe your vision</h3>
+                    <p>Subject, colours, mood, what goes around it. Add a reference design if you have one.</p>
+                </div>
+                <div class="step">
+                    <h3>Compare and save</h3>
+                    <p>Drag to see before and after, then save a high-resolution image to show your artist.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+        <div class="wrapper">
+            <div class="showcase-row">
+                <div class="showcase-text">
+                    <h2>Describe it in your own words.</h2>
+                    <p>Write as much as you like: a koi swimming through dark waves, a few cherry blossoms, black and
+                        grey with the fish in deep orange. Everything you name goes into the design.</p>
+                </div>
+                <div class="showcase-img">
+                    <img src="public/Inkover/02_describe_your_vision.jpg" width="640" height="1391" loading="lazy"
+                        alt="Inkover brief screen where you describe the cover-up you want" />
+                </div>
+            </div>
+
+            <div class="showcase-row showcase-row--reverse">
+                <div class="showcase-text">
+                    <h2>Try every style on the same tattoo.</h2>
+                    <p>See the same old tattoo reimagined in the styles that cover best, and pick the direction you
+                        love before you book a consultation.</p>
+                    <div class="chips">
+                        <span class="chip">Japanese Irezumi</span>
+                        <span class="chip">Bold Traditional</span>
+                        <span class="chip">Blackwork</span>
+                        <span class="chip">Neo-Traditional</span>
+                        <span class="chip">Dark Floral</span>
+                        <span class="chip">Geometric</span>
+                        <span class="chip">Illustrative</span>
+                    </div>
+                </div>
+                <div class="showcase-img">
+                    <img src="public/Inkover/03_try_every_style.jpg" width="640" height="1391" loading="lazy"
+                        alt="The same tattoo covered in several tattoo styles" />
+                </div>
+            </div>
+
+            <div class="showcase-row">
+                <div class="showcase-text">
+                    <h2>Start from a design you love.</h2>
+                    <p>Add a flash sheet, an artist's piece or your own sketch, and Inkover builds the cover-up around
+                        its subject and style.</p>
+                </div>
+                <div class="showcase-img">
+                    <img src="public/Inkover/04_add_a_reference.jpg" width="640" height="1391" loading="lazy"
+                        alt="Adding a reference tattoo design in Inkover" />
+                </div>
+            </div>
+
+            <div class="showcase-row showcase-row--reverse">
+                <div class="showcase-text">
+                    <h2>Paint over exactly what to hide.</h2>
+                    <p>A simple brush marks the old ink. Inkover places dense, dark areas of the new design where they
+                        are needed, the way a cover-up artist would.</p>
+                </div>
+                <div class="showcase-img">
+                    <img src="public/Inkover/05_mark_what_to_hide.jpg" width="640" height="1391" loading="lazy"
+                        alt="Marking the old tattoo with a brush in Inkover" />
+                </div>
+            </div>
+
+            <div class="showcase-row">
+                <div class="showcase-text">
+                    <h2>Drag to see it covered.</h2>
+                    <p>Slide between your original photo and the cover-up to check every edge, then save it in high
+                        resolution to take to your tattoo artist.</p>
+                </div>
+                <div class="showcase-img">
+                    <img src="public/Inkover/06_drag_to_compare.jpg" width="640" height="1391" loading="lazy"
+                        alt="Before and after slider comparing the old tattoo and the cover-up" />
+                </div>
+            </div>
+
+            <div class="showcase-row showcase-row--reverse">
+                <div class="showcase-text">
+                    <h2>Only pay for finished designs.</h2>
+                    <p>Credits are only used when a cover-up is delivered. Lose signal or close the app mid-design and
+                        it's waiting in Your Creations when you're back. Your photos stay on your phone.</p>
+                </div>
+                <div class="showcase-img">
+                    <img src="public/Inkover/07_fair.jpg" width="640" height="1391" loading="lazy"
+                        alt="Inkover only charges for cover-ups that finish" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+        <div class="wrapper">
+            <h2 class="section-title">Made for people with tattoos, and the artists who cover them</h2>
+            <p class="section-sub">A cover-up is a big commitment. Seeing it first takes the guesswork out for both
+                sides of the chair.</p>
+            <div class="audience">
+                <div class="audience-card">
+                    <h3>If you're getting a cover-up</h3>
+                    <p>Faded lettering, an ex's name, a piece that's not you any more. See what's realistic on your skin
+                        before the needle, and arrive at your consultation with a clear idea.</p>
+                </div>
+                <div class="audience-card">
+                    <h3>If you're a tattoo artist</h3>
+                    <p>Speed up consultations, test compositions on the client's own photo and show what can and can't
+                        be covered, before you draw the stencil.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+        <div class="wrapper">
+            <h2 class="section-title">From the blog</h2>
+            <p class="section-sub">Honest guides to tattoo cover-ups: what can be covered, what it costs and which
+                designs work best.</p>
+            <div class="blog-grid">
+                <a class="blog-card" href="inkover/blog/can-any-tattoo-be-covered-up.html"><span aria-hidden="true">🤔</span><strong>Can any tattoo be covered up?</strong></a>
+                <a class="blog-card" href="inkover/blog/tattoo-cover-up-ideas.html"><span aria-hidden="true">🐉</span><strong>The best tattoo cover-up ideas and styles</strong></a>
+                <a class="blog-card" href="inkover/blog/laser-fading-before-cover-up.html"><span aria-hidden="true">✨</span><strong>Laser fading before a cover-up</strong></a>
+                <a class="blog-card" href="inkover/blog/tattoo-cover-up-cost.html"><span aria-hidden="true">💸</span><strong>How much does a tattoo cover-up cost?</strong></a>
+                <a class="blog-card" href="inkover/blog/cover-up-name-tattoo.html"><span aria-hidden="true">💔</span><strong>How to cover up a name tattoo</strong></a>
+            </div>
+            <p class="blog-more"><a href="inkover/blog/">All guides →</a></p>
+        </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+        <div class="wrapper">
+            <h2 class="section-title">Questions</h2>
+            <div class="faq">
+                <details>
+                    <summary>Is the cover-up preview realistic?</summary>
+                    <p>Inkover is built around real cover-up principles, putting dark, dense ink where the old tattoo
+                        is, and renders the design on your own photo. It's a preview to plan with: your artist will
+                        adapt the final design to your skin and the old ink.</p>
+                </details>
+                <details>
+                    <summary>Is Inkover free?</summary>
+                    <p>The app is free to download. Designs use credits, which you can buy in packs in the app. A
+                        design that doesn't finish is never charged.</p>
+                </details>
+                <details>
+                    <summary>What happens to my photos?</summary>
+                    <p>Your creations are saved on your phone. Photos are only sent to generate the design and are
+                        never shared publicly.</p>
+                </details>
+                <details>
+                    <summary>Which iPhones does it work on?</summary>
+                    <p>Any iPhone running iOS 15.6 or later.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="wrapper">
+            <h2>Turn old ink into your favourite tattoo.</h2>
+            <p>See it on your skin first. Then book with confidence.</p>
+            <a href="https://apps.apple.com/us/app/inkover-ai-tattoo-cover-up/id6804653220" target="_blank"
+                rel="noopener" class="app-store-badge">
+                <svg width="24" height="28" viewBox="0 0 24 28" fill="currentColor" aria-hidden="true">
+                    <path
+                        d="M19.67 23.36c-1.01 1.49-2.06 2.96-3.72 2.99-1.63.03-2.15-.97-4.01-.97-1.86 0-2.43.94-3.97.99-1.6.06-2.82-1.61-3.84-3.09C1.9 20.14.5 14.3.5 10.78c0-3.46 2.24-5.3 4.44-5.33 1.87-.04 3.22 1.13 4.37 1.13 1.15 0 2.7-1.4 4.89-1.23 1.27.05 3.49.5 4.81 2.28-.1.06-2.36 1.37-2.33 4.12.05 3.3 2.87 4.42 2.91 4.44-.04.09-.45 1.53-1.45 2.97l.53.2zM16.11 1C16.13 1.01 16.15 1.01 16.17 1.01c1.57.16 2.61 1.63 2.5 3.11-.01.15-.04.29-.09.43-1.35.16-2.65-1.02-2.77-2.51-.02-.17-.01-.35.02-.51.1-.17.19-.35.28-.53z" />
+                </svg>
+                <span class="badge-text">
+                    <span class="badge-text-small">Download on the</span>
+                    <span class="badge-text-big">App Store</span>
+                </span>
+            </a>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="wrapper">
+            <div class="footer-links">
+                <a href="inkover/blog/">Blog</a>
+                <a href="https://tattoo-cover.vercel.app/privacy" target="_blank" rel="noopener">Privacy Policy</a>
+                <a href="https://tattoo-cover.vercel.app/terms" target="_blank" rel="noopener">Terms of Use</a>
+                <a href="support.html">Support</a>
+                <a href="index.html">Portfolio</a>
+            </div>
+            <p class="footer-copy">&copy; 2026 Manuel Couto · Inkover</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

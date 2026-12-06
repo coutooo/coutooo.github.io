@@ -4,1056 +4,662 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Soul Care – Screen Time Control</title>
+    <title>Soul Care – Screen Time Control &amp; App Blocker for iPhone</title>
     <meta name="description"
         content="Soul Care turns screen time into a living companion. Block apps and websites, run focus sessions with real stakes, and watch your Soul grow every time you put the phone down." />
+    <link rel="canonical" href="https://coutooo.github.io/SoulCare.html" />
+    <meta name="apple-itunes-app" content="app-id=6802470904" />
     <link rel="icon" href="public/SoulCare/icon.png" />
+    <link rel="apple-touch-icon" href="public/SoulCare/icon.png" />
+    <meta name="theme-color" content="#07070f" />
+    <meta property="og:type" content="website" />
     <meta property="og:title" content="Soul Care – Screen Time Control" />
     <meta property="og:description"
-        content="Raise a Soul that thrives when you're present and fades when you doomscroll. App blocking, focus sessions, and mindful unlocks — all on device." />
-    <meta property="og:image" content="public/SoulCare/icon.png" />
+        content="Raise a Soul that thrives when you're present and fades when you doomscroll. App blocking, focus sessions and mindful unlocks, all on device." />
+    <meta property="og:url" content="https://coutooo.github.io/SoulCare.html" />
+    <meta property="og:image" content="https://coutooo.github.io/public/SoulCare/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap"
         rel="stylesheet" />
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Soul Care – Screen Time Control",
+    "operatingSystem": "iOS",
+    "applicationCategory": "HealthApplication",
+    "url": "https://coutooo.github.io/SoulCare.html",
+    "image": "https://coutooo.github.io/public/SoulCare/icon.png",
+    "installUrl": "https://apps.apple.com/pt/app/soul-care-screen-time-control/id6802470904",
+    "author": { "@type": "Person", "name": "Manuel Couto", "url": "https://coutooo.github.io/" }
+}
+    </script>
     <style>
-        /* ============================================================
-           SOUL CARE – COSMIC LANDING PAGE
-           ============================================================ */
-
         :root {
-            --bg: #05060f;
-            --bg-alt: #0a0d1e;
-            --card: rgba(255, 255, 255, 0.04);
-            --card-hover: rgba(255, 255, 255, 0.07);
-            --border: rgba(255, 255, 255, 0.1);
-            --text: #f8fafc;
-            --text-muted: #9aa3bd;
-            --accent: #5b8cff;
-            --accent-deep: #3b5bdb;
-            --glow: #22d3ee;
-            --gradient: linear-gradient(135deg, #5b8cff 0%, #8b5cf6 100%);
-            --radius: 24px;
-            --radius-lg: 32px;
-            --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --bg: #07070f;
+            --bg-2: #0c0c19;
+            --ink: #f5f6fb;
+            --muted: #9a9fbd;
+            --dim: #6b7090;
+            --line: rgba(255, 255, 255, 0.08);
+            --line-2: rgba(255, 255, 255, 0.14);
+            --card: rgba(255, 255, 255, 0.035);
+            --blue: #6ea8ff;
+            --cyan: #7dd3fc;
+            --violet: #a78bfa;
+            --grad: linear-gradient(92deg, #9cc4ff 0%, #7dd3fc 45%, #c4b5fd 100%);
+            --display: 'Inter Tight', 'Inter', -apple-system, sans-serif;
+            --body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+            --r: 22px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
-            font-family: var(--font);
+            font-family: var(--body);
             background: var(--bg);
-            color: var(--text);
+            color: var(--ink);
             line-height: 1.6;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
+        img { display: block; max-width: 100%; height: auto; }
+        a { color: inherit; text-decoration: none; }
+        .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
-        /* Starfield backdrop */
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            background:
-                radial-gradient(900px 600px at 80% -5%, rgba(91, 140, 255, 0.18), transparent 65%),
-                radial-gradient(700px 500px at 10% 15%, rgba(139, 92, 246, 0.14), transparent 60%),
-                radial-gradient(600px 600px at 50% 100%, rgba(34, 211, 238, 0.08), transparent 60%);
-            pointer-events: none;
+        /* Ambient glow */
+        .aurora { position: absolute; inset: 0 0 auto 0; height: 1100px; overflow: hidden; pointer-events: none; z-index: 0; }
+        .aurora span {
+            position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55;
+            animation: drift 18s ease-in-out infinite alternate;
         }
+        .aurora span:nth-child(1) { width: 620px; height: 520px; left: -160px; top: -120px; background: #3b2a8f; }
+        .aurora span:nth-child(2) { width: 560px; height: 480px; right: -140px; top: -60px; background: #1d4ed8; animation-delay: -6s; opacity: .45; }
+        .aurora span:nth-child(3) { width: 520px; height: 420px; left: 35%; top: 360px; background: #0e7490; animation-delay: -12s; opacity: .25; }
+        @keyframes drift { to { transform: translate3d(60px, 40px, 0) scale(1.08); } }
 
-        /* --- Nav ----------------------------------------------- */
+        /* Labels & pills */
+        .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+        .pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 7px 14px; border-radius: 999px;
+            border: 1px solid var(--line-2); background: rgba(255, 255, 255, .04);
+            color: var(--muted); backdrop-filter: blur(8px);
+        }
+        .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 10px #4ade80; }
+        .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            height: 50px; padding: 0 24px; border-radius: 999px;
+            font-weight: 600; font-size: 15px; transition: transform .2s, background .2s, border-color .2s;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn--light { background: #fff; color: #07070f; }
+        .btn--light:hover { background: #e9edff; }
+        .btn--ghost { border: 1px solid var(--line-2); color: var(--ink); background: rgba(255, 255, 255, .03); }
+        .btn--ghost:hover { border-color: rgba(255, 255, 255, .3); }
+        .btn svg { width: 18px; height: 18px; }
+
+        /* Nav */
         .nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 16px 40px;
-            background: rgba(5, 6, 15, 0.72);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; z-index: 50;
+            border-bottom: 1px solid transparent;
+            transition: background .3s, border-color .3s;
         }
+        .nav.scrolled { background: rgba(7, 7, 15, .72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-color: var(--line); }
+        .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+        .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -.01em; }
+        .brand img { width: 34px; height: 34px; border-radius: 9px; }
+        .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; color: var(--muted); }
+        .nav-links a:not(.btn):hover { color: var(--ink); }
+        .nav .btn { height: 40px; padding: 0 18px; font-size: 14px; }
 
-        .nav-logo {
-            width: 45px;
-            height: 45px;
-            border-radius: 12px;
-            object-fit: cover;
+        /* Hero */
+        .hero { position: relative; padding: 72px 0 40px; text-align: center; }
+        .hero .wrap { position: relative; z-index: 1; }
+        .hero h1 {
+            font-family: var(--display); font-weight: 800;
+            font-size: clamp(44px, 8vw, 96px); line-height: .98; letter-spacing: -.045em;
+            margin: 26px auto 22px; max-width: 900px;
         }
+        .hero-sub { font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 580px; margin: 0 auto 34px; }
+        .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        .trust { margin-top: 26px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; color: var(--dim); }
+        .trust span::before { content: "✦ "; color: var(--violet); }
 
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 24px;
+        .stage {
+            position: relative; z-index: 1; margin: 64px auto 0; max-width: 1180px; padding: 0 24px;
         }
-
-        .nav-links a {
-            color: var(--text);
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 500;
-            transition: opacity 0.2s;
+        .stage-frame {
+            position: relative; border-radius: 28px; overflow: hidden;
+            border: 1px solid var(--line-2);
+            box-shadow: 0 40px 120px -30px rgba(59, 91, 219, .55), 0 0 0 1px rgba(255, 255, 255, .02) inset;
+            transform-origin: 50% 0;
         }
-
-        .nav-links a:hover {
-            opacity: 0.7;
-        }
-
-        .nav-cta {
-            background: var(--gradient);
-            color: #fff !important;
-            padding: 10px 24px;
-            border-radius: 50px;
-            font-weight: 600 !important;
-            box-shadow: 0 10px 30px rgba(91, 140, 255, 0.28);
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .nav-cta:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 16px 40px rgba(91, 140, 255, 0.4);
-            opacity: 1 !important;
-        }
-
-        /* --- Wrapper ------------------------------------------ */
-        .wrapper {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 40px;
-        }
-
-        /* --- Hero ---------------------------------------------- */
-        .hero {
-            padding: 90px 0 70px;
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 7px 16px;
-            border: 1px solid var(--border);
-            border-radius: 50px;
-            background: var(--card);
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            margin-bottom: 24px;
-        }
-
-        .hero-badge span.dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--glow);
-            box-shadow: 0 0 12px var(--glow);
-        }
-
-        .hero-content {
-            display: flex;
-            align-items: center;
-            gap: 60px;
-        }
-
-        .hero-left {
-            flex: 1;
-        }
-
-        .hero-title {
-            font-size: clamp(2.6rem, 6vw, 4.4rem);
-            font-weight: 900;
-            line-height: 1.05;
-            letter-spacing: -0.04em;
-            margin-bottom: 24px;
-        }
-
-        .hero-title span {
-            background: linear-gradient(120deg, #7cc4ff 0%, #8b5cf6 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-desc {
-            font-size: 1.15rem;
-            color: var(--text-muted);
-            max-width: 520px;
-            margin-bottom: 34px;
-        }
-
-        .hero-right {
-            flex: 0 0 340px;
-            display: flex;
-            justify-content: center;
-        }
-
-        .hero-icon-display {
-            position: relative;
-            width: 300px;
-            height: 300px;
-            border-radius: 60px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            box-shadow: 0 40px 90px rgba(59, 91, 219, 0.45);
+        .stage-frame img { width: 100%; aspect-ratio: 3840 / 1646; object-fit: cover; }
+        .chip {
+            position: absolute; display: flex; align-items: center; gap: 10px;
+            padding: 12px 16px; border-radius: 16px;
+            background: rgba(12, 12, 25, .62); border: 1px solid var(--line-2);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            font-size: 14px; font-weight: 600; text-align: left;
             animation: float 6s ease-in-out infinite;
         }
-
-        .hero-icon-display img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        @keyframes float {
-
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-14px);
-            }
-        }
-
-        /* --- App Store badge ----------------------------------- */
-        .app-store-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            background: #fff;
-            color: #05060f;
-            padding: 13px 26px;
-            border-radius: 14px;
-            text-decoration: none;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .app-store-badge:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 18px 40px rgba(255, 255, 255, 0.16);
-        }
-
-        .badge-text {
-            display: flex;
-            flex-direction: column;
-            line-height: 1.15;
-        }
-
-        .badge-text-small {
-            font-size: 0.7rem;
-            font-weight: 500;
-        }
-
-        .badge-text-big {
-            font-size: 1.15rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-        }
-
-        /* --- Stats strip --------------------------------------- */
-        .stats-strip {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 20px;
-            padding: 34px 0 90px;
-        }
-
-        .stat {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 26px 24px;
-            text-align: center;
-        }
-
-        .stat b {
-            display: block;
-            font-size: 2rem;
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .stat span {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        /* --- Sections ------------------------------------------ */
-        .section {
-            padding: 90px 0;
-        }
-
-        .section--alt {
-            background: var(--bg-alt);
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .section-eyebrow {
-            text-align: center;
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 14px;
-        }
-
-        .section-title {
-            font-size: clamp(2rem, 4.5vw, 3rem);
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            line-height: 1.12;
-            text-align: center;
-            margin-bottom: 16px;
-        }
-
-        .section-sub {
-            text-align: center;
-            color: var(--text-muted);
-            max-width: 620px;
-            margin: 0 auto 56px;
-            font-size: 1.05rem;
-        }
-
-        /* --- Features ------------------------------------------ */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 20px;
-        }
-
-        .feature-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 32px;
-            transition: background 0.25s, transform 0.25s, border-color 0.25s;
-        }
-
-        .feature-card:hover {
-            background: var(--card-hover);
-            border-color: rgba(91, 140, 255, 0.45);
-            transform: translateY(-4px);
-        }
-
-        .feature-icon {
-            font-size: 1.9rem;
-            display: block;
-            margin-bottom: 16px;
-        }
-
-        .feature-card h3 {
-            font-size: 1.15rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .feature-card p {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-        }
-
-        /* --- Blocking modes ------------------------------------ */
-        .modes-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
-        }
-
-        .mode-card {
-            border-radius: var(--radius);
-            padding: 32px;
-            border: 1px solid var(--border);
-            background: var(--card);
-        }
-
-        .mode-card--hard {
-            background: linear-gradient(160deg, rgba(91, 140, 255, 0.18), rgba(255, 255, 255, 0.03));
-            border-color: rgba(91, 140, 255, 0.35);
-        }
-
-        .mode-card--soft {
-            background: linear-gradient(160deg, rgba(139, 92, 246, 0.16), rgba(255, 255, 255, 0.03));
-            border-color: rgba(139, 92, 246, 0.32);
-        }
-
-        .mode-card--delay {
-            background: linear-gradient(160deg, rgba(34, 211, 238, 0.14), rgba(255, 255, 255, 0.03));
-            border-color: rgba(34, 211, 238, 0.3);
-        }
-
-        .mode-tag {
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            display: block;
-            margin-bottom: 12px;
-        }
-
-        .mode-card h3 {
-            font-size: 1.3rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .mode-card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        /* --- How it works -------------------------------------- */
-        .how-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 20px;
-        }
-
-        .how-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 34px 30px;
-        }
-
-        .how-step {
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--accent);
-            display: block;
-            margin-bottom: 14px;
-        }
-
-        .how-card h3 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .how-card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        /* --- Screenshots --------------------------------------- */
-        .shots {
-            display: flex;
-            gap: 24px;
-            overflow-x: auto;
-            padding: 8px 4px 26px;
-            scroll-snap-type: x mandatory;
-        }
-
-        .shot {
-            flex: 0 0 260px;
-            scroll-snap-align: center;
-        }
-
-        .shot img {
-            width: 100%;
-            border-radius: 20px;
-            border: 1px solid var(--border);
-            background: #fff;
-            display: block;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-        }
-
-        .shot span {
-            display: block;
-            margin-top: 14px;
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            text-align: center;
-        }
-
-        .shots::-webkit-scrollbar {
-            height: 6px;
-        }
-
-        .shots::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 10px;
-        }
-
-        /* --- Highlight ----------------------------------------- */
-        .highlight-row {
-            display: flex;
-            align-items: center;
-            gap: 60px;
-        }
-
-        .highlight-text {
-            flex: 1;
-        }
-
-        .highlight-text h2 {
-            font-size: clamp(1.9rem, 4vw, 2.7rem);
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            line-height: 1.15;
-            margin-bottom: 18px;
-        }
-
-        .highlight-text p {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            margin-bottom: 18px;
-        }
-
-        .highlight-list {
-            list-style: none;
-            display: grid;
-            gap: 12px;
-        }
-
-        .highlight-list li {
-            display: flex;
-            gap: 12px;
-            align-items: flex-start;
-            color: var(--text-muted);
-            font-size: 0.98rem;
-        }
-
-        .highlight-list li::before {
-            content: "✦";
-            color: var(--glow);
-            flex: none;
-        }
-
-        .highlight-visual {
-            flex: 0 0 300px;
-        }
-
-        .highlight-visual img {
-            width: 100%;
-            border-radius: 24px;
-            border: 1px solid var(--border);
-            background: #fff;
-            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
-            display: block;
-        }
-
-        /* --- Privacy band -------------------------------------- */
-        .privacy-band {
-            background: linear-gradient(140deg, rgba(91, 140, 255, 0.14), rgba(139, 92, 246, 0.1));
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 54px 44px;
-            text-align: center;
-        }
-
-        .privacy-band h2 {
-            font-size: clamp(1.7rem, 3.4vw, 2.3rem);
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            margin-bottom: 14px;
-        }
-
-        .privacy-band p {
-            color: var(--text-muted);
-            max-width: 640px;
-            margin: 0 auto;
-        }
-
-        /* --- CTA ----------------------------------------------- */
-        .cta-section {
-            padding: 100px 0;
-            text-align: center;
-        }
-
-        .cta-title {
-            font-size: clamp(2rem, 5vw, 3.2rem);
-            font-weight: 900;
-            letter-spacing: -0.04em;
-            line-height: 1.1;
-            margin-bottom: 16px;
-        }
-
-        .cta-sub {
-            color: var(--text-muted);
-            font-size: 1.08rem;
-            margin-bottom: 32px;
-        }
-
-        /* --- Footer -------------------------------------------- */
-        .site-footer {
-            border-top: 1px solid var(--border);
-            padding: 50px 0;
-            text-align: center;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 24px;
-            flex-wrap: wrap;
-            margin-bottom: 16px;
-        }
-
-        .footer-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.92rem;
-            transition: color 0.2s;
-        }
-
-        .footer-links a:hover {
-            color: var(--text);
-        }
-
-        .footer-copy {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-        }
-
-        .footer-note {
-            color: rgba(154, 163, 189, 0.6);
-            font-size: 0.78rem;
-            margin-top: 10px;
-        }
-
-        /* --- Animations ---------------------------------------- */
-        .animate-in {
-            animation: fadeUp 0.7s ease-out both;
-        }
-
-        .delay-1 {
-            animation-delay: 0.12s;
-        }
-
-        .delay-2 {
-            animation-delay: 0.24s;
-        }
-
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(22px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+        .chip small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; }
+        .chip i { font-style: normal; font-size: 20px; }
+        .chip--1 { left: 5%; top: 18%; }
+        .chip--2 { right: 5%; top: 40%; animation-delay: -2s; }
+        .chip--3 { left: 9%; bottom: 12%; animation-delay: -4s; }
+        @keyframes float { 50% { transform: translateY(-8px); } }
+
+        /* Stats */
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 72px; }
+        .stat { padding: 30px 24px; text-align: center; }
+        .stat + .stat { border-left: 1px solid var(--line); }
+        .stat b { display: block; font-family: var(--display); font-size: 40px; font-weight: 800; letter-spacing: -.03em; }
+        .stat span { color: var(--muted); font-size: 14px; }
+
+        /* Sections */
+        section { position: relative; }
+        .sec { padding: 120px 0; }
+        .sec-head { max-width: 720px; margin-bottom: 52px; }
+        .sec-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+        .sec-head .mono { color: var(--cyan); }
+        .sec-head h2 {
+            font-family: var(--display); font-weight: 800;
+            font-size: clamp(34px, 5vw, 58px); line-height: 1.02; letter-spacing: -.035em; margin: 14px 0 16px;
+        }
+        .sec-head p { color: var(--muted); font-size: 18px; }
+
+        /* Soul states */
+        .states { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+        .state { border-radius: var(--r); overflow: hidden; background: #0d0b14; border: 1px solid var(--line); transition: transform .35s; }
+        .state:hover { transform: translateY(-6px); }
+        .state img { width: 100%; aspect-ratio: 220 / 340; object-fit: cover; }
+        .scale { margin-top: 22px; display: flex; align-items: center; gap: 16px; color: var(--muted); }
+        .scale .bar { flex: 1; height: 6px; border-radius: 6px; background: linear-gradient(90deg, #7dd3fc, #a78bfa, #a3a3b5, #6b6390, #5f7356); }
+
+        /* Bento */
+        .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .card {
+            position: relative; overflow: hidden;
+            padding: 30px; border-radius: var(--r);
+            background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015));
+            border: 1px solid var(--line);
+            transition: border-color .3s, transform .3s;
+        }
+        .card:hover { border-color: var(--line-2); transform: translateY(-3px); }
+        .card .ico {
+            width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+            background: rgba(255, 255, 255, .06); border: 1px solid var(--line); font-size: 20px; margin-bottom: 22px;
+        }
+        .card h3 { font-family: var(--display); font-size: 22px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 10px; }
+        .card p { color: var(--muted); font-size: 15px; }
+        .card--tall { grid-row: span 2; display: flex; flex-direction: column; }
+        .card--tall .art { margin-top: auto; padding-top: 30px; display: grid; place-items: center; position: relative; }
+        .card--tall .art::before { content: ""; position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(110, 168, 255, .35), transparent 70%); }
+        .card--tall .art img { position: relative; width: 62%; animation: float 7s ease-in-out infinite; }
+        .card--wide { grid-column: span 2; }
+
+        /* Modes */
+        .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .mode { padding: 32px 30px 34px; border-radius: var(--r); border: 1px solid var(--line); background: var(--card); position: relative; overflow: hidden; }
+        .mode::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--c); box-shadow: 0 0 24px var(--c); }
+        .mode .mono { color: var(--c); }
+        .mode h3 { font-family: var(--display); font-size: 26px; letter-spacing: -.02em; margin: 14px 0 10px; }
+        .mode p { color: var(--muted); }
+
+        /* Library (screens) */
+        .lib-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+        .lib-head .sec-head { margin-bottom: 0; }
+        .lib-nav { display: flex; gap: 10px; flex-shrink: 0; }
+        .lib-nav button {
+            width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-2);
+            background: rgba(255, 255, 255, .03); color: var(--ink); font-size: 18px; cursor: pointer; transition: background .2s;
+        }
+        .lib-nav button:hover { background: rgba(255, 255, 255, .1); }
+        .lib {
+            display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 280px); gap: 18px;
+            overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px;
+            scrollbar-width: none;
+        }
+        .lib::-webkit-scrollbar { display: none; }
+        .shot { scroll-snap-align: start; }
+        .shot figure { border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); background: #1a1840; transition: transform .35s, border-color .35s; }
+        .shot:hover figure { transform: translateY(-6px); border-color: var(--line-2); }
+        .shot-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+        .shot-meta strong { font-family: var(--display); font-size: 17px; letter-spacing: -.01em; }
+        .tag { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); }
+
+        /* Detox split */
+        .split { display: grid; grid-template-columns: 1.05fr .95fr; gap: 64px; align-items: center; }
+        .steps { list-style: none; margin-top: 30px; display: grid; gap: 10px; }
+        .steps li { display: flex; gap: 16px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: var(--muted); }
+        .steps li b { font-family: var(--mono); font-size: 12px; color: var(--cyan); padding-top: 3px; }
+        .steps li strong { color: var(--ink); font-weight: 600; }
+        .split-art { position: relative; display: grid; place-items: center; }
+        .split-art::before { content: ""; position: absolute; width: 90%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(124, 92, 255, .35), transparent 65%); filter: blur(10px); }
+        .split-art img { position: relative; width: min(290px, 100%); border-radius: 28px; border: 1px solid var(--line-2); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .8); }
+
+        /* How */
+        .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+        .how div { padding: 36px 32px; }
+        .how div + div { border-left: 1px solid var(--line); }
+        .how .num { font-family: var(--display); font-size: 56px; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+        .how h3 { font-family: var(--display); font-size: 21px; margin: 18px 0 8px; letter-spacing: -.01em; }
+        .how p { color: var(--muted); font-size: 15px; }
+
+        /* Privacy */
+        .privacy {
+            display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center;
+            padding: 40px; border-radius: 28px; border: 1px solid var(--line);
+            background: radial-gradient(600px 200px at 0% 0%, rgba(74, 222, 128, .09), transparent 70%), var(--card);
+        }
+        .privacy .lock { width: 72px; height: 72px; border-radius: 20px; display: grid; place-items: center; font-size: 30px; background: rgba(74, 222, 128, .1); border: 1px solid rgba(74, 222, 128, .25); }
+        .privacy h2 { font-family: var(--display); font-size: 28px; letter-spacing: -.02em; margin-bottom: 6px; }
+        .privacy p { color: var(--muted); }
+
+        /* Blog */
+        .posts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .post { padding: 24px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); display: flex; flex-direction: column; gap: 14px; transition: border-color .3s, transform .3s; }
+        .post:hover { border-color: var(--line-2); transform: translateY(-3px); }
+        .post span { font-size: 26px; }
+        .post strong { font-family: var(--display); font-weight: 600; font-size: 17px; line-height: 1.3; letter-spacing: -.01em; }
+        .post em { margin-top: auto; font-style: normal; color: var(--cyan); font-size: 14px; }
+        .more-link { margin-top: 26px; text-align: center; }
+        .more-link a { color: var(--muted); border-bottom: 1px solid var(--line-2); padding-bottom: 2px; }
+        .more-link a:hover { color: var(--ink); }
+
+        /* CTA */
+        .cta { text-align: center; padding: 140px 0 120px; overflow: hidden; }
+        .cta::before { content: ""; position: absolute; left: 50%; top: 40%; width: 900px; height: 500px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(91, 110, 255, .35), transparent); pointer-events: none; }
+        .cta .wrap { position: relative; }
+        .cta img { width: 96px; height: 96px; border-radius: 24px; margin: 0 auto 30px; box-shadow: 0 20px 60px -10px rgba(110, 168, 255, .6); }
+        .cta h2 { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 6.5vw, 78px); line-height: 1; letter-spacing: -.045em; margin-bottom: 18px; }
+        .cta p { color: var(--muted); font-size: 18px; margin-bottom: 34px; }
+
+        /* Footer */
+        footer { border-top: 1px solid var(--line); padding: 40px 0 50px; color: var(--dim); font-size: 14px; }
+        footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .f-links { display: flex; gap: 22px; flex-wrap: wrap; }
+        .f-links a:hover { color: var(--ink); }
+
+        /* Reveal */
+        .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1); }
+        .reveal.in { opacity: 1; transform: none; }
+        .d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; } .d3 { transition-delay: .24s; } .d4 { transition-delay: .32s; }
 
         @media (prefers-reduced-motion: reduce) {
-
-            .animate-in,
-            .hero-icon-display {
-                animation: none;
-            }
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .reveal { opacity: 1; transform: none; }
+            html { scroll-behavior: auto; }
         }
 
-        /* --- Responsive ---------------------------------------- */
-        @media (max-width: 900px) {
-            .hero-content {
-                flex-direction: column-reverse;
-                text-align: center;
-                gap: 40px;
-            }
-
-            .hero-desc {
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .hero-right {
-                flex: none;
-            }
-
-            .highlight-row {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .highlight-list li {
-                justify-content: center;
-                text-align: left;
-            }
-
-            .highlight-visual {
-                flex: none;
-                max-width: 260px;
-            }
+        @media (max-width: 960px) {
+            .bento { grid-template-columns: 1fr 1fr; }
+            .card--tall { grid-row: auto; grid-column: span 2; }
+            .card--tall .art img { width: 40%; }
+            .modes, .how { grid-template-columns: 1fr; }
+            .how div + div { border-left: 0; border-top: 1px solid var(--line); }
+            .split { grid-template-columns: 1fr; gap: 48px; }
+            .posts { grid-template-columns: 1fr 1fr; }
         }
-
-        @media (max-width: 640px) {
-            .nav {
-                padding: 14px 20px;
-            }
-
-            .nav-links {
-                gap: 16px;
-            }
-
-            .nav-links a:not(.nav-cta) {
-                display: none;
-            }
-
-            .wrapper {
-                padding: 0 20px;
-            }
-
-            .hero {
-                padding: 56px 0 40px;
-            }
-
-            .section {
-                padding: 64px 0;
-            }
-
-            .hero-icon-display {
-                width: 220px;
-                height: 220px;
-                border-radius: 46px;
-            }
-
-            .privacy-band {
-                padding: 40px 24px;
-            }
+        @media (max-width: 700px) {
+            .nav-links a:not(.btn) { display: none; }
+            .hero { padding-top: 48px; }
+            .stage { margin-top: 44px; padding: 0 12px; }
+            .stage-frame { border-radius: 20px; }
+            .stage-frame img { aspect-ratio: 4 / 3; }
+            .chip { padding: 9px 12px; font-size: 12px; border-radius: 12px; }
+            .chip small { font-size: 10px; }
+            .chip--1 { left: 4%; top: 6%; }
+            .chip--2 { right: 4%; top: auto; bottom: 8%; }
+            .chip--3 { display: none; }
+            .stats { margin-top: 48px; }
+            .stat { padding: 22px 8px; }
+            .stat b { font-size: 28px; }
+            .stat span { font-size: 12px; line-height: 1.4; display: block; }
+            .sec { padding: 84px 0; }
+            .states { grid-template-columns: repeat(5, 46%); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+            .states::-webkit-scrollbar { display: none; }
+            .state { scroll-snap-align: start; }
+            .bento { grid-template-columns: 1fr; }
+            .card--tall, .card--wide { grid-column: auto; }
+            .lib-head { flex-direction: column; align-items: flex-start; }
+            .lib-nav { display: none; }
+            .lib { grid-auto-columns: 72%; }
+            .privacy { grid-template-columns: 1fr; padding: 30px; }
+            .posts { grid-template-columns: 1fr; }
+            footer .wrap { flex-direction: column; align-items: flex-start; }
         }
-
-        /* --- From the blog ------------------------------------- */
-        .blog-section { padding: 32px 0; }
-        .blog-section-title { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 20px; text-align: center; }
-        .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-        .blog-card { display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 20px; background: var(--card); border: 1px solid var(--border); color: inherit; text-decoration: none; transition: transform .2s, box-shadow .2s; }
-        .blog-card:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(0,0,0,.12); }
-        .blog-card span { font-size: 2rem; }
-        .blog-card strong { font-size: 1.05rem; line-height: 1.35; }
-        .blog-section-more { text-align: center; margin-top: 18px; }
-        .blog-section-more a { color: var(--accent); font-weight: 600; text-decoration: none; }
     </style>
 </head>
 
 <body>
+    <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
 
-    <!-- Nav -->
-    <nav class="nav">
-        <img src="public/SoulCare/icon.png" alt="Soul Care" class="nav-logo" />
-        <div class="nav-links">
-            <a href="index.html">Portfolio</a>
-            <a href="support.html">Support</a>
-            <a href="https://apps.apple.com/pt/app/soul-care-screen-time-control/id6802470904?l=en-GB" target="_blank"
-                rel="noopener" class="nav-cta">Get Soul Care</a>
+    <nav class="nav" id="nav">
+        <div class="wrap">
+            <a href="#top" class="brand"><img src="public/SoulCare/icon.png" alt="" width="34" height="34" />Soul Care</a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#screens">Screens</a>
+                <a href="soulcare/blog/">Blog</a>
+                <a href="https://apps.apple.com/pt/app/soul-care-screen-time-control/id6802470904?l=en-GB" target="_blank"
+                    rel="noopener" class="btn btn--light">Get the app</a>
+            </div>
         </div>
     </nav>
 
-    <!-- Hero -->
-    <section class="hero">
-        <div class="wrapper">
-            <div class="hero-content">
-                <div class="hero-left animate-in">
-                    <div class="hero-badge"><span class="dot"></span> Built on Apple's Screen Time API</div>
-                    <h1 class="hero-title">Stop doomscrolling.<br /><span>Start living.</span></h1>
-                    <p class="hero-desc">
-                        Soul Care turns your screen time into a living companion. Raise a Soul that
-                        thrives when you're present and fades when you scroll — then block the apps
-                        draining it, on your own schedule.
-                    </p>
+    <main id="top">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="wrap">
+                <span class="pill mono reveal"><span class="dot"></span>Built on Apple's Screen Time API</span>
+                <h1 class="reveal d1">Stop doomscrolling.<br />Start <span class="grad">living.</span></h1>
+                <p class="hero-sub reveal d2">Raise a little Soul that thrives when you're present and fades when you
+                    scroll. Then block the apps draining it, on your own schedule.</p>
+                <div class="hero-actions reveal d3">
                     <a href="https://apps.apple.com/pt/app/soul-care-screen-time-control/id6802470904?l=en-GB"
-                        target="_blank" rel="noopener" class="app-store-badge">
-                        <svg width="24" height="28" viewBox="0 0 24 28" fill="currentColor">
-                            <path
-                                d="M19.67 23.36c-1.01 1.49-2.06 2.96-3.72 2.99-1.63.03-2.15-.97-4.01-.97-1.86 0-2.43.94-3.97.99-1.6.06-2.82-1.61-3.84-3.09C1.9 20.14.5 14.3.5 10.78c0-3.46 2.24-5.3 4.44-5.33 1.87-.04 3.22 1.13 4.37 1.13 1.15 0 2.7-1.4 4.89-1.23 1.27.05 3.49.5 4.81 2.28-.1.06-2.36 1.37-2.33 4.12.05 3.3 2.87 4.42 2.91 4.44-.04.09-.45 1.53-1.45 2.97l.53.2zM16.11 1C16.13 1.01 16.15 1.01 16.17 1.01c1.57.16 2.61 1.63 2.5 3.11-.01.15-.04.29-.09.43-1.35.16-2.65-1.02-2.77-2.51-.02-.17-.01-.35.02-.51.1-.17.19-.35.28-.53z" />
+                        target="_blank" rel="noopener" class="btn btn--light">
+                        <svg viewBox="0 0 24 28" fill="currentColor" aria-hidden="true">
+                            <path d="M19.67 23.36c-1.01 1.49-2.06 2.96-3.72 2.99-1.63.03-2.15-.97-4.01-.97-1.86 0-2.43.94-3.97.99-1.6.06-2.82-1.61-3.84-3.09C1.9 20.14.5 14.3.5 10.78c0-3.46 2.24-5.3 4.44-5.33 1.87-.04 3.22 1.13 4.37 1.13 1.15 0 2.7-1.4 4.89-1.23 1.27.05 3.49.5 4.81 2.28-.1.06-2.36 1.37-2.33 4.12.05 3.3 2.87 4.42 2.91 4.44-.04.09-.45 1.53-1.45 2.97l.53.2zM16.11 1C16.13 1.01 16.15 1.01 16.17 1.01c1.57.16 2.61 1.63 2.5 3.11-.01.15-.04.29-.09.43-1.35.16-2.65-1.02-2.77-2.51-.02-.17-.01-.35.02-.51.1-.17.19-.35.28-.53z" />
                         </svg>
-                        <span class="badge-text">
-                            <span class="badge-text-small">Download on the</span>
-                            <span class="badge-text-big">App Store</span>
-                        </span>
+                        Download on the App Store
                     </a>
+                    <a href="#how" class="btn btn--ghost">See how it works ↓</a>
                 </div>
-                <div class="hero-right animate-in delay-1">
-                    <div class="hero-icon-display">
-                        <img src="public/SoulCare/icon.png" alt="Soul Care app icon" />
+                <div class="trust mono reveal d4"><span>On-device</span><span>No accounts</span><span>No tracking</span></div>
+            </div>
+
+            <div class="stage reveal d2">
+                <div class="stage-frame" id="stage">
+                    <img src="public/SoulCare/hero-banner.jpg" alt="The Soul Care spirit glowing in a starry night sky"
+                        width="2000" height="857" />
+                </div>
+                <div class="chip chip--1"><i>✨</i><div>Radiant Soul<small>Present all morning</small></div></div>
+                <div class="chip chip--2"><i>🛡️</i><div>Bedtime rule<small>Social apps blocked</small></div></div>
+                <div class="chip chip--3"><i>🌬️</i><div>Urge passed<small>Breathed instead of scrolling</small></div></div>
+            </div>
+
+            <div class="wrap">
+                <div class="stats reveal">
+                    <div class="stat"><b>6</b><span>Soul stages, from Tiny Spark to Celestial</span></div>
+                    <div class="stat"><b>3</b><span>Blocking modes: hard, soft and delayed</span></div>
+                    <div class="stat"><b>100%</b><span>On device. No accounts, no cloud</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Soul states -->
+        <section class="sec">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <span class="mono">Meet your Soul</span>
+                    <h2>It mirrors your <span class="grad">screen time.</span></h2>
+                    <p>Put the phone down and your Soul glows. Doomscroll and it fades, in real time. It's the screen
+                        time report you'll actually want to check.</p>
+                </div>
+                <div class="states">
+                    <div class="state reveal"><img src="public/SoulCare/soul-state-1.jpg" alt="Radiant, happy Soul" loading="lazy" width="220" height="340" /></div>
+                    <div class="state reveal d1"><img src="public/SoulCare/soul-state-2.jpg" alt="Calm, glowing Soul" loading="lazy" width="220" height="340" /></div>
+                    <div class="state reveal d2"><img src="public/SoulCare/soul-state-3.jpg" alt="Neutral, fading Soul" loading="lazy" width="220" height="340" /></div>
+                    <div class="state reveal d3"><img src="public/SoulCare/soul-state-4.jpg" alt="Sad, dim Soul" loading="lazy" width="220" height="340" /></div>
+                    <div class="state reveal d4"><img src="public/SoulCare/soul-state-5.jpg" alt="Drained, sickly Soul" loading="lazy" width="220" height="340" /></div>
+                </div>
+                <div class="scale mono reveal"><span>Present</span><div class="bar"></div><span>Doomscrolling</span></div>
+            </div>
+        </section>
+
+        <!-- Features bento -->
+        <section class="sec" id="features" style="padding-top:0">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <span class="mono">Features</span>
+                    <h2>A screen time app you'll actually keep.</h2>
+                    <p>Not another cold timer. Every minute away from distracting apps feeds something you can see.</p>
+                </div>
+                <div class="bento">
+                    <div class="card card--tall reveal">
+                        <div class="ico">⏳</div>
+                        <h3>Focus timer with stakes</h3>
+                        <p>Set focus and break lengths and pick the apps to block. Your Soul meditates alongside you.
+                            Finish a cycle to earn vitality and Soul Points.</p>
+                        <div class="art"><img src="public/SoulCare/soul-meditating.png" alt="Soul meditating during a focus session" loading="lazy" width="280" height="420" /></div>
+                    </div>
+                    <div class="card reveal d1">
+                        <div class="ico">🛡️</div>
+                        <h3>App &amp; website blocking</h3>
+                        <p>Shield any app or site with rules for Bedtime, Mindful Morning, Work Focus, Weekend Detox, or a
+                            custom per-day schedule.</p>
+                    </div>
+                    <div class="card reveal d2">
+                        <div class="ico">🌬️</div>
+                        <h3>Mindful unlocks</h3>
+                        <p>Open a blocked app and Soul Care asks the honest question first, with a breathing circle and a
+                            five-second pause.</p>
+                    </div>
+                    <div class="card reveal d1">
+                        <div class="ico">✨</div>
+                        <h3>Soul Market</h3>
+                        <p>Spend earned points on particles and colours around your Soul. They decay daily, so a dense
+                            aura is a living trophy.</p>
+                    </div>
+                    <div class="card reveal d2">
+                        <div class="ico">📊</div>
+                        <h3>Insights &amp; calendar</h3>
+                        <p>Real screen time, pickups and worst-offender apps, plus a calendar of your Soul's health, day
+                            after day.</p>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <div class="stats-strip animate-in delay-2">
-                <div class="stat">
-                    <b>6</b>
-                    <span>Soul stages, from Tiny Spark to Celestial</span>
+        <!-- Modes -->
+        <section class="sec" style="padding-top:0">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <span class="mono">Blocking</span>
+                    <h2>Three ways to say no.</h2>
+                    <p>A wall doesn't fit every moment. Pick the friction that matches the habit.</p>
                 </div>
-                <div class="stat">
-                    <b>3</b>
-                    <span>Blocking modes: hard, soft, and delayed</span>
-                </div>
-                <div class="stat">
-                    <b>100%</b>
-                    <span>On-device — no accounts, no cloud</span>
+                <div class="modes">
+                    <div class="mode reveal" style="--c:#f472b6">
+                        <span class="mono">Mode 01</span>
+                        <h3>Hard Block</h3>
+                        <p>A full shield with no bypass. A breathing exercise asks why you're reaching for it. Resist,
+                            and your Soul is rewarded.</p>
+                    </div>
+                    <div class="mode reveal d1" style="--c:#7dd3fc">
+                        <span class="mono">Mode 02</span>
+                        <h3>Soft Warning</h3>
+                        <p>A gentle nudge that still lets you choose. Awareness without locking you out of your own
+                            phone.</p>
+                    </div>
+                    <div class="mode reveal d2" style="--c:#fbbf24">
+                        <span class="mono">Mode 03</span>
+                        <h3>Delayed Block</h3>
+                        <p>Fifteen minutes of grace before the shield comes down, for when you genuinely need to finish
+                            one thing.</p>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Features -->
-    <section class="section section--alt" id="features">
-        <div class="wrapper">
-            <p class="section-eyebrow">Features</p>
-            <h2 class="section-title">A screen time app you'll actually keep</h2>
-            <p class="section-sub">Not another cold timer. Every minute off distracting apps feeds something you can
-                see.</p>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <span class="feature-icon">👻</span>
-                    <h3>Your Soul, Your Mirror</h3>
-                    <p>An evolving sprite that grows through six stages. Its vitality rises when you're present and
-                        drains when you doomscroll — in real time.</p>
+        <!-- Screens library -->
+        <section class="sec" id="screens" style="padding-top:0">
+            <div class="wrap">
+                <div class="lib-head">
+                    <div class="sec-head reveal">
+                        <span class="mono">Screens</span>
+                        <h2>See it in action.</h2>
+                        <p>From your Soul's dashboard to the moment it talks you out of a scroll.</p>
+                    </div>
+                    <div class="lib-nav">
+                        <button type="button" aria-label="Previous screens" data-dir="-1">←</button>
+                        <button type="button" aria-label="Next screens" data-dir="1">→</button>
+                    </div>
                 </div>
-                <div class="feature-card">
-                    <span class="feature-icon">🛡️</span>
-                    <h3>App &amp; Website Blocking</h3>
-                    <p>Shield any app or website with rules for Bedtime, Mindful Morning, Work Focus, Weekend Detox, or
-                        a fully custom per-day schedule.</p>
-                </div>
-                <div class="feature-card">
-                    <span class="feature-icon">⏳</span>
-                    <h3>Focus Timer With Stakes</h3>
-                    <p>Set focus and break lengths, pick the apps to block, and your Soul meditates alongside you.
-                        Finish a cycle, earn vitality and Soul Points.</p>
-                </div>
-                <div class="feature-card">
-                    <span class="feature-icon">🌬️</span>
-                    <h3>Mindful Unlocks</h3>
-                    <p>Open a blocked app and Soul Care asks the honest question first — with a breathing circle and a
-                        five-second pause before you decide.</p>
-                </div>
-                <div class="feature-card">
-                    <span class="feature-icon">✨</span>
-                    <h3>Soul Market</h3>
-                    <p>Spend earned points on particle effects and colours that surround your Soul. Particles decay
-                        daily, so a dense aura is a living trophy.</p>
-                </div>
-                <div class="feature-card">
-                    <span class="feature-icon">📊</span>
-                    <h3>Insights &amp; Calendar</h3>
-                    <p>Real screen time, pickups, and worst-offender apps at a glance, plus a calendar tracking your
-                        Soul's health day after day.</p>
+                <div class="lib" id="lib">
+                    <a class="shot reveal" href="#features">
+                        <figure><img src="public/SoulCare/screen-home.jpg" alt="Soul Care home screen with a radiant Soul and vitality" loading="lazy" width="600" height="1305" /></figure>
+                        <div class="shot-meta"><strong>Meet your Soul</strong><span class="tag">Home</span></div>
+                    </a>
+                    <a class="shot reveal d1" href="#features">
+                        <figure><img src="public/SoulCare/screen-calendar.jpg" alt="Soul Calendar showing one spirit per day for the month" loading="lazy" width="600" height="1305" /></figure>
+                        <div class="shot-meta"><strong>Day by day</strong><span class="tag">Calendar</span></div>
+                    </a>
+                    <a class="shot reveal d2" href="#detox">
+                        <figure><img src="public/SoulCare/screen-company.jpg" alt="Prompt asking you to stay with your Soul for a minute instead of scrolling" loading="lazy" width="600" height="1305" /></figure>
+                        <div class="shot-meta"><strong>Ride the urge</strong><span class="tag">Detox</span></div>
+                    </a>
+                    <a class="shot reveal d3" href="#features">
+                        <figure><img src="public/SoulCare/screen-focus.jpg" alt="Focus settings with focus and break durations" loading="lazy" width="600" height="1305" /></figure>
+                        <div class="shot-meta"><strong>Focus sessions</strong><span class="tag">Focus</span></div>
+                    </a>
+                    <a class="shot reveal d4" href="#features">
+                        <figure><img src="public/SoulCare/screen-rules.jpg" alt="Blocking rules with Work Focus and Bedtime schedules" loading="lazy" width="600" height="1305" /></figure>
+                        <div class="shot-meta"><strong>Your schedule</strong><span class="tag">Rules</span></div>
+                    </a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Blocking modes -->
-    <section class="section">
-        <div class="wrapper">
-            <p class="section-eyebrow">Blocking</p>
-            <h2 class="section-title">Three ways to say no</h2>
-            <p class="section-sub">Because a wall doesn't fit every moment — pick the friction that matches the habit.
-            </p>
-            <div class="modes-grid">
-                <div class="mode-card mode-card--hard">
-                    <span class="mode-tag">Mode 01</span>
-                    <h3>Hard Block</h3>
-                    <p>A full shield with no bypass. Soul Care walks you through a breathing exercise and asks why
-                        you're reaching for it. Resist, and your Soul is rewarded.</p>
+        <!-- Detox -->
+        <section class="sec" id="detox" style="padding-top:0">
+            <div class="wrap split">
+                <div class="reveal">
+                    <div class="sec-head" style="margin-bottom:0">
+                        <span class="mono">Urge surfing</span>
+                        <h2>The pause that changes the habit.</h2>
+                        <p>A craving passes if you let it. So instead of a flat "no", a blocked app opens a short,
+                            honest ritual.</p>
+                    </div>
+                    <ol class="steps">
+                        <li><b>01</b><span><strong>Breathe.</strong> A circle expands while a five-second timer runs.</span></li>
+                        <li><b>02</b><span><strong>Name it.</strong> Bored, habit, or avoiding something?</span></li>
+                        <li><b>03</b><span><strong>Choose.</strong> Ride it out and earn vitality for your Soul.</span></li>
+                        <li><b>04</b><span><strong>Still need in?</strong> Unlock for fifteen minutes. No guilt.</span></li>
+                    </ol>
                 </div>
-                <div class="mode-card mode-card--soft">
-                    <span class="mode-tag">Mode 02</span>
-                    <h3>Soft Warning</h3>
-                    <p>A gentle nudge that still lets you choose — building awareness without locking you out of your
-                        own phone.</p>
-                </div>
-                <div class="mode-card mode-card--delay">
-                    <span class="mode-tag">Mode 03</span>
-                    <h3>Delayed Block</h3>
-                    <p>Fifteen minutes of grace before the shield comes down, for the times you genuinely just need to
-                        finish one thing.</p>
+                <div class="split-art reveal d2">
+                    <img src="public/SoulCare/screen-company.jpg" alt="Soul asking you to stay for a minute instead of scrolling" loading="lazy" width="600" height="1305" />
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- How it works -->
-    <section class="section section--alt">
-        <div class="wrapper">
-            <p class="section-eyebrow">How it works</p>
-            <h2 class="section-title">Three steps to a stronger Soul</h2>
-            <div class="how-grid">
-                <div class="how-card">
-                    <span class="how-step">Step 01</span>
-                    <h3>Pick your drains</h3>
-                    <p>Select the apps and websites that eat your day and choose a blocking mode and schedule for each.
-                    </p>
+        <!-- How it works -->
+        <section class="sec" id="how" style="padding-top:0">
+            <div class="wrap">
+                <div class="sec-head center reveal">
+                    <span class="mono">How it works</span>
+                    <h2>Three steps to a stronger Soul.</h2>
                 </div>
-                <div class="how-card">
-                    <span class="how-step">Step 02</span>
-                    <h3>Focus, or breathe</h3>
-                    <p>Start a focus session with your blocks active — or, when the urge hits, ride it out through the
-                        detox flow.</p>
-                </div>
-                <div class="how-card">
-                    <span class="how-step">Step 03</span>
-                    <h3>Watch it grow</h3>
-                    <p>Earn vitality and Soul Points, spend them on your aura, and see the reclaimed hours stack up on
-                        your calendar.</p>
+                <div class="how reveal">
+                    <div><span class="num grad">01</span><h3>Pick your drains</h3><p>Choose the apps and websites that eat your day, then a blocking mode and schedule for each.</p></div>
+                    <div><span class="num grad">02</span><h3>Focus, or breathe</h3><p>Start a focus session with blocks on, or ride out the urge with the detox flow.</p></div>
+                    <div><span class="num grad">03</span><h3>Watch it grow</h3><p>Earn vitality and Soul Points, dress up your aura, and see reclaimed hours stack up.</p></div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Screenshots -->
-    <section class="section">
-        <div class="wrapper">
-            <p class="section-eyebrow">Screens</p>
-            <h2 class="section-title">See it in action</h2>
-            <p class="section-sub">Swipe through the app — from your Soul's dashboard to the moment it talks you out of
-                a scroll.</p>
-            <div class="shots">
-                <div class="shot">
-                    <img src="public/SoulCare/iphone_3.png"
-                        alt="Soul Care dashboard showing a radiant soul and spirit vitality" loading="lazy" />
-                    <span>Your Soul mirrors your screen time.</span>
-                </div>
-                <div class="shot">
-                    <img src="public/SoulCare/iphone_1.png" alt="Focus session countdown with a meditating soul"
-                        loading="lazy" />
-                    <span>Deep focus in one tap.</span>
-                </div>
-                <div class="shot">
-                    <img src="public/SoulCare/iphone_4.png" alt="Focus settings with focus and break durations"
-                        loading="lazy" />
-                    <span>Stay locked in, cycle after cycle.</span>
-                </div>
-                <div class="shot">
-                    <img src="public/SoulCare/iphone_5.png" alt="Blocking rules list with schedules and toggles"
-                        loading="lazy" />
-                    <span>Block distractions on your schedule.</span>
-                </div>
-                <div class="shot">
-                    <img src="public/SoulCare/iphone_2.png" alt="Breathing screen shown when opening a blocked app"
-                        loading="lazy" />
-                    <span>Restore your soul, stop scrolling.</span>
-                </div>
-                <div class="shot">
-                    <img src="public/SoulCare/iphone_6.png" alt="Suggestion to hydrate instead of doomscrolling"
-                        loading="lazy" />
-                    <span>Think twice before scrolling.</span>
-                </div>
-                <div class="shot">
-                    <img src="public/SoulCare/iphone_7.png" alt="Soul Care calendar with a monthly rot summary"
-                        loading="lazy" />
-                    <span>Watch the good days add up.</span>
+        <!-- Privacy -->
+        <section class="sec" style="padding-top:0">
+            <div class="wrap">
+                <div class="privacy reveal">
+                    <div class="lock">🔒</div>
+                    <div>
+                        <h2>Private by design</h2>
+                        <p>Soul Care uses Apple's Screen Time API, so monitoring and blocking happen entirely on your
+                            device. Your data never leaves your phone. No accounts, no cloud, no tracking.</p>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Highlight -->
-    <section class="section section--alt">
-        <div class="wrapper">
-            <div class="highlight-row">
-                <div class="highlight-text">
-                    <h2>The pause that<br />changes the habit.</h2>
-                    <p>Soul Care's detox flow is built on urge surfing — the idea that a craving passes if you let it.
-                        Instead of a flat "no," a hard-blocked app opens a short, honest ritual.</p>
-                    <ul class="highlight-list">
-                        <li>Breathe while a circle expands and a five-second timer runs.</li>
-                        <li>Name what's pulling you back — bored, habit, or avoiding something.</li>
-                        <li>Make a conscious choice, and earn vitality for riding it out.</li>
-                        <li>Still need in? Unlock for fifteen minutes. No guilt, no judgment.</li>
-                    </ul>
+        <!-- Blog -->
+        <section class="sec" style="padding-top:0">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <span class="mono">From the blog</span>
+                    <h2>Guides to a calmer phone.</h2>
                 </div>
-                <div class="highlight-visual">
-                    <img src="public/SoulCare/iphone_2.png" alt="Soul Care breathing prompt on a blocked app" />
+                <div class="posts">
+                    <a class="post reveal" href="soulcare/blog/how-to-stop-doomscrolling.html"><span aria-hidden="true">🌀</span><strong>How to stop doomscrolling: 9 habits that actually work</strong><em>Read →</em></a>
+                    <a class="post reveal d1" href="soulcare/blog/how-to-block-apps-on-iphone.html"><span aria-hidden="true">🛡️</span><strong>How to block apps on iPhone</strong><em>Read →</em></a>
+                    <a class="post reveal d2" href="soulcare/blog/how-to-set-app-limits-iphone.html"><span aria-hidden="true">⏱️</span><strong>How to set app limits on iPhone (and make them stick)</strong><em>Read →</em></a>
+                    <a class="post reveal d3" href="soulcare/blog/dopamine-detox.html"><span aria-hidden="true">🧠</span><strong>Dopamine detox: does it work?</strong><em>Read →</em></a>
                 </div>
+                <p class="more-link"><a href="soulcare/blog/">All guides →</a></p>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Privacy -->
-    <section class="section">
-        <div class="wrapper">
-            <div class="privacy-band">
-                <h2>🔒 Private by design</h2>
-                <p>Soul Care uses Apple's Screen Time API, so all monitoring and blocking happens entirely on your
-                    device. Your data never leaves your phone. No accounts, no cloud, no tracking.</p>
+        <!-- CTA -->
+        <section class="cta">
+            <div class="wrap reveal">
+                <img src="public/SoulCare/icon.png" alt="Soul Care app icon" width="96" height="96" loading="lazy" />
+                <h2>Your time back,<br /><span class="grad">one breath at a time.</span></h2>
+                <p>Raise your Soul and see what the hours were hiding.</p>
+                <a href="https://apps.apple.com/pt/app/soul-care-screen-time-control/id6802470904?l=en-GB"
+                    target="_blank" rel="noopener" class="btn btn--light">
+                    <svg viewBox="0 0 24 28" fill="currentColor" aria-hidden="true">
+                        <path d="M19.67 23.36c-1.01 1.49-2.06 2.96-3.72 2.99-1.63.03-2.15-.97-4.01-.97-1.86 0-2.43.94-3.97.99-1.6.06-2.82-1.61-3.84-3.09C1.9 20.14.5 14.3.5 10.78c0-3.46 2.24-5.3 4.44-5.33 1.87-.04 3.22 1.13 4.37 1.13 1.15 0 2.7-1.4 4.89-1.23 1.27.05 3.49.5 4.81 2.28-.1.06-2.36 1.37-2.33 4.12.05 3.3 2.87 4.42 2.91 4.44-.04.09-.45 1.53-1.45 2.97l.53.2zM16.11 1C16.13 1.01 16.15 1.01 16.17 1.01c1.57.16 2.61 1.63 2.5 3.11-.01.15-.04.29-.09.43-1.35.16-2.65-1.02-2.77-2.51-.02-.17-.01-.35.02-.51.1-.17.19-.35.28-.53z" />
+                    </svg>
+                    Download on the App Store
+                </a>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- From the blog -->
-    <section class="blog-section">
-        <div class="wrapper">
-            <h2 class="blog-section-title">From the blog</h2>
-            <div class="blog-grid">
-                <a class="blog-card" href="soulcare/blog/how-to-stop-doomscrolling.html"><span aria-hidden="true">🌀</span><strong>How to stop doomscrolling: 9 habits that actually work</strong></a>
-                <a class="blog-card" href="soulcare/blog/how-to-block-apps-on-iphone.html"><span aria-hidden="true">🛡️</span><strong>How to block apps on iPhone: Screen Time and better options</strong></a>
-                <a class="blog-card" href="soulcare/blog/digital-detox-plan.html"><span aria-hidden="true">🌿</span><strong>A 7-day digital detox plan you'll actually finish</strong></a>
-            </div>
-            <p class="blog-section-more"><a href="soulcare/blog/">All guides →</a></p>
-        </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="cta-section">
-        <div class="wrapper">
-            <h2 class="cta-title">Your time back,<br />one breath at a time.</h2>
-            <p class="cta-sub">Raise your Soul and see what the hours were hiding.</p>
-            <a href="https://apps.apple.com/pt/app/soul-care-screen-time-control/id6802470904?l=en-GB" target="_blank"
-                rel="noopener" class="app-store-badge">
-                <svg width="24" height="28" viewBox="0 0 24 28" fill="currentColor">
-                    <path
-                        d="M19.67 23.36c-1.01 1.49-2.06 2.96-3.72 2.99-1.63.03-2.15-.97-4.01-.97-1.86 0-2.43.94-3.97.99-1.6.06-2.82-1.61-3.84-3.09C1.9 20.14.5 14.3.5 10.78c0-3.46 2.24-5.3 4.44-5.33 1.87-.04 3.22 1.13 4.37 1.13 1.15 0 2.7-1.4 4.89-1.23 1.27.05 3.49.5 4.81 2.28-.1.06-2.36 1.37-2.33 4.12.05 3.3 2.87 4.42 2.91 4.44-.04.09-.45 1.53-1.45 2.97l.53.2zM16.11 1C16.13 1.01 16.15 1.01 16.17 1.01c1.57.16 2.61 1.63 2.5 3.11-.01.15-.04.29-.09.43-1.35.16-2.65-1.02-2.77-2.51-.02-.17-.01-.35.02-.51.1-.17.19-.35.28-.53z" />
-                </svg>
-                <span class="badge-text">
-                    <span class="badge-text-small">Download on the</span>
-                    <span class="badge-text-big">App Store</span>
-                </span>
-            </a>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-        <div class="wrapper">
-            <div class="footer-links">
+    <footer>
+        <div class="wrap">
+            <a href="#top" class="brand"><img src="public/SoulCare/icon.png" alt="" width="34" height="34" />Soul Care</a>
+            <div class="f-links">
                 <a href="soulcare/blog/">Blog</a>
                 <a href="policy.html">Privacy Policy</a>
                 <a href="support.html">Support</a>
                 <a href="index.html">Portfolio</a>
             </div>
-            <p class="footer-copy">&copy; 2026 Manuel Couto · Soul Care</p>
-            <p class="footer-note">All features require a subscription.</p>
+            <p>&copy; 2026 Manuel Couto · All features require a subscription.</p>
         </div>
     </footer>
 
-    <!-- Scroll Animations -->
     <script>
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('animate-in');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.15 });
+        // Reveal on scroll
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-        document.querySelectorAll('.section .section-eyebrow, .section .section-title, .features-grid, .modes-grid, .how-grid, .shots, .highlight-row, .privacy-band, .cta-section .wrapper').forEach(el => {
-            el.classList.remove('animate-in');
-            observer.observe(el);
-        });
+        // Nav background + cinematic hero scale
+        const nav = document.getElementById('nav');
+        const stage = document.getElementById('stage');
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let ticking = false;
+        function onScroll() {
+            const y = window.scrollY;
+            nav.classList.toggle('scrolled', y > 10);
+            if (!reduce && stage) {
+                const p = Math.min(Math.max((y - 80) / 600, 0), 1);
+                stage.style.transform = `perspective(1400px) rotateX(${(1 - p) * 10}deg) scale(${0.94 + p * 0.06})`;
+            }
+            ticking = false;
+        }
+        addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+        onScroll();
+
+        // Screens carousel buttons
+        const lib = document.getElementById('lib');
+        document.querySelectorAll('.lib-nav button').forEach(b => b.addEventListener('click', () => {
+            lib.scrollBy({ left: Number(b.dataset.dir) * (lib.clientWidth * 0.8), behavior: 'smooth' });
+        }));
     </script>
-
 </body>
 
 </html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>iPhone Video &amp; Photo Storage Calculator: How Much Space Do You Need?</title>
+    <meta name="description" content="Free calculator: estimate how many GB your iPhone videos (1080p, 4K, slow-mo) and photos use, and how much of a 64, 128, 256 or 512 GB iPhone that is." />
+    <link rel="canonical" href="https://coutooo.github.io/swipeclean/blog/iphone-storage-calculator.html" />
+    <meta name="apple-itunes-app" content="app-id=6753323375" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="iPhone storage calculator: how much space do your videos take?" />
+    <meta property="og:description" content="Free calculator: estimate how many GB your iPhone videos (1080p, 4K, slow-mo) and photos use, and how much of a 64, 128, 256 or 512 GB iPhone that is." />
+    <meta property="og:url" content="https://coutooo.github.io/swipeclean/blog/iphone-storage-calculator.html" />
+    <meta property="og:image" content="https://coutooo.github.io/public/SwipeClean/icon.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../../public/SwipeClean/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../../app-blog.css" />
+    <style>
+        :root {
+            --bg: #f3f7ff;
+            --accent: #2563eb;
+            --accent-soft: #dbeafe;
+        }
+    </style>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "iPhone storage calculator",
+    "description": "Free calculator: estimate how many GB your iPhone videos (1080p, 4K, slow-mo) and photos use, and how much of a 64, 128, 256 or 512 GB iPhone that is.",
+    "url": "https://coutooo.github.io/swipeclean/blog/iphone-storage-calculator.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Manuel Couto",
+        "url": "https://coutooo.github.io/"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "How much storage does 1 hour of 4K video use on iPhone?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "About 10 GB at 4K 30 fps and about 24 GB at 4K 60 fps with High Efficiency."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How much space does a photo take on iPhone?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Typically about 1.5–3 MB for a standard HEIC photo. 48 MP and ProRAW photos are much larger."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is 128 GB enough for an iPhone?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "For many people, yes, if they don't film a lot of 4K video. Use the calculator to estimate your own usage."
+            }
+        }
+    ]
+}
+    </script>
+</head>
+
+<body>
+
+    <nav class="nav">
+        <a href="../../SwipeClean.html" class="nav-brand">
+            <img src="../../public/SwipeClean/icon.png" alt="" class="nav-logo" />
+            SwipeClean
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Blog</a>
+            <a href="../../SwipeClean.html">The app</a>
+            <a href="https://apps.apple.com/us/app/swipeclean-clean-up-photos/id6753323375" target="_blank" rel="noopener" class="nav-cta">Get the app</a>
+        </div>
+    </nav>
+
+    <header class="post-hero">
+        <div class="wrapper">
+            <p class="crumbs"><a href="index.html">SwipeClean Blog</a> / Free tool</p>
+            <span class="post-tag">Free tool</span>
+            <h1 class="post-title">iPhone storage calculator: how much space do your videos take?</h1>
+            <p class="post-lead">Enter roughly how many minutes you film in each format and how many photos you have. You'll see how much space it takes.</p>
+            <div class="post-meta">
+                <span>By <strong>Manuel Couto</strong></span>
+                <span>Updated 20 Dec 2026</span>
+                <span>2 min read</span>
+            </div>
+            <div class="post-cover cover--swipe" aria-hidden="true">💾 🎬 📊</div>
+        </div>
+    </header>
+
+    <div class="wrapper">
+        <div class="post-layout">
+            <article class="prose">
+                <h2 id="calc">Storage calculator</h2>
+                <div class="tool">
+                    <div class="tool-grid">
+                        <label>1080p 30fps (min)<input id="v1" type="number" min="0" value="60" /></label>
+                        <label>4K 30fps (min)<input id="v2" type="number" min="0" value="20" /></label>
+                        <label>4K 60fps (min)<input id="v3" type="number" min="0" value="0" /></label>
+                        <label>Slo-mo 1080p 240fps (min)<input id="v4" type="number" min="0" value="5" /></label>
+                        <label>Photos<input id="v5" type="number" min="0" value="5000" /></label>
+                        <label>Your iPhone<select id="v6"><option>64</option><option selected>128</option><option>256</option><option>512</option><option>1024</option></select></label>
+                    </div>
+                    <div class="tool-result" id="vOut"></div>
+                </div>
+                <script>
+                (function () {
+                    const $ = id => document.getElementById(id);
+                    const MB = { v1: 60, v2: 170, v3: 400, v4: 480 }, PHOTO = 2.5;
+                    function calc() {
+                        let vid = 0; for (const k in MB) vid += (+$(k).value || 0) * MB[k];
+                        const ph = (+$('v5').value || 0) * PHOTO, tot = (vid + ph) / 1000, cap = +$('v6').value;
+                        const pct = Math.min(100, tot / cap * 100);
+                        $('vOut').innerHTML = '<span class="label">Estimated total</span><span class="big">' + tot.toFixed(1) + ' GB</span>' +
+                            '<div class="tool-stats"><div><b>' + (vid / 1000).toFixed(1) + ' GB</b><span>Videos</span></div><div><b>' + (ph / 1000).toFixed(1) + ' GB</b><span>Photos</span></div><div><b>' + pct.toFixed(0) + '%</b><span>of a ' + cap + ' GB iPhone</span></div></div>';
+                    }
+                    ['v1', 'v2', 'v3', 'v4', 'v5', 'v6'].forEach(id => $(id).addEventListener('input', calc)); calc();
+                })();
+                </script>
+                <p class="tool-note">Estimates use High Efficiency (HEVC) video and about 2.5 MB per photo. ProRAW, ProRes and 48 MP photos are much bigger.</p>
+
+                <h2 id="numbers">Where the numbers come from</h2>
+                <p>iOS shows approximate sizes in <strong>Settings → Camera → Record Video</strong> and <strong>Record Slo-mo</strong>: around 60 MB per minute for 1080p at 30 fps, about 170 MB for 4K at 30 fps and about 400 MB for 4K at 60 fps with High Efficiency. Check that screen for your exact model. More in <a href="videos-taking-up-space-iphone.html">videos taking up space</a>.</p>
+
+                <h2 id="free">Free up space fast</h2>
+                <p>The quickest wins are old videos, screen recordings and duplicates. <a href="../../SwipeClean.html">SwipeClean</a> lets you swipe through your library to keep or delete, and shows exactly how much space you've freed. More ideas: <a href="how-to-free-up-iphone-storage.html">how to free up iPhone storage</a>.</p>
+
+                <h2 id="faq">Frequently asked questions</h2>
+                <div class="faq">
+                    <details>
+                        <summary>How much storage does 1 hour of 4K video use on iPhone?</summary>
+                        <p>About 10 GB at 4K 30 fps and about 24 GB at 4K 60 fps with High Efficiency.</p>
+                    </details>
+                    <details>
+                        <summary>How much space does a photo take on iPhone?</summary>
+                        <p>Typically about 1.5–3 MB for a standard HEIC photo. 48 MP and ProRAW photos are much larger.</p>
+                    </details>
+                    <details>
+                        <summary>Is 128 GB enough for an iPhone?</summary>
+                        <p>For many people, yes, if they don't film a lot of 4K video. Use the calculator to estimate your own usage.</p>
+                    </details>
+                </div>
+            </article>
+            <aside class="toc" aria-label="On this page">
+                <p class="toc-title">On this page</p>
+                <ol>
+                    <li><a href="#calc">Calculator</a></li>
+                    <li><a href="#numbers">Where the numbers come from</a></li>
+                    <li><a href="#free">Free up space</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ol>
+                <a class="toc-app" href="../../SwipeClean.html">
+                    <img src="../../public/SwipeClean/icon.png" alt="" />
+                    <span><strong>SwipeClean</strong>Photo cleaner</span>
+                </a>
+            </aside>
+        </div>
+    </div>
+
+    <section class="blog-cta">
+        <div class="wrapper">
+            <div class="app-card">
+                <img src="../../public/SwipeClean/icon.png" alt="SwipeClean app icon" />
+                <div class="app-card-body">
+                    <strong>SwipeClean – Clean Up Photos</strong>
+                    <p>Swipe through your gallery to keep or delete, review your picks before anything is removed, and see how much storage you free up.</p>
+                    <div class="app-card-actions">
+                        <a class="btn btn--light" href="https://apps.apple.com/us/app/swipeclean-clean-up-photos/id6753323375" target="_blank" rel="noopener">Download on the App Store</a>
+                        <a class="btn btn--ghost" href="../../SwipeClean.html">About the app</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="more">
+        <div class="wrapper">
+            <h2>More from the SwipeClean Blog</h2>
+            <div class="post-grid">
+            <a class="post-card" href="videos-taking-up-space-iphone.html">
+                <div class="post-card-cover cover--swipe" aria-hidden="true">🎬</div>
+                <div class="post-card-body">
+                    <span class="post-card-tag">Storage · 5 min</span>
+                    <h3>Videos taking up too much space?</h3>
+                    <p>Find the biggest clips, see how much each Camera setting uses and free up GBs fast.</p>
+                    <span class="post-card-go">Read →</span>
+                </div>
+            </a>
+            <a class="post-card" href="how-to-free-up-iphone-storage.html">
+                <div class="post-card-cover cover--swipe" aria-hidden="true">✨</div>
+                <div class="post-card-body">
+                    <span class="post-card-tag">Storage · 6 min</span>
+                    <h3>How to free up storage on iPhone</h3>
+                    <p>The ten fixes that free the most space, from photos and videos to Messages and apps.</p>
+                    <span class="post-card-go">Read →</span>
+                </div>
+            </a>
+            </div>
+            <p style="margin-top:28px"><a class="back-link" href="index.html">← All SwipeClean guides</a></p>
+        </div>
+    </section>
+    <footer class="site-footer">
+        <div class="wrapper">
+            <div class="footer-links">
+                <a href="index.html">Blog</a>
+                <a href="../../SwipeClean.html">SwipeClean</a>
+                <a href="../../policy.html">Privacy Policy</a>
+                <a href="../../support.html">Support</a>
+                <a href="../../index.html">Portfolio</a>
+            </div>
+            <p class="footer-copy">&copy; 2026 Manuel Couto · SwipeClean</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

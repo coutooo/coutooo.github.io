@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tip Calculator: Work Out the Tip and Split the Bill (Free)</title>
+    <meta name="description" content="Free tip calculator: enter the bill, choose a tip percentage and the number of people to see the tip, the total and what each person pays. Works on any phone." />
+    <link rel="canonical" href="https://coutooo.github.io/dinner/blog/tip-calculator.html" />
+    <meta name="apple-itunes-app" content="app-id=6761313943" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Tip calculator and bill splitter" />
+    <meta property="og:description" content="Free tip calculator: enter the bill, choose a tip percentage and the number of people to see the tip, the total and what each person pays. Works on any phone." />
+    <meta property="og:url" content="https://coutooo.github.io/dinner/blog/tip-calculator.html" />
+    <meta property="og:image" content="https://coutooo.github.io/dinner/img/photo-plates.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../../public/Dinner/red_logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../../app-blog.css" />
+    <link rel="stylesheet" href="dinner-blog.css" />
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Tip calculator & bill splitter",
+    "description": "Free tip calculator: enter the bill, choose a tip percentage and the number of people to see the tip, the total and what each person pays. Works on any phone.",
+    "url": "https://coutooo.github.io/dinner/blog/tip-calculator.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Manuel Couto",
+        "url": "https://coutooo.github.io/"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "How do I calculate a 20% tip?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Multiply the bill by 0.2. For a bill of 50, the tip is 10 and the total is 60."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Do you tip on the total before or after tax?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "In the US, tipping on the pre-tax amount is standard, though many people tip on the total."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I split a bill with a tip?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Add the tip to the bill, then divide by the number of people. The calculator above does it for you."
+            }
+        }
+    ]
+}
+    </script>
+</head>
+
+<body>
+
+    <nav class="nav">
+        <a href="../../Dinner.html" class="nav-brand">
+            <img src="../../public/Dinner/red_logo.png" alt="" class="nav-logo" />
+            Dinner
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Blog</a>
+            <a href="../../Dinner.html">The app</a>
+            <a href="https://apps.apple.com/pt/app/dinner-swipe-to-eat/id6761313943?l=en-GB" target="_blank" rel="noopener" class="nav-cta">Get the app</a>
+        </div>
+    </nav>
+
+    <header class="post-hero">
+        <div class="wrapper">
+            <p class="crumbs"><a href="index.html">Dinner Blog</a> / Free tool</p>
+            <span class="post-tag">Free tool</span>
+            <h1 class="post-title">Tip calculator and bill splitter</h1>
+            <p class="post-lead">Type the bill, pick a tip and split it between the table. Everything updates as you type.</p>
+            <div class="post-meta">
+                <span>By <strong>Manuel Couto</strong></span>
+                <span>Updated 20 Dec 2026</span>
+                <span>2 min read</span>
+            </div>
+            <div class="post-cover"><img src="../img/photo-group.jpg" alt="Friends sharing dinner around a restaurant table" width="1600" height="1056" /></div>
+        </div>
+    </header>
+
+    <div class="wrapper">
+        <div class="post-layout">
+            <article class="prose">
+                <h2 id="calc">Tip calculator</h2>
+                <div class="tool" id="tipTool">
+                    <div class="tool-grid">
+                        <label>Bill amount<input id="tBill" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 84.50" /></label>
+                        <label>Tip<select id="tPct"><option value="0">No tip</option><option value="10">10%</option><option value="12.5">12.5%</option><option value="15">15%</option><option value="18">18%</option><option value="20" selected>20%</option><option value="25">25%</option><option value="custom">Custom…</option></select></label>
+                        <label id="tCustomWrap" hidden>Custom tip %<input id="tCustom" type="number" inputmode="decimal" min="0" step="0.5" value="22" /></label>
+                        <label>People<input id="tPeople" type="number" inputmode="numeric" min="1" step="1" value="2" /></label>
+                    </div>
+                    <label class="tool-check" style="margin-top:14px"><input id="tRound" type="checkbox" /> Round each person's share up</label>
+                    <div class="tool-result" id="tOut"></div>
+                </div>
+                <script>
+                (function () {
+                    const $ = id => document.getElementById(id);
+                    const fmt = n => n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                    function calc() {
+                        $('tCustomWrap').hidden = $('tPct').value !== 'custom';
+                        const bill = parseFloat($('tBill').value);
+                        const pct = $('tPct').value === 'custom' ? parseFloat($('tCustom').value) || 0 : parseFloat($('tPct').value);
+                        const people = Math.max(1, parseInt($('tPeople').value) || 1);
+                        if (!(bill > 0)) { $('tOut').innerHTML = ''; return; }
+                        const tip = bill * pct / 100, total = bill + tip;
+                        let each = total / people;
+                        if ($('tRound').checked) each = Math.ceil(each);
+                        $('tOut').innerHTML = '<span class="label">Each person pays</span><span class="big">' + fmt(each) + '</span>' +
+                            '<div class="tool-stats"><div><b>' + fmt(tip) + '</b><span>Tip (' + pct + '%)</span></div><div><b>' + fmt(total) + '</b><span>Total with tip</span></div><div><b>' + fmt(tip / people) + '</b><span>Tip per person</span></div></div>' +
+                            ($('tRound').checked ? '<p class="tool-note">Rounded up: the table pays ' + fmt(each * people) + ' in total.</p>' : '');
+                    }
+                    ['tBill', 'tPct', 'tCustom', 'tPeople', 'tRound'].forEach(id => $(id).addEventListener('input', calc));
+                })();
+                </script>
+                <p class="tool-note">Works in any currency. Nothing you type is sent anywhere.</p>
+
+                <h2 id="how">How much should you tip?</h2>
+                <p>In the US, 18–20% is common for table service. In the UK, 10–12.5% is typical, often already added as a service charge. In much of Europe, rounding up or about 5–10% for good service is generous. Full guide: <a href="how-much-to-tip-at-a-restaurant.html">how much to tip at a restaurant</a>.</p>
+
+                <h2 id="split">Splitting the bill fairly</h2>
+                <p>An even split is easiest, but not always fair if someone only had a salad. For other options, see <a href="how-to-split-the-bill-group-dinner.html">how to split the bill at a group dinner</a>. And to skip the "where should we go?" debate next time, let everyone swipe in <a href="../../Dinner.html">Dinner</a>'s group mode.</p>
+
+                <h2 id="faq">Frequently asked questions</h2>
+                <div class="faq">
+                    <details>
+                        <summary>How do I calculate a 20% tip?</summary>
+                        <p>Multiply the bill by 0.2. For a bill of 50, the tip is 10 and the total is 60.</p>
+                    </details>
+                    <details>
+                        <summary>Do you tip on the total before or after tax?</summary>
+                        <p>In the US, tipping on the pre-tax amount is standard, though many people tip on the total.</p>
+                    </details>
+                    <details>
+                        <summary>How do I split a bill with a tip?</summary>
+                        <p>Add the tip to the bill, then divide by the number of people. The calculator above does it for you.</p>
+                    </details>
+                </div>
+            </article>
+            <aside class="toc" aria-label="On this page">
+                <p class="toc-title">On this page</p>
+                <ol>
+                    <li><a href="#calc">Calculator</a></li>
+                    <li><a href="#how">How much to tip</a></li>
+                    <li><a href="#split">Splitting fairly</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ol>
+                <a class="toc-app" href="../../Dinner.html">
+                    <img src="../../public/Dinner/red_logo.png" alt="" />
+                    <span><strong>Dinner</strong>Swipe together, match, go eat</span>
+                </a>
+            </aside>
+        </div>
+    </div>
+
+    <section class="blog-cta">
+        <div class="wrapper">
+            <div class="app-card">
+                <img src="../../public/Dinner/red_logo.png" alt="Dinner app icon" />
+                <div class="app-card-body">
+                    <strong>Dinner – swipe to decide where to eat</strong>
+                    <p>Swipe through restaurants near you, alone or with friends. When everyone swipes right, dinner is decided.</p>
+                    <div class="app-card-actions">
+                        <a class="btn btn--light" href="https://apps.apple.com/pt/app/dinner-swipe-to-eat/id6761313943?l=en-GB" target="_blank" rel="noopener">Download on the App Store</a>
+                        <a class="btn btn--ghost" href="../../Dinner.html">About the app</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="more">
+        <div class="wrapper">
+            <h2>More from the Dinner Blog</h2>
+            <div class="post-grid">
+            <a class="post-card" href="how-much-to-tip-at-a-restaurant.html">
+                <div class="post-card-cover"><img src="../img/photo-couple-sm.jpg" alt="" loading="lazy" /></div>
+                <div class="post-card-body">
+                    <span class="post-card-tag">Tips · 5 min</span>
+                    <h3>How much to tip at a restaurant</h3>
+                    <p>US, UK and Europe norms, service charges, groups and bad service.</p>
+                    <span class="post-card-go">Read →</span>
+                </div>
+            </a>
+            <a class="post-card" href="how-to-split-the-bill-group-dinner.html">
+                    <div class="post-card-cover"><img src="../img/photo-table-sm.jpg" alt="" loading="lazy" /></div>
+                    <div class="post-card-body">
+                        <span class="post-card-tag">Group dinners · 6 min · New</span>
+                        <h3>How to split the bill at a group dinner without the awkward moment</h3>
+                        <p>Even or itemised, birthdays, and the friend who only had a salad.</p>
+                        <span class="post-card-go">Read →</span>
+                    </div>
+                </a>
+            </div>
+            <p style="margin-top:28px"><a class="back-link" href="index.html">← All Dinner guides</a></p>
+        </div>
+    </section>
+    <footer class="site-footer">
+        <div class="wrapper">
+            <div class="footer-links">
+                <a href="index.html">Blog</a>
+                <a href="../../Dinner.html">Dinner</a>
+                <a href="../../policy.html">Privacy Policy</a>
+                <a href="../../support.html">Support</a>
+                <a href="../../index.html">Portfolio</a>
+            </div>
+            <p class="footer-copy">&copy; 2026 Manuel Couto · Dinner</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

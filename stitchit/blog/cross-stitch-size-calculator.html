@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cross Stitch Size Calculator: Finished Size and Fabric Needed</title>
+    <meta name="description" content="Free cross stitch calculator: enter the stitch count and Aida or evenweave count to get the finished size in inches and centimetres, and how much fabric to buy." />
+    <link rel="canonical" href="https://coutooo.github.io/stitchit/blog/cross-stitch-size-calculator.html" />
+    <meta name="apple-itunes-app" content="app-id=6754695076" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Cross stitch size calculator" />
+    <meta property="og:description" content="Free cross stitch calculator: enter the stitch count and Aida or evenweave count to get the finished size in inches and centimetres, and how much fabric to buy." />
+    <meta property="og:url" content="https://coutooo.github.io/stitchit/blog/cross-stitch-size-calculator.html" />
+    <meta property="og:image" content="https://coutooo.github.io/public/StichIt/Preview%2011.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../../public/StichIt/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../../app-blog.css" />
+    <style>
+        :root {
+            --bg: #f8f5ff;
+            --accent: #7c3aed;
+            --accent-soft: #ede4ff;
+        }
+    </style>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Cross stitch size calculator",
+    "description": "Free cross stitch calculator: enter the stitch count and Aida or evenweave count to get the finished size in inches and centimetres, and how much fabric to buy.",
+    "url": "https://coutooo.github.io/stitchit/blog/cross-stitch-size-calculator.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Manuel Couto",
+        "url": "https://coutooo.github.io/"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "How do I calculate the finished size of a cross stitch?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Divide the number of stitches by the fabric count to get inches, then multiply by 2.54 for centimetres."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How much extra fabric should I leave for cross stitch?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "About 3 inches (7.5 cm) on every side is common for framing and the hoop."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is 28-count evenweave the same size as 14-count Aida?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, when you stitch over two threads, 28-count gives the same finished size as 14-count Aida."
+            }
+        }
+    ]
+}
+    </script>
+</head>
+
+<body>
+
+    <nav class="nav">
+        <a href="../../StichIt.html" class="nav-brand">
+            <img src="../../public/StichIt/logo.png" alt="" class="nav-logo" />
+            StitchIt
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Blog</a>
+            <a href="../../StichIt.html">The app</a>
+            <a href="https://apps.apple.com/pt/app/stichit-cross-stitch-creator/id6754695076" target="_blank" rel="noopener" class="nav-cta">Get the app</a>
+        </div>
+    </nav>
+
+    <header class="post-hero">
+        <div class="wrapper">
+            <p class="crumbs"><a href="index.html">StitchIt Blog</a> / Free tool</p>
+            <span class="post-tag">Free tool</span>
+            <h1 class="post-title">Cross stitch size calculator</h1>
+            <p class="post-lead">Enter the pattern's stitch count and your fabric to see the finished size and how big to cut the fabric.</p>
+            <div class="post-meta">
+                <span>By <strong>Manuel Couto</strong></span>
+                <span>Updated 20 Dec 2026</span>
+                <span>2 min read</span>
+            </div>
+            <div class="post-cover cover--stitch" aria-hidden="true">📏 🧮 🧵</div>
+        </div>
+    </header>
+
+    <div class="wrapper">
+        <div class="post-layout">
+            <article class="prose">
+                <h2 id="calc">Size calculator</h2>
+                <div class="tool">
+                    <div class="tool-grid">
+                        <label>Width (stitches)<input id="sW" type="number" inputmode="numeric" min="1" value="112" /></label>
+                        <label>Height (stitches)<input id="sH" type="number" inputmode="numeric" min="1" value="140" /></label>
+                        <label>Fabric<select id="sC"><option value="11">11-count Aida</option><option value="14" selected>14-count Aida</option><option value="16">16-count Aida</option><option value="18">18-count Aida</option><option value="14">28-count evenweave (over 2)</option><option value="16">32-count linen (over 2)</option><option value="22">22-count Hardanger</option></select></label>
+                        <label>Margin each side<select id="sM"><option value="2">2 in (5 cm)</option><option value="3" selected>3 in (7.5 cm)</option><option value="4">4 in (10 cm)</option></select></label>
+                    </div>
+                    <div class="tool-result" id="sOut"></div>
+                </div>
+                <script>
+                (function () {
+                    const $ = id => document.getElementById(id);
+                    const f = n => n.toFixed(1);
+                    function calc() {
+                        const w = +$('sW').value, h = +$('sH').value, c = +$('sC').value, m = +$('sM').value;
+                        if (!(w > 0 && h > 0)) { $('sOut').innerHTML = ''; return; }
+                        const wi = w / c, hi = h / c, fw = wi + 2 * m, fh = hi + 2 * m;
+                        $('sOut').innerHTML = '<span class="label">Finished design</span><span class="big">' + f(wi) + ' × ' + f(hi) + ' in</span>' +
+                            '<div class="tool-stats"><div><b>' + f(wi * 2.54) + ' × ' + f(hi * 2.54) + ' cm</b><span>Design in cm</span></div>' +
+                            '<div><b>' + f(fw) + ' × ' + f(fh) + ' in</b><span>Fabric to cut</span></div><div><b>' + f(fw * 2.54) + ' × ' + f(fh * 2.54) + ' cm</b><span>Fabric in cm</span></div></div>';
+                    }
+                    ['sW', 'sH', 'sC', 'sM'].forEach(id => $(id).addEventListener('input', calc)); calc();
+                })();
+                </script>
+
+                <h2 id="formula">The formula</h2>
+                <p><strong>Finished size (inches) = stitches ÷ fabric count.</strong> Multiply by 2.54 for centimetres. On evenweave or linen stitched "over two", divide the fabric count by two first: 28-count over two works like 14-count. Then add a margin on every side for framing. See the full <a href="aida-cloth-count-guide.html">Aida count guide</a> and <a href="how-to-frame-cross-stitch-hoop.html">framing in a hoop</a>.</p>
+
+                <h2 id="plan">Plan the size before you make the pattern</h2>
+                <p>Turning your own photo into a pattern? Work backwards from the frame: a 20 cm wide design on 14-count is about 110 stitches. In <a href="../../StichIt.html">StitchIt</a>, you choose the size in stitches when you <a href="turn-photo-into-cross-stitch-pattern.html">convert the photo</a>.</p>
+
+                <h2 id="faq">Frequently asked questions</h2>
+                <div class="faq">
+                    <details>
+                        <summary>How do I calculate the finished size of a cross stitch?</summary>
+                        <p>Divide the number of stitches by the fabric count to get inches, then multiply by 2.54 for centimetres.</p>
+                    </details>
+                    <details>
+                        <summary>How much extra fabric should I leave for cross stitch?</summary>
+                        <p>About 3 inches (7.5 cm) on every side is common for framing and the hoop.</p>
+                    </details>
+                    <details>
+                        <summary>Is 28-count evenweave the same size as 14-count Aida?</summary>
+                        <p>Yes, when you stitch over two threads, 28-count gives the same finished size as 14-count Aida.</p>
+                    </details>
+                </div>
+            </article>
+            <aside class="toc" aria-label="On this page">
+                <p class="toc-title">On this page</p>
+                <ol>
+                    <li><a href="#calc">Calculator</a></li>
+                    <li><a href="#formula">The formula</a></li>
+                    <li><a href="#plan">Plan before you convert</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ol>
+                <a class="toc-app" href="../../StichIt.html">
+                    <img src="../../public/StichIt/logo.png" alt="" />
+                    <span><strong>StitchIt</strong>Photo to pattern</span>
+                </a>
+            </aside>
+        </div>
+    </div>
+
+    <section class="blog-cta">
+        <div class="wrapper">
+            <div class="app-card">
+                <img src="../../public/StichIt/logo.png" alt="StitchIt app icon" />
+                <div class="app-card-body">
+                    <strong>StitchIt – Cross Stitch Creator</strong>
+                    <p>Turn any photo into a cross stitch pattern with the DMC palette, edit it stitch by stitch, export a printable PDF and track your progress.</p>
+                    <div class="app-card-actions">
+                        <a class="btn btn--light" href="https://apps.apple.com/pt/app/stichit-cross-stitch-creator/id6754695076" target="_blank" rel="noopener">Download on the App Store</a>
+                        <a class="btn btn--ghost" href="../../StichIt.html">About the app</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="more">
+        <div class="wrapper">
+            <h2>More from the StitchIt blog</h2>
+            <div class="post-grid">
+            <a class="post-card" href="aida-cloth-count-guide.html">
+                <div class="post-card-cover cover--stitch" aria-hidden="true">📏</div>
+                <div class="post-card-body">
+                    <span class="post-card-tag">Fabric · 5 min</span>
+                    <h3>Aida count guide: 11, 14, 16 or 18?</h3>
+                    <p>What count means, which one to pick, and how to work out finished size and how much fabric to buy.</p>
+                    <span class="post-card-go">Read →</span>
+                </div>
+            </a>
+            <a class="post-card" href="how-to-frame-cross-stitch-hoop.html">
+                <div class="post-card-cover cover--stitch" aria-hidden="true">⭕</div>
+                <div class="post-card-body">
+                    <span class="post-card-tag">Finishing · 5 min</span>
+                    <h3>How to frame cross stitch in a hoop</h3>
+                    <p>Centre it, tighten it, gather the back and add felt for a clean finish in 20 minutes.</p>
+                    <span class="post-card-go">Read →</span>
+                </div>
+            </a>
+            </div>
+            <p style="margin-top:28px"><a class="back-link" href="index.html">← All StitchIt guides</a></p>
+        </div>
+    </section>
+    <footer class="site-footer">
+        <div class="wrapper">
+            <div class="footer-links">
+                <a href="index.html">Blog</a>
+                <a href="../../StichIt.html">StitchIt</a>
+                <a href="../../policy.html">Privacy Policy</a>
+                <a href="../../support.html">Support</a>
+                <a href="../../index.html">Portfolio</a>
+            </div>
+            <p class="footer-copy">&copy; 2026 Manuel Couto · StitchIt</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

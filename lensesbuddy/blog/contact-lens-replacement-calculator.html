@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Lens Replacement Date Calculator (2-Week and Monthly Lenses)</title>
+    <meta name="description" content="Free calculator: enter the day you opened your lenses and their type to see the exact replacement date, days left, and add a reminder to your calendar." />
+    <link rel="canonical" href="https://coutooo.github.io/lensesbuddy/blog/contact-lens-replacement-calculator.html" />
+    <meta name="apple-itunes-app" content="app-id=6738940136" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="When should I replace my contact lenses?" />
+    <meta property="og:description" content="Free calculator: enter the day you opened your lenses and their type to see the exact replacement date, days left, and add a reminder to your calendar." />
+    <meta property="og:url" content="https://coutooo.github.io/lensesbuddy/blog/contact-lens-replacement-calculator.html" />
+    <meta property="og:image" content="https://coutooo.github.io/public/Lensesbuddy/AppLogo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../../public/Lensesbuddy/AppLogo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../../app-blog.css" />
+    <style>
+        :root {
+            --bg: #f4f6ff;
+            --accent: #4f46e5;
+            --accent-soft: #e0e7ff;
+        }
+    </style>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Lens replacement date calculator",
+    "description": "Free calculator: enter the day you opened your lenses and their type to see the exact replacement date, days left, and add a reminder to your calendar.",
+    "url": "https://coutooo.github.io/lensesbuddy/blog/contact-lens-replacement-calculator.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Manuel Couto",
+        "url": "https://coutooo.github.io/"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "When should I replace monthly contact lenses?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "About 30 days after opening the pack, even if you didn't wear them every day. Check your brand's instructions."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Do two-week lenses last 14 days of wear or 14 days from opening?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "For most brands, 14 days from opening. Ask your optician if you're unsure."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I get reminders to change my contacts?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Add the replacement date to your calendar with the button above, or use an app like LensesBuddy that reminds you automatically."
+            }
+        }
+    ]
+}
+    </script>
+</head>
+
+<body>
+
+    <nav class="nav">
+        <a href="../../LensesBuddy.html" class="nav-brand">
+            <img src="../../public/Lensesbuddy/AppLogo.png" alt="" class="nav-logo" />
+            LensesBuddy
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Blog</a>
+            <a href="../../LensesBuddy.html">The app</a>
+            <a href="https://apps.apple.com/pt/app/lensesbuddy/id6738940136?l=en-GB" target="_blank" rel="noopener" class="nav-cta">Get the app</a>
+        </div>
+    </nav>
+
+    <header class="post-hero">
+        <div class="wrapper">
+            <p class="crumbs"><a href="index.html">LensesBuddy Blog</a> / Free tool</p>
+            <span class="post-tag">Free tool</span>
+            <h1 class="post-title">When should I replace my contact lenses?</h1>
+            <p class="post-lead">Pick the day you opened the pair and the lens type. You'll see the swap date and can add it to your calendar in one tap.</p>
+            <div class="post-meta">
+                <span>By <strong>Manuel Couto</strong></span>
+                <span>Updated 20 Dec 2026</span>
+                <span>2 min read</span>
+            </div>
+            <div class="post-cover cover--lens" aria-hidden="true">📅 👁️ 🔔</div>
+        </div>
+    </header>
+
+    <div class="wrapper">
+        <div class="post-layout">
+            <article class="prose">
+                <h2 id="calc">Replacement date calculator</h2>
+                <div class="tool">
+                    <div class="tool-grid">
+                        <label>Opened on<input id="lStart" type="date" /></label>
+                        <label>Lens type<select id="lType"><option value="14">Two-weekly (14 days)</option><option value="30" selected>Monthly (30 days)</option><option value="7">Weekly (7 days)</option><option value="90">Quarterly (90 days)</option></select></label>
+                    </div>
+                    <div class="tool-result" id="lOut"></div>
+                    <div class="tool-actions"><button class="tool-btn tool-btn--ghost" id="lIcs" type="button" disabled>Add reminder to calendar (.ics)</button></div>
+                </div>
+                <script>
+                (function () {
+                    const $ = id => document.getElementById(id);
+                    const DAY = 86400000;
+                    const t = new Date(); $('lStart').value = new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+                    let due = null;
+                    function calc() {
+                        const v = $('lStart').value; if (!v) { $('lOut').innerHTML = ''; $('lIcs').disabled = true; return; }
+                        const [y, m, d] = v.split('-').map(Number);
+                        due = new Date(y, m - 1, d + (+$('lType').value));
+                        const today = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+                        const left = Math.round((due - today) / DAY);
+                        const label = left > 1 ? left + ' days left' : left === 1 ? 'Tomorrow' : left === 0 ? 'Today' : Math.abs(left) + ' days overdue';
+                        $('lOut').innerHTML = '<span class="label">Replace on</span><span class="big">' + due.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }) + '</span>' +
+                            '<p style="margin-top:8px"><strong>' + label + '</strong>' + (left < 0 ? ' Swap to a fresh pair today.' : '') + '</p>';
+                        $('lIcs').disabled = false;
+                    }
+                    $('lIcs').addEventListener('click', () => {
+                        if (!due) return;
+                        const p = n => String(n).padStart(2, '0');
+                        const ds = due.getFullYear() + p(due.getMonth() + 1) + p(due.getDate());
+                        const nx = new Date(due.getTime() + DAY), de = nx.getFullYear() + p(nx.getMonth() + 1) + p(nx.getDate());
+                        const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//LensesBuddy//EN', 'BEGIN:VEVENT', 'UID:' + ds + '-lens@lensesbuddy', 'DTSTAMP:' + ds + 'T090000Z',
+                            'DTSTART;VALUE=DATE:' + ds, 'DTEND;VALUE=DATE:' + de, 'SUMMARY:Replace contact lenses', 'BEGIN:VALARM', 'TRIGGER:PT9H', 'ACTION:DISPLAY', 'DESCRIPTION:Time to swap to a fresh pair', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+                        const a = document.createElement('a');
+                        a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+                        a.download = 'replace-contact-lenses.ics'; a.click();
+                    });
+                    ['lStart', 'lType'].forEach(id => $(id).addEventListener('input', calc)); calc();
+                })();
+                </script>
+                <p class="tool-note">Monthly lenses are counted as 30 days, as most manufacturers do. Always follow your own lens brand and optician.</p>
+
+                <h2 id="rules">Replacement rules worth knowing</h2>
+                <ul><li>The clock starts when you <strong>open</strong> the pack, not when you first wear them, and it keeps running on days you don't wear them for most brands.</li><li>Dailies are thrown away after one wear, every time.</li><li>Opened lenses past their date are riskier than they look. See <a href="how-often-replace-contact-lenses.html">how often to replace lenses</a> and <a href="can-you-wear-expired-contacts.html">expired contacts</a>.</li></ul>
+
+                <h2 id="auto">Never count again</h2>
+                <p><a href="../../LensesBuddy.html">LensesBuddy</a> starts a countdown the moment you open a pair, shows it on your home screen, and reminds you when it's time to swap, every time, automatically.</p>
+
+                <h2 id="faq">Frequently asked questions</h2>
+                <div class="faq">
+                    <details>
+                        <summary>When should I replace monthly contact lenses?</summary>
+                        <p>About 30 days after opening the pack, even if you didn't wear them every day. Check your brand's instructions.</p>
+                    </details>
+                    <details>
+                        <summary>Do two-week lenses last 14 days of wear or 14 days from opening?</summary>
+                        <p>For most brands, 14 days from opening. Ask your optician if you're unsure.</p>
+                    </details>
+                    <details>
+                        <summary>How do I get reminders to change my contacts?</summary>
+                        <p>Add the replacement date to your calendar with the button above, or use an app like LensesBuddy that reminds you automatically.</p>
+                    </details>
+                </div>
+            </article>
+            <aside class="toc" aria-label="On this page">
+                <p class="toc-title">On this page</p>
+                <ol>
+                    <li><a href="#calc">Calculator</a></li>
+                    <li><a href="#rules">Replacement rules</a></li>
+                    <li><a href="#auto">Never count again</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ol>
+                <a class="toc-app" href="../../LensesBuddy.html">
+                    <img src="../../public/Lensesbuddy/AppLogo.png" alt="" />
+                    <span><strong>LensesBuddy</strong>Track every pair automatically</span>
+                </a>
+            </aside>
+        </div>
+    </div>
+
+    <section class="blog-cta">
+        <div class="wrapper">
+            <div class="app-card">
+                <img src="../../public/Lensesbuddy/AppLogo.png" alt="LensesBuddy app icon" />
+                <div class="app-card-body">
+                    <strong>LensesBuddy – contact lens tracker</strong>
+                    <p>Track every pair automatically, with a home-screen countdown and reminders when it&#x27;s time to swap.</p>
+                    <div class="app-card-actions">
+                        <a class="btn btn--light" href="https://apps.apple.com/pt/app/lensesbuddy/id6738940136?l=en-GB" target="_blank" rel="noopener">Download on the App Store</a>
+                        <a class="btn btn--ghost" href="../../LensesBuddy.html">About the app</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="more">
+        <div class="wrapper">
+            <h2>More from the LensesBuddy Blog</h2>
+            <div class="post-grid">
+            <a class="post-card" href="how-often-replace-contact-lenses.html">
+                    <div class="post-card-cover cover--lens" aria-hidden="true">👁️</div>
+                    <div class="post-card-body">
+                        <span class="post-card-tag">Eye care · 7 min</span>
+                        <h3>How often should you replace contact lenses?</h3>
+                        <p>Daily, two-weekly and monthly schedules explained — when the clock really starts, signs to swap early, and the lens-case rule most people forget.</p>
+                        <span class="post-card-go">Read →</span>
+                    </div>
+                </a>
+            <a class="post-card" href="can-you-wear-expired-contacts.html">
+                    <div class="post-card-cover cover--lens" aria-hidden="true">📅</div>
+                    <div class="post-card-body">
+                        <span class="post-card-tag">Safety · 4 min</span>
+                        <h3>Can you wear expired contacts?</h3>
+                        <p>Expiry date vs replacement date, the risks, and what to do with old boxes.</p>
+                        <span class="post-card-go">Read →</span>
+                    </div>
+                </a>
+            </div>
+            <p style="margin-top:28px"><a class="back-link" href="index.html">← All LensesBuddy guides</a></p>
+        </div>
+    </section>
+    <footer class="site-footer">
+        <div class="wrapper">
+            <div class="footer-links">
+                <a href="index.html">Blog</a>
+                <a href="../../LensesBuddy.html">LensesBuddy</a>
+                <a href="../../policy.html">Privacy Policy</a>
+                <a href="../../support.html">Support</a>
+                <a href="../../index.html">Portfolio</a>
+            </div>
+            <p class="footer-copy">&copy; 2026 Manuel Couto · LensesBuddy</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How Many Days Until My Birthday? Birthday Countdown and Age Calculator</title>
+    <meta name="description" content="Free birthday countdown and age calculator: enter your date of birth to see how many days until your birthday, what day it falls on, and your exact age." />
+    <link rel="canonical" href="https://coutooo.github.io/bdaywidget/blog/birthday-countdown.html" />
+    <meta name="apple-itunes-app" content="app-id=6737482867" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="How many days until my birthday?" />
+    <meta property="og:description" content="Free birthday countdown and age calculator: enter your date of birth to see how many days until your birthday, what day it falls on, and your exact age." />
+    <meta property="og:url" content="https://coutooo.github.io/bdaywidget/blog/birthday-countdown.html" />
+    <meta property="og:image" content="https://coutooo.github.io/public/BdayWidget/icon.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../../public/BdayWidget/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../../app-blog.css" />
+    <style>
+        :root {
+            --bg: #f3f7fc;
+            --accent: #1270d8;
+            --accent-soft: #dbeafe;
+        }
+    </style>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Birthday countdown & age calculator",
+    "description": "Free birthday countdown and age calculator: enter your date of birth to see how many days until your birthday, what day it falls on, and your exact age.",
+    "url": "https://coutooo.github.io/bdaywidget/blog/birthday-countdown.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Manuel Couto",
+        "url": "https://coutooo.github.io/"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "How do I count the days until my birthday?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Enter your date of birth in the calculator above. It counts the days from today to your next birthday."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "When do leap-day babies celebrate?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "In non-leap years, most people born on 29 February celebrate on 28 February, and some on 1 March."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How can I see a birthday countdown on my iPhone?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Add a birthday countdown widget to your home screen, such as B-day Widget."
+            }
+        }
+    ]
+}
+    </script>
+</head>
+
+<body>
+
+    <nav class="nav">
+        <a href="../../BdayWidget.html" class="nav-brand">
+            <img src="../../public/BdayWidget/icon.png" alt="" class="nav-logo" />
+            B-day Widget
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Blog</a>
+            <a href="../../BdayWidget.html">The app</a>
+            <a href="https://apps.apple.com/gb/app/b-day-widget/id6737482867" target="_blank" rel="noopener" class="nav-cta">Get the app</a>
+        </div>
+    </nav>
+
+    <header class="post-hero">
+        <div class="wrapper">
+            <p class="crumbs"><a href="index.html">B-day Widget Blog</a> / Free tool</p>
+            <span class="post-tag">Free tool</span>
+            <h1 class="post-title">How many days until my birthday?</h1>
+            <p class="post-lead">Enter a date of birth to see the countdown, the day of the week it lands on and the exact age, in years, months and days.</p>
+            <div class="post-meta">
+                <span>By <strong>Manuel Couto</strong></span>
+                <span>Updated 20 Dec 2026</span>
+                <span>2 min read</span>
+            </div>
+            <div class="post-cover cover--bday" aria-hidden="true">⏳ 🎂 📅</div>
+        </div>
+    </header>
+
+    <div class="wrapper">
+        <div class="post-layout">
+            <article class="prose">
+                <h2 id="calc">Birthday countdown</h2>
+                <div class="tool">
+                    <div class="tool-grid">
+                        <label>Date of birth<input id="bDob" type="date" /></label>
+                    </div>
+                    <div class="tool-result" id="bOut"></div>
+                </div>
+                <script>
+                (function () {
+                    const $ = id => document.getElementById(id);
+                    const DAY = 86400000;
+                    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+                    function bday(y, m, d) { // Feb 29 falls back to Feb 28 in non-leap years
+                        const dt = new Date(y, m, d);
+                        return dt.getMonth() !== m ? new Date(y, m + 1, 0) : dt;
+                    }
+                    function calc() {
+                        const v = $('bDob').value; if (!v) { $('bOut').innerHTML = ''; return; }
+                        const [Y, M, D] = v.split('-').map(Number), m = M - 1;
+                        const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                        const dob = new Date(Y, m, D);
+                        if (dob > today) { $('bOut').innerHTML = '<p>That date is in the future.</p>'; return; }
+                        let next = bday(today.getFullYear(), m, D);
+                        if (next < today) next = bday(today.getFullYear() + 1, m, D);
+                        const left = Math.round((next - today) / DAY), turning = next.getFullYear() - Y;
+                        let ay = today.getFullYear() - Y, am = today.getMonth() - m, ad = today.getDate() - D;
+                        if (ad < 0) { am--; ad += new Date(today.getFullYear(), today.getMonth(), 0).getDate(); }
+                        if (am < 0) { ay--; am += 12; }
+                        const alive = Math.round((today - dob) / DAY);
+                        $('bOut').innerHTML = (left === 0 ? '<span class="big">🎉 It\'s your birthday today!</span>' :
+                            '<span class="label">Days until the next birthday</span><span class="big">' + left + (left === 1 ? ' day' : ' days') + '</span>') +
+                            '<div class="tool-stats"><div><b>' + turning + '</b><span>Turning</span></div><div><b>' + days[next.getDay()] + '</b><span>' + next.toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }) + '</span></div>' +
+                            '<div><b>' + ay + 'y ' + am + 'm ' + ad + 'd</b><span>Exact age</span></div><div><b>' + alive.toLocaleString() + '</b><span>Days alive</span></div></div>';
+                    }
+                    $('bDob').addEventListener('input', calc);
+                })();
+                </script>
+                <p class="tool-note">Calculated on your device. Your date of birth isn't sent or stored anywhere.</p>
+
+                <h2 id="leap">Born on 29 February?</h2>
+                <p>Leap-day birthdays only happen every four years. In other years, most people celebrate on 28 February (some choose 1 March). The countdown above uses 28 February in non-leap years.</p>
+
+                <h2 id="widget">Keep the countdown on your home screen</h2>
+                <p>Checking a website every time gets old. <a href="../../BdayWidget.html">B-day Widget</a> puts live birthday countdowns for everyone you care about on your iPhone home screen, with reminders per person. Here's <a href="add-birthday-widget-iphone-home-screen.html">how to add a birthday widget</a>, and how to <a href="never-forget-a-birthday-iphone.html">never forget a birthday again</a>.</p>
+
+                <h2 id="faq">Frequently asked questions</h2>
+                <div class="faq">
+                    <details>
+                        <summary>How do I count the days until my birthday?</summary>
+                        <p>Enter your date of birth in the calculator above. It counts the days from today to your next birthday.</p>
+                    </details>
+                    <details>
+                        <summary>When do leap-day babies celebrate?</summary>
+                        <p>In non-leap years, most people born on 29 February celebrate on 28 February, and some on 1 March.</p>
+                    </details>
+                    <details>
+                        <summary>How can I see a birthday countdown on my iPhone?</summary>
+                        <p>Add a birthday countdown widget to your home screen, such as B-day Widget.</p>
+                    </details>
+                </div>
+            </article>
+            <aside class="toc" aria-label="On this page">
+                <p class="toc-title">On this page</p>
+                <ol>
+                    <li><a href="#calc">Countdown</a></li>
+                    <li><a href="#leap">Leap-day birthdays</a></li>
+                    <li><a href="#widget">Keep it on your home screen</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ol>
+                <a class="toc-app" href="../../BdayWidget.html">
+                    <img src="../../public/BdayWidget/icon.png" alt="" />
+                    <span><strong>B-day Widget</strong>Birthdays on your home screen</span>
+                </a>
+            </aside>
+        </div>
+    </div>
+
+    <section class="blog-cta">
+        <div class="wrapper">
+            <div class="app-card">
+                <img src="../../public/BdayWidget/icon.png" alt="B-day Widget app icon" />
+                <div class="app-card-body">
+                    <strong>B-day Widget – birthday widget &amp; tracker</strong>
+                    <p>Birthday countdowns on your home screen, reminders per person, gift ideas and one-tap wishes.</p>
+                    <div class="app-card-actions">
+                        <a class="btn btn--light" href="https://apps.apple.com/gb/app/b-day-widget/id6737482867" target="_blank" rel="noopener">Download on the App Store</a>
+                        <a class="btn btn--ghost" href="../../BdayWidget.html">About the app</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="more">
+        <div class="wrapper">
+            <h2>More from the B-day Widget blog</h2>
+            <div class="post-grid">
+            <a class="post-card" href="add-birthday-widget-iphone-home-screen.html">
+                <div class="post-card-cover cover--bday" aria-hidden="true">📱</div>
+                <div class="post-card-body">
+                    <span class="post-card-tag">iPhone tips · 5 min</span>
+                    <h3>How to add a birthday widget to your iPhone Home Screen</h3>
+                    <p>Home Screen and Lock Screen setup step by step, choosing a size, and Smart Stack tricks.</p>
+                    <span class="post-card-go">Read →</span>
+                </div>
+            </a>
+            <a class="post-card" href="never-forget-a-birthday-iphone.html">
+                <div class="post-card-cover cover--bday" aria-hidden="true">🎂</div>
+                <div class="post-card-body">
+                    <span class="post-card-tag">iPhone tips · 6 min</span>
+                    <h3>How to never forget a birthday on iPhone</h3>
+                    <p>Contacts, Calendar alerts and home-screen widgets — the complete step-by-step setup, plus habits of people who never forget.</p>
+                    <span class="post-card-go">Read →</span>
+                </div>
+            </a>
+            </div>
+            <p style="margin-top:28px"><a class="back-link" href="index.html">← All B-day Widget guides</a></p>
+        </div>
+    </section>
+    <footer class="site-footer">
+        <div class="wrapper">
+            <div class="footer-links">
+                <a href="index.html">Blog</a>
+                <a href="../../BdayWidget.html">B-day Widget</a>
+                <a href="../../policy.html">Privacy Policy</a>
+                <a href="../../support.html">Support</a>
+                <a href="../../index.html">Portfolio</a>
+            </div>
+            <p class="footer-copy">&copy; 2026 Manuel Couto · B-day Widget</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

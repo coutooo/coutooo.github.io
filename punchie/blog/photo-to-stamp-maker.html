@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Photo to Stamp Maker: Turn Any Photo Into a Postage Stamp (Free)</title>
+    <meta name="description" content="Free online stamp maker: upload a photo and turn it into a perforated postage-stamp image with a white border and serrated edges. Download as PNG. Works on iPhone." />
+    <link rel="canonical" href="https://coutooo.github.io/punchie/blog/photo-to-stamp-maker.html" />
+    <meta name="apple-itunes-app" content="app-id=6832669118" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Turn any photo into a stamp" />
+    <meta property="og:description" content="Free online stamp maker: upload a photo and turn it into a perforated postage-stamp image with a white border and serrated edges. Download as PNG. Works on iPhone." />
+    <meta property="og:url" content="https://coutooo.github.io/punchie/blog/photo-to-stamp-maker.html" />
+    <meta property="og:image" content="https://coutooo.github.io/public/Punchie/shot1.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../../public/Punchie/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../../app-blog.css" />
+    <style>
+        :root {
+            --bg: #f8f5ef;
+            --accent: #24211e;
+            --accent-soft: #efe9de;
+        }
+    </style>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Photo to stamp maker",
+    "description": "Free online stamp maker: upload a photo and turn it into a perforated postage-stamp image with a white border and serrated edges. Download as PNG. Works on iPhone.",
+    "url": "https://coutooo.github.io/punchie/blog/photo-to-stamp-maker.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Manuel Couto",
+        "url": "https://coutooo.github.io/"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "How do I turn a photo into a stamp?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Upload it to the stamp maker above, add an optional caption and download the PNG with a perforated stamp edge."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is my photo uploaded anywhere?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The stamp is created in your browser, on your device."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I make photo stamps on iPhone?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. This tool works in Safari, and the Punchie app turns photos into stamps straight from the camera."
+            }
+        }
+    ]
+}
+    </script>
+</head>
+
+<body>
+
+    <nav class="nav">
+        <a href="../../Punchie.html" class="nav-brand">
+            <img src="../../public/Punchie/icon.png" alt="" class="nav-logo" />
+            Punchie
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Blog</a>
+            <a href="../../Punchie.html">The app</a>
+            <a href="https://apps.apple.com/app/punchie-stamps-camera/id6832669118" target="_blank" rel="noopener" class="nav-cta">Get the app</a>
+        </div>
+    </nav>
+
+    <header class="post-hero">
+        <div class="wrapper">
+            <p class="crumbs"><a href="index.html">Punchie Blog</a> / Free tool</p>
+            <span class="post-tag">Free tool</span>
+            <h1 class="post-title">Turn any photo into a stamp</h1>
+            <p class="post-lead">Pick a photo, add a little caption if you like, and download it as a perforated stamp. It all happens in your browser.</p>
+            <div class="post-meta">
+                <span>By <strong>Manuel Couto</strong></span>
+                <span>Updated 20 Dec 2026</span>
+                <span>2 min read</span>
+            </div>
+            <div class="post-cover cover--punchie" aria-hidden="true">📮 🖼️ ✂️</div>
+        </div>
+    </header>
+
+    <div class="wrapper">
+        <div class="post-layout">
+            <article class="prose">
+                <h2 id="calc">Stamp maker</h2>
+                <div class="tool">
+                    <div class="tool-grid">
+                        <label>Photo<input id="sFile" type="file" accept="image/*" /></label>
+                        <label>Caption (optional)<input id="sCap" type="text" maxlength="24" placeholder="e.g. Lisbon 2026" /></label>
+                        <label>Border<select id="sCol"><option value="#ffffff">White</option><option value="#f6efe2">Cream</option><option value="#fde2e4">Pink</option><option value="#dbeafe">Blue</option></select></label>
+                    </div>
+                    <div class="stamp-stage"><canvas id="sCan" width="600" height="740" aria-label="Stamp preview"></canvas></div>
+                    <div class="tool-actions"><button class="tool-btn" id="sDl" type="button" disabled>Download PNG</button></div>
+                </div>
+                <script>
+                (function () {
+                    const $ = id => document.getElementById(id);
+                    const c = $('sCan'), x = c.getContext('2d'), W = c.width, H = c.height, B = 40, R = 11, GAP = 30;
+                    let img = null;
+                    function draw() {
+                        x.globalCompositeOperation = 'source-over';
+                        x.clearRect(0, 0, W, H);
+                        x.fillStyle = $('sCol').value; x.fillRect(0, 0, W, H);
+                        const cap = $('sCap').value.trim(), ib = cap ? 70 : B;
+                        const iw = W - 2 * B, ih = H - B - ib;
+                        if (img) {
+                            const s = Math.max(iw / img.width, ih / img.height), sw = iw / s, sh = ih / s;
+                            x.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, B, B, iw, ih);
+                        } else {
+                            x.fillStyle = '#e5e7eb'; x.fillRect(B, B, iw, ih);
+                            x.fillStyle = '#9ca3af'; x.font = '600 26px Inter, sans-serif'; x.textAlign = 'center'; x.fillText('Choose a photo', W / 2, B + ih / 2);
+                        }
+                        x.strokeStyle = 'rgba(0,0,0,.12)'; x.lineWidth = 2; x.strokeRect(B, B, iw, ih);
+                        if (cap) { x.fillStyle = '#374151'; x.font = '600 26px Inter, sans-serif'; x.textAlign = 'center'; x.fillText(cap, W / 2, H - 28); }
+                        x.globalCompositeOperation = 'destination-out';
+                        const hole = (cx, cy) => { x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.fill(); };
+                        for (let i = 0; i <= Math.round(W / GAP); i++) { const cx = i * W / Math.round(W / GAP); hole(cx, 0); hole(cx, H); }
+                        for (let i = 0; i <= Math.round(H / GAP); i++) { const cy = i * H / Math.round(H / GAP); hole(0, cy); hole(W, cy); }
+                        x.globalCompositeOperation = 'source-over';
+                    }
+                    $('sFile').addEventListener('change', e => {
+                        const f = e.target.files[0]; if (!f) return;
+                        const i = new Image();
+                        i.onload = () => { img = i; draw(); $('sDl').disabled = false; };
+                        i.src = URL.createObjectURL(f);
+                    });
+                    ['sCap', 'sCol'].forEach(id => $(id).addEventListener('input', draw));
+                    $('sDl').addEventListener('click', () => c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'photo-stamp.png'; a.click(); }));
+                    draw();
+                })();
+                </script>
+                <p class="tool-note">Your photo is processed in your browser and never uploaded.</p>
+
+                <h2 id="ideas">What to do with your stamps</h2>
+                <ul><li>Add them to a <a href="digital-scrapbook-ideas.html">digital scrapbook</a> or a junk journal page.</li><li>Print a sheet as stickers for gifts and letters.</li><li>Make a "stamp of the month" for your <a href="how-to-remember-your-year-in-photos.html">year in photos</a>.</li></ul>
+
+                <h2 id="app">Want a whole stamp book?</h2>
+                <p><a href="../../Punchie.html">Punchie</a> does this straight from your camera, with a satisfying ka-chunk. Every photo becomes a stamp in your stamp book, and you can build scrapbook pages and reels from them, all private on your iPhone. See <a href="turn-photos-into-stamps-iphone.html">how photo stamps work</a>.</p>
+
+                <h2 id="faq">Frequently asked questions</h2>
+                <div class="faq">
+                    <details>
+                        <summary>How do I turn a photo into a stamp?</summary>
+                        <p>Upload it to the stamp maker above, add an optional caption and download the PNG with a perforated stamp edge.</p>
+                    </details>
+                    <details>
+                        <summary>Is my photo uploaded anywhere?</summary>
+                        <p>No. The stamp is created in your browser, on your device.</p>
+                    </details>
+                    <details>
+                        <summary>Can I make photo stamps on iPhone?</summary>
+                        <p>Yes. This tool works in Safari, and the Punchie app turns photos into stamps straight from the camera.</p>
+                    </details>
+                </div>
+            </article>
+            <aside class="toc" aria-label="On this page">
+                <p class="toc-title">On this page</p>
+                <ol>
+                    <li><a href="#calc">Stamp maker</a></li>
+                    <li><a href="#ideas">What to do with stamps</a></li>
+                    <li><a href="#app">A whole stamp book</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ol>
+                <a class="toc-app" href="../../Punchie.html">
+                    <img src="../../public/Punchie/icon.png" alt="" />
+                    <span><strong>Punchie</strong>Punch moments into stamps</span>
+                </a>
+            </aside>
+        </div>
+    </div>
+
+    <section class="blog-cta">
+        <div class="wrapper">
+            <div class="app-card">
+                <img src="../../public/Punchie/icon.png" alt="Punchie app icon" />
+                <div class="app-card-body">
+                    <strong>Punchie – Stamps Camera</strong>
+                    <p>Punch any moment into a tiny stamp with a satisfying ka-chunk. Build a stamp book, a photo diary, scrapbook pages and reels, all private on your iPhone.</p>
+                    <div class="app-card-actions">
+                        <a class="btn btn--light" href="https://apps.apple.com/app/punchie-stamps-camera/id6832669118" target="_blank" rel="noopener">Download on the App Store</a>
+                        <a class="btn btn--ghost" href="../../Punchie.html">About the app</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="more">
+        <div class="wrapper">
+            <h2>More from the Punchie blog</h2>
+            <div class="post-grid">
+            <a class="post-card" href="turn-photos-into-stamps-iphone.html">
+                <div class="post-card-cover cover--punchie" aria-hidden="true">📮</div>
+                <div class="post-card-body">
+                    <span class="post-card-tag">How-to · 6 min</span>
+                    <h3>How to turn your photos into postage stamps on iPhone</h3>
+                    <p>Turn any photo into a stamp with perforated edges, plus 10 ideas for what to stamp first.</p>
+                    <span class="post-card-go">Read →</span>
+                </div>
+            </a>
+            <a class="post-card" href="digital-scrapbook-ideas.html">
+                <div class="post-card-cover cover--punchie" aria-hidden="true">✂️</div>
+                <div class="post-card-body">
+                    <span class="post-card-tag">Scrapbooking · 7 min</span>
+                    <h3>15 digital scrapbook ideas to keep your memories on iPhone</h3>
+                    <p>Trip pages, monthly recaps, pet pages and more, plus the layout tricks that make them look great.</p>
+                    <span class="post-card-go">Read →</span>
+                </div>
+            </a>
+            </div>
+            <p style="margin-top:28px"><a class="back-link" href="index.html">← All Punchie guides</a></p>
+        </div>
+    </section>
+    <footer class="site-footer">
+        <div class="wrapper">
+            <div class="footer-links">
+                <a href="index.html">Blog</a>
+                <a href="../../Punchie.html">Punchie</a>
+                <a href="../../policy.html">Privacy Policy</a>
+                <a href="../../support.html">Support</a>
+                <a href="../../index.html">Portfolio</a>
+            </div>
+            <p class="footer-copy">&copy; 2026 Manuel Couto · Punchie</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

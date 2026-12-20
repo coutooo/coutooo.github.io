@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Screen Time Calculator: How Many Years Will You Spend on Your Phone?</title>
+    <meta name="description" content="Free screen time calculator: enter your daily phone use and age to see how many days a year and years of your life go to your phone, and how much you&#x27;d get back." />
+    <link rel="canonical" href="https://coutooo.github.io/soulcare/blog/screen-time-calculator.html" />
+    <meta name="apple-itunes-app" content="app-id=6802470904" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="How many years of your life will you spend on your phone?" />
+    <meta property="og:description" content="Free screen time calculator: enter your daily phone use and age to see how many days a year and years of your life go to your phone, and how much you&#x27;d get back." />
+    <meta property="og:url" content="https://coutooo.github.io/soulcare/blog/screen-time-calculator.html" />
+    <meta property="og:image" content="https://coutooo.github.io/public/SoulCare/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../../public/SoulCare/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../../app-blog.css" />
+    <style>
+        :root {
+            --bg: #f5f6ff;
+            --accent: #4f5bd5;
+            --accent-soft: #e3e7ff;
+        }
+    </style>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Screen time calculator",
+    "description": "Free screen time calculator: enter your daily phone use and age to see how many days a year and years of your life go to your phone, and how much you'd get back.",
+    "url": "https://coutooo.github.io/soulcare/blog/screen-time-calculator.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Manuel Couto",
+        "url": "https://coutooo.github.io/"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "How many years will I spend on my phone?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Multiply your daily hours by the years you have left and divide by 24. At 4 hours a day from age 28 to 80, that's about 8.7 years."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I check my screen time on iPhone?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Go to Settings → Screen Time → See All App & Website Activity and look at the weekly daily average."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How much time do I get back by cutting one hour a day?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "About 15 days a year."
+            }
+        }
+    ]
+}
+    </script>
+</head>
+
+<body>
+
+    <nav class="nav">
+        <a href="../../SoulCare.html" class="nav-brand">
+            <img src="../../public/SoulCare/icon.png" alt="" class="nav-logo" />
+            Soul Care
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Blog</a>
+            <a href="../../SoulCare.html">The app</a>
+            <a href="https://apps.apple.com/pt/app/soul-care-screen-time-control/id6802470904?l=en-GB" target="_blank" rel="noopener" class="nav-cta">Get the app</a>
+        </div>
+    </nav>
+
+    <header class="post-hero">
+        <div class="wrapper">
+            <p class="crumbs"><a href="index.html">Soul Care Blog</a> / Free tool</p>
+            <span class="post-tag">Free tool</span>
+            <h1 class="post-title">How many years of your life will you spend on your phone?</h1>
+            <p class="post-lead">Enter your daily screen time from Settings → Screen Time and your age. The result is usually a surprise.</p>
+            <div class="post-meta">
+                <span>By <strong>Manuel Couto</strong></span>
+                <span>Updated 20 Dec 2026</span>
+                <span>2 min read</span>
+            </div>
+            <div class="post-cover cover--soul" aria-hidden="true">⌛ 📱 🧮</div>
+        </div>
+    </header>
+
+    <div class="wrapper">
+        <div class="post-layout">
+            <article class="prose">
+                <h2 id="calc">Screen time calculator</h2>
+                <div class="tool">
+                    <div class="tool-grid">
+                        <label>Daily screen time (hours)<input id="pH" type="number" inputmode="decimal" min="0" max="24" step="0.25" value="4.5" /></label>
+                        <label>Your age<input id="pA" type="number" inputmode="numeric" min="5" max="100" value="28" /></label>
+                        <label>Cut back by (hours/day)<input id="pC" type="number" inputmode="decimal" min="0" step="0.25" value="1" /></label>
+                    </div>
+                    <div class="tool-result" id="pOut"></div>
+                </div>
+                <script>
+                (function () {
+                    const $ = id => document.getElementById(id);
+                    const LIFE = 80, AWAKE = 16;
+                    function calc() {
+                        const h = Math.min(24, +$('pH').value || 0), age = +$('pA').value || 0, cut = Math.min(h, +$('pC').value || 0);
+                        if (!h || !age) { $('pOut').innerHTML = ''; return; }
+                        const left = Math.max(0, LIFE - age), perYear = h * 365 / 24, years = h * 365 * left / 24 / 365;
+                        $('pOut').innerHTML = '<span class="label">Years on your phone, from now until ' + LIFE + '</span><span class="big">' + years.toFixed(1) + ' years</span>' +
+                            '<div class="tool-stats"><div><b>' + perYear.toFixed(0) + ' days</b><span>every year</span></div><div><b>' + Math.round(h / AWAKE * 100) + '%</b><span>of your waking hours</span></div>' +
+                            '<div><b>' + (cut * 365 / 24).toFixed(0) + ' days</b><span>back per year by cutting ' + cut + 'h/day</span></div></div>';
+                    }
+                    ['pH', 'pA', 'pC'].forEach(id => $(id).addEventListener('input', calc)); calc();
+                })();
+                </script>
+                <p class="tool-note">Assumes a life expectancy of 80 and 16 waking hours a day. It's a rough estimate meant to put the number in perspective.</p>
+
+                <h2 id="find">Find your real number</h2>
+                <p>On iPhone, open <strong>Settings → Screen Time → See All App &amp; Website Activity</strong> and look at the daily average for the week. Also check <strong>pickups</strong>: often the more telling number. How do you compare? See <a href="average-screen-time.html">average screen time</a>.</p>
+
+                <h2 id="back">Get the time back</h2>
+                <p>Small cuts add up: one hour a day is more than two weeks a year. Start with <a href="how-to-stop-doomscrolling.html">habits that stop doomscrolling</a>, then add friction. <a href="../../SoulCare.html">Soul Care</a> blocks the apps you choose on your schedule, pauses you before every unlock, and gives you a little Soul that glows when you're present.</p>
+
+                <h2 id="faq">Frequently asked questions</h2>
+                <div class="faq">
+                    <details>
+                        <summary>How many years will I spend on my phone?</summary>
+                        <p>Multiply your daily hours by the years you have left and divide by 24. At 4 hours a day from age 28 to 80, that's about 8.7 years.</p>
+                    </details>
+                    <details>
+                        <summary>How do I check my screen time on iPhone?</summary>
+                        <p>Go to Settings → Screen Time → See All App & Website Activity and look at the weekly daily average.</p>
+                    </details>
+                    <details>
+                        <summary>How much time do I get back by cutting one hour a day?</summary>
+                        <p>About 15 days a year.</p>
+                    </details>
+                </div>
+            </article>
+            <aside class="toc" aria-label="On this page">
+                <p class="toc-title">On this page</p>
+                <ol>
+                    <li><a href="#calc">Calculator</a></li>
+                    <li><a href="#find">Find your real number</a></li>
+                    <li><a href="#back">Get the time back</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ol>
+                <a class="toc-app" href="../../SoulCare.html">
+                    <img src="../../public/SoulCare/icon.png" alt="" />
+                    <span><strong>Soul Care</strong>Screen time, with a soul</span>
+                </a>
+            </aside>
+        </div>
+    </div>
+
+    <section class="blog-cta">
+        <div class="wrapper">
+            <div class="app-card">
+                <img src="../../public/SoulCare/icon.png" alt="Soul Care app icon" />
+                <div class="app-card-body">
+                    <strong>Soul Care – Screen Time Control</strong>
+                    <p>Raise a Soul that thrives when you put the phone down. Block apps and websites on your own schedule, run focus sessions and pause before every unlock. All on device.</p>
+                    <div class="app-card-actions">
+                        <a class="btn btn--light" href="https://apps.apple.com/pt/app/soul-care-screen-time-control/id6802470904?l=en-GB" target="_blank" rel="noopener">Download on the App Store</a>
+                        <a class="btn btn--ghost" href="../../SoulCare.html">About the app</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="more">
+        <div class="wrapper">
+            <h2>More from the Soul Care Blog</h2>
+            <div class="post-grid">
+            <a class="post-card" href="average-screen-time.html">
+                <div class="post-card-cover cover--soul" aria-hidden="true">📊</div>
+                <div class="post-card-body">
+                    <span class="post-card-tag">Screen time · 5 min</span>
+                    <h3>What&#x27;s a normal amount of screen time?</h3>
+                    <p>How your daily phone time compares, what counts as too much, and how to cut it.</p>
+                    <span class="post-card-go">Read →</span>
+                </div>
+            </a>
+            <a class="post-card" href="how-to-stop-doomscrolling.html">
+                <div class="post-card-cover cover--soul" aria-hidden="true">🌀</div>
+                <div class="post-card-body">
+                    <span class="post-card-tag">Habits · 7 min</span>
+                    <h3>How to stop doomscrolling: 9 habits that actually work</h3>
+                    <p>Why the scroll loop is so sticky, and nine small changes that break it without deleting every app.</p>
+                    <span class="post-card-go">Read →</span>
+                </div>
+            </a>
+            </div>
+            <p style="margin-top:28px"><a class="back-link" href="index.html">← All Soul Care guides</a></p>
+        </div>
+    </section>
+    <footer class="site-footer">
+        <div class="wrapper">
+            <div class="footer-links">
+                <a href="index.html">Blog</a>
+                <a href="../../SoulCare.html">Soul Care</a>
+                <a href="../../policy.html">Privacy Policy</a>
+                <a href="../../support.html">Support</a>
+                <a href="../../index.html">Portfolio</a>
+            </div>
+            <p class="footer-copy">&copy; 2026 Manuel Couto · Soul Care</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

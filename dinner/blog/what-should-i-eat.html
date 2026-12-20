@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What Should I Eat? Random Food Picker (Today, Tonight or Right Now)</title>
+    <meta name="description" content="Can&#x27;t decide what to eat today? Pick your mood, budget and time, and the free random food picker suggests what to eat right now. One tap, no sign-up." />
+    <link rel="canonical" href="https://coutooo.github.io/dinner/blog/what-should-i-eat.html" />
+    <meta name="apple-itunes-app" content="app-id=6761313943" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="What should I eat? Let the picker decide" />
+    <meta property="og:description" content="Can&#x27;t decide what to eat today? Pick your mood, budget and time, and the free random food picker suggests what to eat right now. One tap, no sign-up." />
+    <meta property="og:url" content="https://coutooo.github.io/dinner/blog/what-should-i-eat.html" />
+    <meta property="og:image" content="https://coutooo.github.io/dinner/img/photo-plates.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../../public/Dinner/red_logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../../app-blog.css" />
+    <link rel="stylesheet" href="dinner-blog.css" />
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "What should I eat? Random picker",
+    "description": "Can't decide what to eat today? Pick your mood, budget and time, and the free random food picker suggests what to eat right now. One tap, no sign-up.",
+    "url": "https://coutooo.github.io/dinner/blog/what-should-i-eat.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Manuel Couto",
+        "url": "https://coutooo.github.io/"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "What should I eat today if I can't decide?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Narrow it down by mood (comfort, light, spicy or new), time and budget, then let a random picker choose. Notice whether you feel relieved or disappointed."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What is a quick, cheap thing to eat right now?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Pasta, fried rice, quesadillas, an omelette with salad, or a falafel wrap are all quick and cheap."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I decide what to eat with my partner?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Each suggests options and the other vetoes, or use an app where you both swipe and match on a place."
+            }
+        }
+    ]
+}
+    </script>
+</head>
+
+<body>
+
+    <nav class="nav">
+        <a href="../../Dinner.html" class="nav-brand">
+            <img src="../../public/Dinner/red_logo.png" alt="" class="nav-logo" />
+            Dinner
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Blog</a>
+            <a href="../../Dinner.html">The app</a>
+            <a href="https://apps.apple.com/pt/app/dinner-swipe-to-eat/id6761313943?l=en-GB" target="_blank" rel="noopener" class="nav-cta">Get the app</a>
+        </div>
+    </nav>
+
+    <header class="post-hero">
+        <div class="wrapper">
+            <p class="crumbs"><a href="index.html">Dinner Blog</a> / Free tool</p>
+            <span class="post-tag">Free tool</span>
+            <h1 class="post-title">What should I eat? Let the picker decide</h1>
+            <p class="post-lead">Tell it your mood and how much time you have, then tap. If the suggestion makes you groan, that's useful too: now you know what you don't want.</p>
+            <div class="post-meta">
+                <span>By <strong>Manuel Couto</strong></span>
+                <span>Updated 20 Dec 2026</span>
+                <span>2 min read</span>
+            </div>
+            <div class="post-cover"><img src="../img/photo-plates.jpg" alt="Several plates of food shared on a table" width="1600" height="1056" /></div>
+        </div>
+    </header>
+
+    <div class="wrapper">
+        <div class="post-layout">
+            <article class="prose">
+                <h2 id="calc">Random food picker</h2>
+                <div class="tool">
+                    <div class="tool-grid">
+                        <label>Mood<select id="fMood"><option value="any">Surprise me</option><option value="comfort">Comfort food</option><option value="light">Light &amp; healthy</option><option value="spicy">Something spicy</option><option value="new">Something new</option></select></label>
+                        <label>Time<select id="fTime"><option value="any">Any</option><option value="quick">Quick (under 20 min)</option></select></label>
+                        <label>Budget<select id="fBudget"><option value="any">Any</option><option value="cheap">Cheap</option></select></label>
+                    </div>
+                    <div class="tool-actions"><button class="tool-btn" id="fGo" type="button">What should I eat?</button></div>
+                    <div class="tool-result" id="fOut"></div>
+                </div>
+                <script>
+                (function () {
+                    const $ = id => document.getElementById(id);
+                    // [name, emoji, moods, quick, cheap]
+                    const F = [['Pizza', '🍕', 'comfort', 1, 1], ['Ramen', '🍜', 'comfort spicy', 0, 1], ['Burger &amp; fries', '🍔', 'comfort', 1, 1], ['Tacos', '🌮', 'spicy comfort', 1, 1], ['Sushi', '🍣', 'light', 0, 0],
+                        ['Poke bowl', '🥗', 'light', 1, 0], ['Thai green curry', '🍛', 'spicy', 0, 1], ['Indian butter chicken', '🍛', 'comfort spicy', 0, 1], ['Pho', '🍲', 'light', 0, 1], ['Mac &amp; cheese', '🧀', 'comfort', 1, 1],
+                        ['Greek salad &amp; pitta', '🥙', 'light', 1, 1], ['Korean fried chicken', '🍗', 'spicy new', 0, 0], ['Dumplings', '🥟', 'comfort new', 1, 1], ['Pasta arrabbiata', '🍝', 'spicy comfort', 1, 1], ['Shakshuka', '🍳', 'light new', 1, 1],
+                        ['Burrito bowl', '🌯', 'spicy', 1, 1], ['Grilled fish &amp; veg', '🐟', 'light', 0, 0], ['Bibimbap', '🍚', 'new light', 0, 1], ['Lebanese mezze', '🧆', 'new light', 0, 0], ['Fried rice', '🍚', 'comfort', 1, 1],
+                        ['Ethiopian injera platter', '🫓', 'new spicy', 0, 0], ['Soup &amp; crusty bread', '🥣', 'light comfort', 1, 1], ['Steak &amp; chips', '🥩', 'comfort', 0, 0], ['Vietnamese banh mi', '🥖', 'new', 1, 1], ['Szechuan noodles', '🌶️', 'spicy new', 1, 1],
+                        ['Omelette &amp; salad', '🥚', 'light', 1, 1], ['Mexican quesadillas', '🫔', 'comfort', 1, 1], ['Peruvian ceviche', '🍋', 'new light', 0, 0], ['Jacket potato', '🥔', 'comfort', 0, 1], ['Falafel wrap', '🧆', 'light', 1, 1]];
+                    let last = '';
+                    $('fGo').addEventListener('click', () => {
+                        const m = $('fMood').value, q = $('fTime').value === 'quick', c = $('fBudget').value === 'cheap';
+                        let pool = F.filter(f => (m === 'any' || f[2].includes(m)) && (!q || f[3]) && (!c || f[4]) && f[0] !== last);
+                        if (!pool.length) pool = F;
+                        const f = pool[Math.floor(Math.random() * pool.length)]; last = f[0];
+                        $('fOut').innerHTML = '<span class="label">Tonight you\'re eating</span><span class="big">' + f[1] + ' ' + f[0] + '</span><p class="tool-note">Not feeling it? Tap again. Your gut reaction is the real answer.</p>';
+                        $('fGo').textContent = 'Pick again';
+                    });
+                })();
+                </script>
+
+                <h2 id="trick">The coin-flip trick</h2>
+                <p>The picker works even when you ignore it. If it says "sushi" and you feel a little disappointed, you've just learned you want something else. If you feel relieved, go. For more ideas sorted by mood, see <a href="what-should-i-eat-tonight.html">30 ideas for tonight</a>.</p>
+
+                <h2 id="together">Deciding with someone else?</h2>
+                <p>Choosing alone is easy compared with choosing as a couple or group. Try the <a href="where-should-we-eat.html">5-3-1 rule and other methods</a>, or let everyone swipe real nearby restaurants in <a href="../../Dinner.html">Dinner</a> until you match.</p>
+
+                <h2 id="faq">Frequently asked questions</h2>
+                <div class="faq">
+                    <details>
+                        <summary>What should I eat today if I can't decide?</summary>
+                        <p>Narrow it down by mood (comfort, light, spicy or new), time and budget, then let a random picker choose. Notice whether you feel relieved or disappointed.</p>
+                    </details>
+                    <details>
+                        <summary>What is a quick, cheap thing to eat right now?</summary>
+                        <p>Pasta, fried rice, quesadillas, an omelette with salad, or a falafel wrap are all quick and cheap.</p>
+                    </details>
+                    <details>
+                        <summary>How do I decide what to eat with my partner?</summary>
+                        <p>Each suggests options and the other vetoes, or use an app where you both swipe and match on a place.</p>
+                    </details>
+                </div>
+            </article>
+            <aside class="toc" aria-label="On this page">
+                <p class="toc-title">On this page</p>
+                <ol>
+                    <li><a href="#calc">Food picker</a></li>
+                    <li><a href="#trick">The coin-flip trick</a></li>
+                    <li><a href="#together">Deciding with someone else</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ol>
+                <a class="toc-app" href="../../Dinner.html">
+                    <img src="../../public/Dinner/red_logo.png" alt="" />
+                    <span><strong>Dinner</strong>Swipe together, match, go eat</span>
+                </a>
+            </aside>
+        </div>
+    </div>
+
+    <section class="blog-cta">
+        <div class="wrapper">
+            <div class="app-card">
+                <img src="../../public/Dinner/red_logo.png" alt="Dinner app icon" />
+                <div class="app-card-body">
+                    <strong>Dinner – swipe to decide where to eat</strong>
+                    <p>Swipe through restaurants near you, alone or with friends. When everyone swipes right, dinner is decided.</p>
+                    <div class="app-card-actions">
+                        <a class="btn btn--light" href="https://apps.apple.com/pt/app/dinner-swipe-to-eat/id6761313943?l=en-GB" target="_blank" rel="noopener">Download on the App Store</a>
+                        <a class="btn btn--ghost" href="../../Dinner.html">About the app</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="more">
+        <div class="wrapper">
+            <h2>More from the Dinner Blog</h2>
+            <div class="post-grid">
+            <a class="post-card" href="what-should-i-eat-tonight.html">
+                    <div class="post-card-cover"><img src="../img/photo-duo-2-sm.jpg" alt="" loading="lazy" /></div>
+                    <div class="post-card-body">
+                        <span class="post-card-tag">Food ideas · 6 min</span>
+                        <h3>What should I eat tonight? 30 ideas for when you can't decide</h3>
+                        <p>A 3-question shortcut and 30 dinner ideas sorted by mood.</p>
+                        <span class="post-card-go">Read →</span>
+                    </div>
+                </a>
+            <a class="post-card" href="where-should-we-eat.html">
+                    <div class="post-card-cover"><img src="../img/photo-duo-sm.jpg" alt="" loading="lazy" /></div>
+                    <div class="post-card-body">
+                        <span class="post-card-tag">Food & going out · 6 min</span>
+                        <h3>"Where should we eat?" 7 ways to finally decide</h3>
+                        <p>From the 5-3-1 rule to vetoes and swiping together — simple systems that end the restaurant debate for couples and groups.</p>
+                        <span class="post-card-go">Read →</span>
+                    </div>
+                </a>
+            </div>
+            <p style="margin-top:28px"><a class="back-link" href="index.html">← All Dinner guides</a></p>
+        </div>
+    </section>
+    <footer class="site-footer">
+        <div class="wrapper">
+            <div class="footer-links">
+                <a href="index.html">Blog</a>
+                <a href="../../Dinner.html">Dinner</a>
+                <a href="../../policy.html">Privacy Policy</a>
+                <a href="../../support.html">Support</a>
+                <a href="../../index.html">Portfolio</a>
+            </div>
+            <p class="footer-copy">&copy; 2026 Manuel Couto · Dinner</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

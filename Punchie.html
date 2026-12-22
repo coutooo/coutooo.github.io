@@ -263,7 +263,7 @@
                         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.5c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.29-3.52zM14.2 6.03c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.56-1.23z"/></svg>
                         <span class="download-label">Download on the App Store</span>
                     </a>
-                    <span class="hero__note">Now on the App Store · Free trial · No account</span>
+                    <span class="hero__note">One free stamp a day · No account</span>
                 </div>
             </div>
             <div class="hero__phone">
@@ -340,7 +340,7 @@
 
     <section class="faq wrap" id="faq">
         <h2 class="section-title reveal" style="text-align:center">Questions</h2>
-        <details class="reveal"><summary>Is Punchie free?</summary><p>Punchie is a premium app. You can start with a free trial and cancel any time from your Apple ID settings before it ends — we'll even remind you the day before. There's also a one-time lifetime option.</p></details>
+        <details class="reveal"><summary>Is Punchie free?</summary><p>Yes. You get 3 free stamps on your first day and one free stamp every day after that. The book, diary, scrapbook pages, reels and Passport are free too. Punchie Premium removes the daily limit, as a subscription or a one-time lifetime purchase.</p></details>
         <details class="reveal"><summary>Do my photos get uploaded anywhere?</summary><p>No. Every stamp, page and reel is created and stored on your iPhone. There's no account and no cloud. If you delete a stamp, it's gone.</p></details>
         <details class="reveal"><summary>Can I use photos I already have?</summary><p>Yes — tap Upload in the punch, pinch and drag to frame, and punch it. The camera switches off while you do, so it doesn't drain your battery.</p></details>
         <details class="reveal"><summary>Can I add my own pictures and stickers to scrapbook pages?</summary><p>Yes. Add regular photos, stamps, 100+ stickers in themed packs, washi tapes, words and text — or make a sticker from any photo with Cut-out.</p></details>
@@ -378,7 +378,11 @@
     </footer>
 
     <script>
-                const APP_STORE_URL = "https://apps.apple.com/app/punchie-stamps-camera/id6832669118";
+                // ?ct=<campaign> on this page is passed on, so App Store Connect can count installs per campaign.
+                const CAMPAIGN = (new URLSearchParams(location.search).get('ct') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 30);
+                const APP_STORE_URL = CAMPAIGN
+                    ? `https://apps.apple.com/app/apple-store/id6832669118?pt=127212303&ct=${CAMPAIGN}&mt=8`
+                    : "https://apps.apple.com/app/punchie-stamps-camera/id6832669118";
 
         document.getElementById('year').textContent = new Date().getFullYear();
         document.querySelectorAll('.download-link').forEach(a => {

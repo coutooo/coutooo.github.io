@@ -388,6 +388,20 @@
         document.querySelectorAll('.download-link').forEach(a => {
             if (APP_STORE_URL) { a.href = APP_STORE_URL; a.target = '_blank'; a.rel = 'noopener'; }
         });
+
+        // Visits from ads only: daily totals of visits and App Store taps. No cookies, no ids.
+        if (CAMPAIGN && navigator.sendBeacon) {
+            const sent = {};
+            const tally = e => {
+                if (sent[e]) return;
+                sent[e] = true;
+                try { navigator.sendBeacon(`https://punchie-growth.manuelcouto10.workers.dev/api/page?c=${CAMPAIGN}&e=${e}`); } catch (err) { }
+            };
+            const visit = () => { if (document.visibilityState === 'visible') tally('visit'); };
+            visit();
+            document.addEventListener('visibilitychange', visit);
+            document.querySelectorAll('a[href*="apps.apple.com"]').forEach(a => a.addEventListener('click', () => tally('tap')));
+        }
         if (!APP_STORE_URL) {
             document.querySelectorAll('.download-label').forEach(s => s.textContent = 'Coming soon to the App Store');
         }

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>goulot: Your Wine Collection on a 3D Shelf | iPhone App</title>
+    <meta name="description" content="Photograph a wine bottle and it stands on your own shelf in 3D, with its real label. Keep the story of every bottle worth remembering. Coming soon to iPhone." />
+    <link rel="canonical" href="https://coutooo.github.io/Goulot.html" />
+    <meta name="theme-color" content="#f1f0ec" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="goulot" />
+    <meta property="og:title" content="goulot: your wine collection, on a shelf" />
+    <meta property="og:description" content="Photograph a bottle and it stands on your shelf in 3D, with its real label. Join the waitlist." />
+    <meta property="og:url" content="https://coutooo.github.io/Goulot.html" />
+    <meta property="og:image" content="https://coutooo.github.io/goulot/img/og-goulot.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="public/Goulot/icon.png" />
+    <link rel="apple-touch-icon" href="goulot/img/icon-180.png" />
+    <link rel="preload" as="image" href="goulot/img/turn-front.webp" type="image/webp" />
+    <link rel="stylesheet" href="goulot/goulot.css" />
+    <script src="goulot/goulot.js" defer></script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "goulot",
+    "description": "Photograph a wine bottle and it stands on your own shelf in 3D, with its real label. Keep the story of every bottle worth remembering. Coming soon to iPhone.",
+    "operatingSystem": "iOS 18",
+    "applicationCategory": "LifestyleApplication",
+    "url": "https://coutooo.github.io/Goulot.html",
+    "image": "https://coutooo.github.io/goulot/img/og-goulot.jpg",
+    "author": {
+        "@type": "Person",
+        "name": "Manuel Couto",
+        "url": "https://coutooo.github.io/"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "When is goulot coming out?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Soon. The app is being finished now, and people on the waitlist hear first, with a single email."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Which phones does it work on?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "iPhones with iOS 18 or later. There is no Android version."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is it free?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The shelf is free: photographing bottles, the 3D models, your notes, your cellar's look. Improving a bottle's picture with AI is free for three bottles, and after that it is part of goulot premium."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Does it tell me if a wine is good?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. There are no public scores, prices or adverts. goulot remembers your bottles and what you thought of them."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I use a photo I already have?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Choose one from your library, as long as the whole bottle is in it and the light is decent. The bottle can be long gone."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Who can see my collection?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Only you. There are no accounts, and your photos and notes are kept on your iPhone."
+            }
+        }
+    ]
+}
+    </script>
+</head>
+
+<body>
+    <header class="top">
+        <div class="wrap">
+            <a class="brand" href="Goulot.html"><img src="goulot/img/icon-180.png" alt="" width="34" height="34" />goulot</a>
+            <nav aria-label="Main">
+                <a href="#how">How it works</a>
+                <a href="#cellar">Your cellar</a>
+                <a href="goulot/blog/">Blog</a>
+                <a class="button" href="#waitlist">Join the waitlist</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="first">
+            <div class="wrap">
+                <div class="first__words">
+                    <h1>Your wine collection, on a&nbsp;shelf.</h1>
+                    <p class="lead">Photograph a bottle and goulot stands it on your shelf in 3D, with its real label. Pick it up, turn it, and write down the evening it belongs to.</p>
+                    <form class="join" action="https://goulot-studio.manuelcouto10.workers.dev/waitlist" method="post">
+                    <div class="join__field">
+                        <input type="email" name="email" placeholder="you@example.com" aria-label="Your email" aria-describedby="note-first" autocomplete="email" inputmode="email" enterkeyhint="send" maxlength="254" required />
+                        <button class="button">Join the waitlist</button>
+                    </div>
+                    <label class="join__trap" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label>
+                    <p class="join__note" id="note-first" aria-live="polite">Coming soon to iPhone. One email when it is out, and <a href="goulot/privacy.html#waitlist">nothing else</a>.</p>
+                </form>
+                </div>
+                <div class="first__bottle">
+                    <span class="first__ghost" aria-hidden="true">Reds</span>
+                    <div class="turn" data-sheet="goulot/img/turn.webp" tabindex="0" role="slider" aria-label="Turn the bottle" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" aria-valuetext="The label faces you">
+                        <img src="goulot/img/turn-front.webp" alt="" width="480" height="1962" draggable="false" fetchpriority="high" />
+                        <canvas aria-hidden="true"></canvas>
+                    </div>
+                    <span class="turn__hint" aria-hidden="true">Drag to turn it</span>
+                </div>
+            </div>
+            <div class="pane" aria-hidden="true"></div>
+        </section>
+
+        <section class="band wrap" id="how">
+            <h2>From your table to your shelf.</h2>
+            <div class="steps">
+                <div>
+                    <div class="phone"><img src="goulot/img/screen-photo.webp" alt="goulot's camera with a bottle framed on a wooden table" width="660" height="1434" loading="lazy" /></div>
+                    <h3>One photo is enough</h3>
+                    <p>On a table or in your hand. goulot lifts the bottle out of the photo, gives it its shape and reads the label, all on your iPhone.</p>
+                </div>
+                <div>
+                    <div class="phone"><img src="goulot/img/screen-bottle.webp" alt="A bottle in 3D, half turned, with its name, region and year below" width="660" height="1434" loading="lazy" /></div>
+                    <h3>Pick it up, turn it around</h3>
+                    <p>Every bottle becomes a 3D model you can hold. Photograph the back as well, and the back label is there when you turn it.</p>
+                </div>
+                <div>
+                    <div class="phone"><img src="goulot/img/screen-story.webp" alt="The story of a bottle: photos, the date, the place, who was there and a note" width="660" height="1434" loading="lazy" /></div>
+                    <h3>Remember the night</h3>
+                    <p>Where you were, who was at the table, what it tasted like. Add photos of the evening, and mark the bottle as drunk when its day comes.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cellar" id="cellar" data-style="oak">
+            <div class="wrap cellar__words">
+                <h2>A cellar to your taste.</h2>
+                <p class="lead">Choose the wall, name your own shelves, and put every bottle where you like it.</p>
+            </div>
+            <div class="wrap walls" role="group" aria-label="Wall">
+                <button value="oak" aria-pressed="true">Oak</button>
+                <button value="glass" aria-pressed="false">Glass</button>
+                <button value="stone" aria-pressed="false">Stone cellar</button>
+                <button value="night" aria-pressed="false">Night</button>
+                <button value="tile" aria-pressed="false">Azulejo</button>
+                <button value="lime" aria-pressed="false">Whitewash</button>
+            </div>
+            <div class="shelf" aria-hidden="true">
+                <div class="shelf__light"></div>
+                <span class="shelf__word">Reds</span>
+                <div class="shelf__bottles">
+                <img src="goulot/img/bottles/old-vines.webp" alt="" loading="lazy" decoding="async" height="560" />
+                <img src="goulot/img/bottles/field-blend.webp" alt="" loading="lazy" decoding="async" height="560" />
+                <img src="goulot/img/bottles/reserva.webp" alt="" loading="lazy" decoding="async" height="560" />
+                <img src="goulot/img/bottles/hillside.webp" alt="" loading="lazy" decoding="async" height="560" />
+                <img src="goulot/img/bottles/unfiltered.webp" alt="" loading="lazy" decoding="async" height="560" />
+                <img src="goulot/img/bottles/cellar-red.webp" alt="" loading="lazy" decoding="async" height="560" />
+                <img src="goulot/img/bottles/winter-red.webp" alt="" loading="lazy" decoding="async" height="560" />
+                <img src="goulot/img/bottles/red-seven.webp" alt="" loading="lazy" decoding="async" height="560" />
+                </div>
+                <div class="shelf__board"></div>
+            </div>
+            <div class="shelf" aria-hidden="true">
+                <div class="shelf__light"></div>
+                <span class="shelf__word">Fridays</span>
+                <div class="shelf__bottles">
+                <img src="goulot/img/bottles/coastal.webp" alt="" loading="lazy" decoding="async" height="560" />
+                <img src="goulot/img/bottles/summer-rose.webp" alt="" loading="lazy" decoding="async" height="560" />
+                <img src="goulot/img/bottles/orchard.webp" alt="" loading="lazy" decoding="async" height="560" />
+                <img src="goulot/img/bottles/brut-rose.webp" alt="" loading="lazy" decoding="async" height="560" />
+                <img src="goulot/img/bottles/skin-contact.webp" alt="" loading="lazy" decoding="async" height="560" />
+                <img src="goulot/img/bottles/terrace.webp" alt="" loading="lazy" decoding="async" height="560" />
+                <img src="goulot/img/bottles/garden-rose.webp" alt="" loading="lazy" decoding="async" height="560" />
+                <img src="goulot/img/bottles/blanc.webp" alt="" loading="lazy" decoding="async" height="560" />
+                </div>
+                <div class="shelf__board"></div>
+            </div>
+        </section>
+
+        <section class="band wrap more">
+            <h2>Made for bottles worth keeping.</h2>
+            <dl>
+                <div><dt>On your own table</dt><dd>See a bottle standing in front of you in augmented reality, and take its picture there.</dd></div>
+                <div><dt>A short film</dt><dd>Share a video of the bottle turning, to say what you opened last night.</dd></div>
+                <div><dt>On your Home Screen</dt><dd>Keep a bottle from your shelf in a widget.</dd></div>
+                <div><dt>The photo it came from</dt><dd>The original stays beside the bottle, for you to go back to.</dd></div>
+            </dl>
+        </section>
+
+        <section class="band wrap two">
+            <div>
+                <h2>Yours alone.</h2>
+                <p>No account, no advertising, no tracking. Your photos and notes stay on your iPhone, and a picture only leaves it if you ask for the AI and agree first. <a href="goulot/privacy.html">Read the privacy page</a>.</p>
+            </div>
+            <div>
+                <h2>Free, with one extra.</h2>
+                <p>The shelf is free. "Improve with AI" redraws the glass and the light like a studio photograph and keeps your real label. Three bottles are on us, and after that it is part of goulot premium.</p>
+            </div>
+        </section>
+
+        <section class="wrap">
+            <h2>From the blog</h2>
+            <div class="reads">
+                <a href="goulot/blog/how-to-keep-a-wine-journal.html">
+                    <img src="goulot/img/cover-journal.jpg" alt="" width="1600" height="900" loading="lazy" />
+                    <h3>How to keep a wine journal you will still open next year</h3>
+                </a>
+                <a href="goulot/blog/how-to-remove-wine-labels.html">
+                    <img src="goulot/img/cover-labels.jpg" alt="" width="1600" height="900" loading="lazy" />
+                    <h3>How to remove a wine label without tearing it</h3>
+                </a>
+                <a href="goulot/blog/how-long-does-wine-last-after-opening.html">
+                    <img src="goulot/img/cover-open.jpg" alt="" width="1600" height="900" loading="lazy" />
+                    <h3>How long does wine last after opening?</h3>
+                </a>
+            </div>
+            <p class="plain" style="padding:0"><a href="goulot/blog/">All the guides</a></p>
+        </section>
+
+        <section class="band wrap asked" style="margin-left:max(24px,50vw - 560px)">
+            <h2>Good to know</h2>
+            <details>
+                <summary>When is goulot coming out?</summary>
+                <p>Soon. The app is being finished now, and people on the waitlist hear first, with a single email.</p>
+            </details>
+            <details>
+                <summary>Which phones does it work on?</summary>
+                <p>iPhones with iOS 18 or later. There is no Android version.</p>
+            </details>
+            <details>
+                <summary>Is it free?</summary>
+                <p>The shelf is free: photographing bottles, the 3D models, your notes, your cellar's look. Improving a bottle's picture with AI is free for three bottles, and after that it is part of goulot premium.</p>
+            </details>
+            <details>
+                <summary>Does it tell me if a wine is good?</summary>
+                <p>No. There are no public scores, prices or adverts. goulot remembers your bottles and what you thought of them.</p>
+            </details>
+            <details>
+                <summary>Can I use a photo I already have?</summary>
+                <p>Yes. Choose one from your library, as long as the whole bottle is in it and the light is decent. The bottle can be long gone.</p>
+            </details>
+            <details>
+                <summary>Who can see my collection?</summary>
+                <p>Only you. There are no accounts, and your photos and notes are kept on your iPhone.</p>
+            </details>
+        </section>
+
+        <section class="wrap last" id="waitlist">
+            <h2>Be there when it opens.</h2>
+            <p class="lead">Leave your email and we will tell you the day goulot reaches the App Store.</p>
+            <p class="answer joined" id="joined">You are on the list.<small>We will write once, when goulot is out.</small></p>
+            <p class="answer" id="try-again">That did not go through. Check the address and try once more.</p>
+            <form class="join" action="https://goulot-studio.manuelcouto10.workers.dev/waitlist" method="post">
+                    <div class="join__field">
+                        <input type="email" name="email" placeholder="you@example.com" aria-label="Your email" aria-describedby="note-last" autocomplete="email" inputmode="email" enterkeyhint="send" maxlength="254" required />
+                        <button class="button">Join the waitlist</button>
+                    </div>
+                    <label class="join__trap" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label>
+                    <p class="join__note" id="note-last" aria-live="polite">Coming soon to iPhone. One email when it is out, and <a href="goulot/privacy.html#waitlist">nothing else</a>.</p>
+                </form>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <div class="wrap">
+            <p>For adults of legal drinking age. Please enjoy wine in moderation.</p>
+            <nav aria-label="Footer">
+                <a href="goulot/privacy.html">Privacy</a>
+                <a href="goulot/support.html">Support</a>
+                <a href="goulot/blog/">Blog</a>
+                <a href="mailto:coutocf@gmail.com">Write to us</a>
+                <a href="./">Manuel Couto</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+
+</html>

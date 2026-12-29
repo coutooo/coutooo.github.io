@@ -398,6 +398,18 @@
     .facts li:last-child { border-bottom: 0; padding-bottom: 0; }
     .facts li b { font-family: var(--mono); color: var(--acid); flex: none; font-size: .8rem; padding-top: 3px; }
 
+    /* --- Guides ------------------------------------------- */
+    .guides { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 14px; }
+    .guide { display: flex; gap: 14px; align-items: flex-start; padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); }
+    .guide img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex: none; }
+    .guide a { display: block; text-decoration: none; }
+    .guide__main { color: var(--text); font-weight: 700; line-height: 1.35; }
+    .guide__main span { display: block; font-family: var(--mono); font-size: .7rem; font-weight: 400; color: var(--muted); margin-bottom: 2px; }
+    .guide__tool { color: var(--muted); font-size: .87rem; padding: 6px 0 2px; }
+    .guide a:hover, .guides__more a:hover { color: var(--acid); }
+    .guides__more { margin-top: 20px; font-size: .87rem; }
+    .guides__more a { color: var(--muted); }
+
     /* --- CTA ---------------------------------------------- */
     .cta { text-align: center; padding: 110px 0 96px; }
     .cta h2 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 900; letter-spacing: -.045em; line-height: 1.02; margin-bottom: 18px; }
@@ -456,6 +468,7 @@
       <a href="#top" class="brand"><span class="brand__dot"></span> manuel-couto</a>
       <div class="nav__links">
         <a href="#work">Work</a>
+        <a href="#guides">Guides</a>
         <a href="#about">About</a>
         <a href="public/CV Manuel Couto.pdf" download class="nav__cv">CV &#8595;</a>
       </div>
@@ -826,6 +839,87 @@
         </article>
       </div>
       <p class="empty" id="empty">// no projects match that filter</p>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- Guides -->
+  <section class="sec" id="guides">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <div>
+          <span class="sec__tag">// guides.md</span>
+          <h2 class="sec__title">Guides and free tools.</h2>
+        </div>
+        <p class="sec__note">Answers to the questions people ask about what my apps do. No sign-up needed.</p>
+      </div>
+      <ul class="guides reveal">
+        <li class="guide">
+          <img src="public/Lensesbuddy/AppLogo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <div>
+            <a class="guide__main" href="lensesbuddy/blog/"><span>LensesBuddy</span>Contact lens guides</a>
+            <a class="guide__tool" href="lensesbuddy/blog/contact-lens-replacement-calculator.html">Free tool: Lens replacement calculator&nbsp;&#8594;</a>
+          </div>
+        </li>
+        <li class="guide">
+          <img src="public/Dinner/red_logo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <div>
+            <a class="guide__main" href="dinner/blog/"><span>Dinner</span>Deciding where to eat</a>
+            <a class="guide__tool" href="dinner/blog/what-should-i-eat.html">Free tool: What should I eat? picker&nbsp;&#8594;</a>
+          </div>
+        </li>
+        <li class="guide">
+          <img src="public/Tanify/logo_og.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <div>
+            <a class="guide__main" href="tanify/blog/"><span>Tanify</span>UV, tanning and sun care</a>
+            <a class="guide__tool" href="tanify/blog/uv-index-today.html">Free tool: UV index today&nbsp;&#8594;</a>
+          </div>
+        </li>
+        <li class="guide">
+          <img src="public/SoulCare/icon.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <div>
+            <a class="guide__main" href="soulcare/blog/"><span>Soul Care</span>Screen time and focus</a>
+            <a class="guide__tool" href="soulcare/blog/screen-time-calculator.html">Free tool: Screen time calculator&nbsp;&#8594;</a>
+          </div>
+        </li>
+        <li class="guide">
+          <img src="public/StichIt/logo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <div>
+            <a class="guide__main" href="stitchit/blog/"><span>StitchIt</span>Cross stitch guides</a>
+            <a class="guide__tool" href="stitchit/blog/cross-stitch-size-calculator.html">Free tool: Cross stitch size calculator&nbsp;&#8594;</a>
+          </div>
+        </li>
+        <li class="guide">
+          <img src="public/SwipeClean/icon.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <div>
+            <a class="guide__main" href="swipeclean/blog/"><span>SwipeClean</span>iPhone photos and storage</a>
+            <a class="guide__tool" href="swipeclean/blog/iphone-storage-calculator.html">Free tool: iPhone storage calculator&nbsp;&#8594;</a>
+          </div>
+        </li>
+        <li class="guide">
+          <img src="public/Inkover/icon.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <div>
+            <a class="guide__main" href="inkover/blog/"><span>Inkover</span>Tattoo cover-ups</a>
+            <a class="guide__tool" href="inkover/blog/can-my-tattoo-be-covered-quiz.html">Free tool: Cover-up checker&nbsp;&#8594;</a>
+          </div>
+        </li>
+        <li class="guide">
+          <img src="public/Punchie/icon.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <div>
+            <a class="guide__main" href="punchie/blog/"><span>Punchie</span>Photo journals and scrapbooks</a>
+            <a class="guide__tool" href="punchie/blog/photo-to-stamp-maker.html">Free tool: Photo to stamp maker&nbsp;&#8594;</a>
+          </div>
+        </li>
+        <li class="guide">
+          <img src="public/bdaywidget.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <div>
+            <a class="guide__main" href="bdaywidget/blog/"><span>B-day Widget</span>Birthdays and reminders</a>
+            <a class="guide__tool" href="bdaywidget/blog/birthday-countdown.html">Free tool: Birthday countdown&nbsp;&#8594;</a>
+          </div>
+        </li>
+      </ul>
+      <p class="guides__more"><a href="de/lensesbuddy/blog/" hreflang="de" lang="de">Kontaktlinsen-Ratgeber auf Deutsch &#8594;</a></p>
     </div>
   </section>
 

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>A Solução Desentupimentos, Sacavém (proposta de site)</title>
+<meta name="description" content="Desentupimentos e canalização em Sacavém, 24 horas por dia.">
+<meta name="theme-color" content="#ffd400">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+:root{--display:Archivo,sans-serif;--body:Archivo,sans-serif;--bg:#fff;--ink:#15181c;--btn:#15181c;--btn-ink:#fff;--on:#15181c;--on-ink:#ffd400;--r:.35rem;--focus:#0a62d0;--bar:#ffd400}
+h1,h2{font-stretch:118%;font-weight:850;letter-spacing:-.025em}
+.hero{background:#ffd400;overflow:hidden;position:relative}
+.hero .wrap{display:grid;gap:2rem;padding-block:1.25rem 0}
+.brand{font-weight:800;font-stretch:110%;font-size:1.1rem}
+h1{font-size:clamp(2.7rem,7.2vw,5.4rem)}
+.hero p{font-size:1.2rem;margin-block:1.25rem 1.75rem;max-width:32ch}
+.tel{display:inline-block;font-stretch:112%;font-weight:850;font-size:clamp(2.1rem,5vw,3.4rem);letter-spacing:-.02em;line-height:1.1;text-decoration-thickness:.08em;text-underline-offset:.14em;white-space:nowrap}
+.hero .actions{margin-top:1.5rem}
+.pipe{width:100%;max-height:17rem}
+.water{stroke-dasharray:1200;animation:flow 2.6s 1s cubic-bezier(.5,0,.3,1) both}
+.clog{transform-box:fill-box;transform-origin:center;animation:clear .5s 1.7s both}
+@keyframes flow{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
+@keyframes clear{to{transform:scale(0)}}
+.what{padding-block:clamp(3.5rem,8vw,6.5rem)}
+.what .wrap,.serv .wrap{display:grid;gap:2.5rem}
+h2{font-size:clamp(1.9rem,4.4vw,3.1rem)}
+.what h2+p{margin-top:1rem}
+.serv{background:#15181c;color:#fff;padding-block:clamp(3.5rem,8vw,6.5rem)}
+.serv li{display:grid;gap:.15rem;padding-block:1.1rem;border-top:1px solid #454b53}
+.serv li b{font-size:1.35rem;font-stretch:110%;font-weight:750}
+.serv li span{color:#c5cbd3}
+.serv p{margin-top:1rem;color:#c5cbd3}
+.pay{padding-block:clamp(3rem,7vw,5rem)}
+.pay dl{display:grid;gap:1.75rem}
+.pay dt{font-weight:800;font-stretch:110%;font-size:1.35rem}
+footer{background:#ffd400;padding-block:3rem}
+footer .wrap{display:grid;gap:1rem}
+footer .tel+.tel{font-size:1.5rem;font-weight:700}
+@media (min-width:48rem){
+ .hero .wrap{grid-template-columns:1.25fr 1fr;min-height:34rem}
+ .hero .copy{padding-block:2.5rem 4rem}
+ .brand,.hero .copy{grid-column:1}.hero .wrap{grid-template-rows:auto 1fr}
+ .pipe{height:100%;max-height:none;grid-column:2;grid-row:1/3;margin-top:-1.25rem;height:calc(100% + 1.25rem)}
+ .what .wrap,.serv .wrap{grid-template-columns:1fr 1.35fr;gap:4rem}
+ .pay dl{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<p class="notice">Proposta de site feita por <a href="https://coutooo.github.io/">Manuel Couto</a>. Não é o site oficial da empresa.</p>
+<header class="hero"><div class="wrap">
+ <div class="brand">A Solução Desentupimentos</div>
+ <div class="copy">
+  <h1>Entupiu? Nós temos a solução.</h1>
+  <p>Desentupimentos e canalização em Sacavém, a qualquer hora do dia ou da noite.</p>
+  <a class="tel" href="tel:+351961745872">961 745 872</a>
+  <div class="actions"><a class="btn" href="#pedido">Pedir ajuda por WhatsApp</a></div>
+ </div>
+ <svg class="pipe" viewBox="0 0 420 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true" fill="none">
+  <g stroke-linejoin="round">
+   <path id="p" d="M330 -20V150a50 50 0 0 1-50 50H150a50 50 0 0 0-50 50v80a50 50 0 0 0 50 50h70a50 50 0 0 1 50 50v110" stroke="#15181c" stroke-width="92"/>
+   <path d="M330 -20V150a50 50 0 0 1-50 50H150a50 50 0 0 0-50 50v80a50 50 0 0 0 50 50h70a50 50 0 0 1 50 50v110" stroke="#fff" stroke-width="68"/>
+   <path class="water" d="M330 -20V150a50 50 0 0 1-50 50H150a50 50 0 0 0-50 50v80a50 50 0 0 0 50 50h70a50 50 0 0 1 50 50v110" stroke="#0a62d0" stroke-width="68"/>
+  </g>
+  <g fill="#15181c"><rect x="272" y="70" width="116" height="26" rx="5"/><rect x="200" y="142" width="26" height="116" rx="5"/><rect x="42" y="276" width="116" height="26" rx="5"/><rect x="212" y="446" width="116" height="26" rx="5"/></g>
+  <g class="clog" fill="#7d8a5a"><circle cx="112" cy="222" r="26"/><circle cx="92" cy="246" r="24"/><circle cx="132" cy="206" r="20"/></g>
+ </svg>
+</div></header>
+<main>
+<section class="what" id="pedido"><div class="wrap">
+ <div><h2>O que é que entupiu?</h2><p>Escolha, diga onde está e a mensagem segue já escrita para o nosso WhatsApp.</p></div>
+ <form class="ask" data-wa="351961745872" data-template="Olá! Preciso de ajuda: {o}.[ Estou em {zona}.] Quando podem vir?">
+  <fieldset><legend>Problema</legend><div class="chips">
+   <label><input type="radio" name="o" value="sanita entupida" checked><span>Sanita</span></label>
+   <label><input type="radio" name="o" value="lava-loiça entupido"><span>Lava-loiça</span></label>
+   <label><input type="radio" name="o" value="duche ou banheira entupida"><span>Duche ou banheira</span></label>
+   <label><input type="radio" name="o" value="esgoto do prédio entupido"><span>Esgoto do prédio</span></label>
+   <label><input type="radio" name="o" value="algeroz entupido"><span>Algeroz</span></label>
+   <label><input type="radio" name="o" value="tenho um problema de canalização"><span>Outro problema</span></label>
+  </div></fieldset>
+  <div><label class="lab" for="zona">Onde está?</label><input type="text" id="zona" name="zona" autocomplete="address-level2" placeholder="Localidade ou rua"></div>
+  <div class="bubble" aria-live="polite"><small>A sua mensagem</small><span data-preview></span></div>
+  <div class="actions"><a class="btn" data-send href="https://wa.me/351961745872" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>
+ </form>
+</div></section>
+<section class="serv"><div class="wrap">
+ <div><h2>Já que lá vamos, tratamos do resto</h2><p>Mais de 20 anos de experiência, com tudo num só contacto.</p></div>
+ <ul>
+  <li><b>Desentupimentos</b><span>Sanitas, lava-loiças, banheiras e esgotos</span></li>
+  <li><b>Canalização</b><span>Reparações e instalações</span></li>
+  <li><b>Chaminés e algerozes</b><span>Limpeza</span></li>
+  <li><b>Eletricista</b><span>Pequenas e grandes reparações</span></li>
+  <li><b>Remodelação e pinturas</b><span>Para deixar tudo como novo</span></li>
+ </ul>
+</div></section>
+<section class="pay"><div class="wrap"><dl>
+ <div><dt>Abertos 24 horas</dt><dd>Todos os dias, incluindo fins de semana.</dd></div>
+ <div><dt>Em Sacavém</dt><dd>Ligue e diga-nos onde está.</dd></div>
+ <div><dt>Pague como preferir</dt><dd>MB WAY, transferência ou dinheiro.</dd></div>
+</dl></div></section>
+</main>
+<footer><div class="wrap">
+ <h2>Ligue agora</h2>
+ <div><a class="tel" href="tel:+351961745872">961 745 872</a><br><a class="tel" style="font-size:1.5rem" href="tel:+351961745873">961 745 873</a></div>
+ <p>Chamadas para a rede móvel nacional.</p>
+</div></footer>
+<nav class="bar" aria-label="Contacto rápido"><a class="btn" href="tel:+351961745872">Ligar</a><a class="btn alt" href="#pedido">WhatsApp</a></nav>
+<script src="../base.js"></script>
+</body></html>

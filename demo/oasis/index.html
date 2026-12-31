@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Oásis, pastelaria em Setúbal (proposta de site)</title>
+<meta name="description" content="Pastelaria na Avenida do Alentejo, em Setúbal. Aberta todos os dias das 7h às 22h30.">
+<meta name="theme-color" content="#ffcf56">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+:root{--display:Caprasimo,serif;--body:Figtree,sans-serif;--bg:#fff;--ink:#3a1c12;--btn:#c3381a;--btn-ink:#fff;--r:3rem;--focus:#0a6f73;--alt:#3a1c12;--sky:#ffcf56;--sun:#fff3c4}
+h1,h2,h3{font-weight:400}
+.hero{background:var(--sky);color:var(--hero,#3a1c12);position:relative;overflow:hidden;display:grid;min-height:min(46rem,calc(100svh - 2.2rem));align-content:space-between;--alt:currentColor}
+.hero .wrap{padding-top:clamp(2rem,6vw,4rem);text-align:center;position:relative;z-index:1;display:grid;justify-items:center;gap:1.1rem}
+h1{font-size:clamp(5rem,21vw,13rem);line-height:.8}
+.hero p{font-size:1.25rem;font-weight:600}
+.status{display:inline-block;padding:.35rem 1.1rem;border-radius:2rem;background:#fff;color:#3a1c12;font-size:1rem!important}
+.hero .actions{justify-content:center}
+.scene{width:100%;height:clamp(13rem,36vw,22rem);margin-top:1rem}
+section{padding-block:clamp(3.5rem,8vw,6.5rem)}
+h2{font-size:clamp(2.1rem,5.4vw,3.8rem)}
+.day ol{margin-top:2.5rem;display:grid;gap:.75rem}
+.day li{padding:1.5rem;border-radius:1.5rem;background:var(--c);color:var(--t,#3a1c12);display:grid;gap:.4rem;align-content:start;position:relative}
+.day time{font-weight:800}
+.day h3{font-size:1.75rem}
+.day li.now::after{content:"Agora";position:absolute;top:1.35rem;right:1.35rem;background:#fff;color:#3a1c12;border-radius:2rem;padding:.1rem .8rem;font-weight:800;font-size:.9rem}
+.star{background:#0a6f73;color:#fff}
+.star .wrap{display:grid;gap:1.5rem}
+.star p{font-size:1.25rem}
+.star h2{font-size:clamp(3rem,10vw,7rem)}
+.find .wrap{display:grid;gap:2rem}
+.find dl{display:grid;gap:1.25rem;font-size:1.15rem}
+.find dt{font-weight:800}
+.find .actions{margin-top:1.75rem}
+@media (min-width:48rem){.day ol{grid-template-columns:repeat(4,1fr)}.day li{min-height:15rem}.star .wrap{grid-template-columns:1.3fr 1fr;align-items:end}.find .wrap{grid-template-columns:1fr 1.3fr;gap:4rem}}
+</style>
+</head>
+<body>
+<p class="notice">Proposta de site feita por <a href="https://coutooo.github.io/">Manuel Couto</a>. Não é o site oficial da pastelaria.</p>
+<header class="hero">
+ <div class="wrap">
+  <p>Pastelaria em Setúbal</p>
+  <h1>Oásis</h1>
+  <p>Do primeiro café à última bifana, todos os dias.</p>
+  <p class="status" data-hours="7:00-22:30|7:00-22:30|7:00-22:30|7:00-22:30|7:00-22:30|7:00-22:30|7:00-22:30">Aberto das 7:00 às 22:30</p>
+  <div class="actions"><a class="btn" href="tel:+351265427156">Ligar 265 427 156</a><a class="btn alt" href="https://www.google.com/maps/dir/?api=1&destination=Av.+do+Alentejo+48+A+Set%C3%BAbal" target="_blank" rel="noopener">Como chegar</a></div>
+ </div>
+ <svg class="scene" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <circle id="sun" cx="720" cy="190" r="92" fill="var(--sun)"/>
+  <path d="M0 290Q300 170 640 270T1440 210V400H0Z" fill="#ef8f3a"/>
+  <g id="palm"><path d="M520 350C530 270 520 200 552 130" stroke="#5a2c18" stroke-width="18" fill="none" stroke-linecap="round"/><g fill="#0a6f73"><path d="M552 130C500 80 440 86 408 128C460 112 510 116 552 130Z"/><path d="M552 130C520 60 470 30 430 44C486 62 524 92 552 130Z"/><path d="M552 130C560 60 606 26 652 38C606 60 574 92 552 130Z"/><path d="M552 130C604 86 664 94 690 140C644 116 598 118 552 130Z"/><path d="M552 130C508 142 476 178 478 220C500 180 524 154 552 130Z"/><path d="M552 130C594 146 624 180 620 222C600 180 578 154 552 130Z"/></g></g>
+  <use href="#palm" transform="translate(1330 78) scale(-.8 .8)"/>
+  <path d="M0 340Q380 250 780 330T1440 300V400H0Z" fill="#d9601f"/>
+  <!-- cup and custard tart at the water's edge -->
+  <ellipse cx="722" cy="372" rx="250" ry="24" fill="#0a6f73"/>
+  <g><path d="M622 286H722V322a50 40 0 0 1-100 0Z" fill="#fff"/><path d="M722 296h12a18 18 0 0 1 0 36h-14" stroke="#fff" stroke-width="10" fill="none"/><ellipse cx="672" cy="286" rx="50" ry="10" fill="#4a2413"/><ellipse cx="672" cy="366" rx="72" ry="9" fill="#fff"/></g>
+  <g><path d="M768 314H872L858 362H782Z" fill="#c98a3a"/><path d="M784 314l8 48M804 314l4 48M836 314l-4 48M856 314l-8 48" stroke="#a8692a" stroke-width="4"/><ellipse cx="820" cy="314" rx="54" ry="16" fill="#e0a548"/><ellipse cx="820" cy="313" rx="43" ry="11" fill="#ffd75e"/><g fill="#6b3410"><ellipse cx="806" cy="311" rx="9" ry="4"/><ellipse cx="832" cy="316" rx="11" ry="4"/><circle cx="844" cy="309" r="3"/></g></g>
+ </svg>
+</header>
+<main>
+<section class="day"><div class="wrap">
+ <h2>Há sempre uma boa hora</h2>
+ <ol>
+  <li data-from="420" data-to="690" style="--c:#ffcf56"><time>A partir das 7h</time><h3>Pequeno-almoço</h3><p>Café, pão e bolos para começar o dia.</p></li>
+  <li data-from="690" data-to="900" style="--c:#f7a93f"><time>À hora de almoço</time><h3>Almoço</h3><p>Pratos e petiscos sem perder a tarde.</p></li>
+  <li data-from="900" data-to="1110" style="--c:#c3381a;--t:#fff"><time>A meio da tarde</time><h3>Lanche</h3><p>Um doce ou um salgado, na mesa ou para levar.</p></li>
+  <li data-from="1110" data-to="1350" style="--c:#4b1a3a;--t:#fff"><time>Até às 22h30</time><h3>Jantar</h3><p>Bifana, prego e uma bebida fresca.</p></li>
+ </ol>
+</div></section>
+<section class="star"><div class="wrap">
+ <h2>E as bifanas?</h2>
+ <p>São o que mais aparece nas nossas críticas do Google, onde temos 4,4 em 5 com 200 opiniões. Venha confirmar.</p>
+</div></section>
+<section class="find"><div class="wrap">
+ <h2>Passe por cá</h2>
+ <div><dl>
+  <div><dt>Morada</dt><dd>Avenida do Alentejo, 48 A, 2910-382 Setúbal</dd></div>
+  <div><dt>Horário</dt><dd>Todos os dias, das 7h às 22h30</dd></div>
+  <div><dt>Telefone</dt><dd><a href="tel:+351265427156">265 427 156</a><br>Chamada para a rede fixa nacional</dd></div>
+ </dl><div class="actions"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Av.+do+Alentejo+48+A+Set%C3%BAbal" target="_blank" rel="noopener">Como chegar</a><a class="btn alt" href="https://www.facebook.com/PastelariaOasis2017/" target="_blank" rel="noopener">Facebook</a></div></div>
+</div></section>
+</main>
+<nav class="bar" aria-label="Contacto rápido"><a class="btn" href="tel:+351265427156">Ligar</a><a class="btn alt" href="https://www.google.com/maps/dir/?api=1&destination=Av.+do+Alentejo+48+A+Set%C3%BAbal" target="_blank" rel="noopener">Como chegar</a></nav>
+<script src="../base.js"></script>
+<script>
+(() => { // The sky follows the time of day in Setúbal.
+  const t = lisbon.now, root = document.documentElement.style;
+  const [sky, sun, y, text] = t < 420 || t >= 1170 ? ['#33184a', '#fff3c4', 130, '#fff'] : t < 600 ? ['#ffd9a8', '#ff9a3d', 220, ''] : t < 1020 ? ['#ffcf56', '#fff3c4', 120, ''] : ['#ff9d5c', '#ffe08a', 230, ''];
+  root.setProperty('--sky', sky); root.setProperty('--sun', sun);
+  if (text) document.querySelector('.hero').style.setProperty('--hero', text);
+  document.getElementById('sun').setAttribute('cy', y);
+  document.querySelectorAll('.day li').forEach(li => li.classList.toggle('now', t >= +li.dataset.from && t < +li.dataset.to));
+})();
+</script>
+</body></html>

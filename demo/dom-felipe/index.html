@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Dom Felipe Barbearia, Porto (proposta de site)</title>
+<meta name="description" content="Barbearia à moda antiga perto da Casa da Música, no Porto. Atendimento por marcação.">
+<meta name="theme-color" content="#0f3a2e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bevan:ital@0;1&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+:root{--display:Bevan,serif;--body:"Instrument Sans",sans-serif;--bg:#f1f5f0;--ink:#0f2b23;--btn:#c22f27;--btn-ink:#fff;--on:#0f3a2e;--on-ink:#fff;--r:0;--focus:#c22f27;--alt:#0f3a2e}
+h1,h2,h3{font-weight:400}
+.hero{background:#0f3a2e;display:grid;grid-template-columns:1.5rem 1fr 1.5rem;min-height:min(46rem,calc(100svh - 2.2rem))}
+.pole{background:repeating-linear-gradient(-45deg,#f1f5f0 0 16px,#c22f27 16px 32px,#f1f5f0 32px 48px,#24509a 48px 64px);background-size:90.51px 90.51px;animation:pole 5s linear infinite}
+@keyframes pole{to{background-position:0 -90.51px}}
+.label{align-self:center;justify-self:center;width:min(100% - 2rem,44rem);margin-block:2rem;background:#f1f5f0;color:#0f3a2e;padding:.6rem;text-align:center;clip-path:polygon(1.4rem 0,calc(100% - 1.4rem) 0,100% 1.4rem,100% calc(100% - 1.4rem),calc(100% - 1.4rem) 100%,1.4rem 100%,0 calc(100% - 1.4rem),0 1.4rem)}
+.label>div{border:2px solid #0f3a2e;padding:clamp(1.75rem,5vw,3.25rem) clamp(1rem,4vw,3rem);clip-path:inherit;display:grid;justify-items:center;gap:1.1rem}
+.label h1{font-size:clamp(2.9rem,10.5vw,6.2rem);line-height:.95}
+.label h1 small{display:block;font-style:italic;font-size:.36em;color:#c22f27;margin-top:.45em}
+.rule{display:flex;align-items:center;gap:1rem;width:100%}
+.rule::before,.rule::after{content:"";flex:1;border-top:2px solid}
+.label p{font-size:1.15rem}
+.label .actions{justify-content:center;margin-top:.5rem}
+section{padding-block:clamp(3.5rem,8vw,6.5rem)}
+h2{font-size:clamp(1.9rem,4.6vw,3.2rem)}
+.menu{display:grid;gap:2.5rem}
+.menu li{display:flex;align-items:baseline;gap:.9rem;padding-block:.75rem;border-bottom:2px solid #0f2b23}
+.menu li b{font:400 clamp(1.5rem,3.4vw,2.2rem)/1.15 var(--display)}
+.menu li span{margin-left:auto;text-align:right;max-width:22ch}
+.book{background:#0f3a2e;color:#f1f5f0;--on:#f1f5f0;--on-ink:#0f3a2e;--chip:#6f9183;--field:#0a2c22;--focus:#fff}
+.book .wrap,.place .wrap{display:grid;gap:2.5rem}
+.book h2+p,.story p+p{margin-top:1rem}
+.story .wrap{display:grid;gap:1.5rem}
+.story p{font-size:1.2rem}
+.score{font:400 clamp(4.5rem,14vw,9rem)/1.25 var(--display);color:#c22f27}
+.place{border-top:2px solid #0f2b23}
+.place dt{font-weight:700}
+.place dl{display:grid;gap:1.1rem}
+.place .actions{margin-top:1.75rem}
+@media (min-width:48rem){
+ .hero{grid-template-columns:3.5rem 1fr 3.5rem}
+ .menu,.book .wrap,.place .wrap{grid-template-columns:1fr 1.4fr;gap:4rem}
+ .story .wrap{grid-template-columns:1.6fr 1fr;gap:4rem;align-items:end}
+}
+</style>
+</head>
+<body>
+<p class="notice">Proposta de site feita por <a href="https://coutooo.github.io/">Manuel Couto</a>. Não é o site oficial da barbearia.</p>
+<header class="hero">
+ <div class="pole" aria-hidden="true"></div>
+ <div class="label"><div>
+  <h1>Dom Felipe<small>Barbearia</small></h1>
+  <div class="rule">Porto</div>
+  <p>Cabelo, barba e bigode à moda antiga, com toalha quente e uma hora só para si.</p>
+  <div class="actions"><a class="btn" href="#marcar">Marcar por WhatsApp</a><a class="btn alt" href="tel:+351913811881">913 811 881</a></div>
+ </div></div>
+ <div class="pole" aria-hidden="true"></div>
+</header>
+<main>
+<section><div class="wrap menu">
+ <h2>O trato completo</h2>
+ <ul>
+  <li><b>Cabelo</b><span>Corte clássico ou atual</span></li>
+  <li><b>Barba</b><span>Navalha e toalha quente</span></li>
+  <li><b>Bigode</b><span>Aparado e desenhado</span></li>
+  <li><b>Massagem</b><span>Para acabar com calma</span></li>
+ </ul>
+</div></section>
+<section class="book" id="marcar"><div class="wrap">
+ <div><h2>Marque a sua cadeira</h2><p>Atendemos um cliente de cada vez, sempre com hora marcada. Diga-nos o que quer e quando lhe dá jeito.</p></div>
+ <form class="ask" data-wa="351913811881" data-template="Olá Felipe! Queria marcar {servico} para {dia}, {altura}.[ O meu nome é {nome}.] Tem vaga?">
+  <fieldset><legend>Serviço</legend><div class="chips">
+   <label><input type="radio" name="servico" value="corte de cabelo"><span>Cabelo</span></label>
+   <label><input type="radio" name="servico" value="barba"><span>Barba</span></label>
+   <label><input type="radio" name="servico" value="cabelo e barba" checked><span>Cabelo e barba</span></label>
+  </div></fieldset>
+  <fieldset><legend>Dia</legend><div class="chips">
+   <label><input type="radio" name="dia" value="esta semana" checked><span>Esta semana</span></label>
+   <label><input type="radio" name="dia" value="a próxima semana"><span>Próxima semana</span></label>
+  </div></fieldset>
+  <fieldset><legend>Altura do dia</legend><div class="chips">
+   <label><input type="radio" name="altura" value="de manhã"><span>Manhã</span></label>
+   <label><input type="radio" name="altura" value="à tarde" checked><span>Tarde</span></label>
+   <label><input type="radio" name="altura" value="ao fim do dia"><span>Fim do dia</span></label>
+  </div></fieldset>
+  <div><label class="lab" for="nome">O seu nome</label><input type="text" id="nome" name="nome" autocomplete="given-name"></div>
+  <div class="bubble" aria-live="polite"><small>A sua mensagem</small><span data-preview></span></div>
+  <div class="actions"><a class="btn" data-send href="https://wa.me/351913811881" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>
+ </form>
+</div></section>
+<section class="story"><div class="wrap">
+ <div><h2 style="margin-bottom:1.5rem">Nasceu no Brasil, vive no Porto</h2>
+ <p>Começou por se chamar Dom Bigode. Hoje é a barbearia de Felipe Cavalcanti, com peças vintage misturadas com contemporâneas e uma história por trás de cada uma.</p>
+ <p>Pergunte por elas enquanto a toalha aquece.</p></div>
+ <div><div class="score">5,0</div><p>em 315 críticas no Google</p></div>
+</div></section>
+<section class="place"><div class="wrap">
+ <h2>Pertinho da Casa da Música</h2>
+ <div><dl>
+  <div><dt>Morada</dt><dd>Rua do Padre Alexandre, 6, 4100-036 Porto</dd></div>
+  <div><dt>Metro</dt><dd>Casa da Música ou Francos</dd></div>
+  <div><dt>No espaço</dt><dd>Sala climatizada e Wi-Fi</dd></div>
+  <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/domfelipebarbearia/" rel="noopener">@domfelipebarbearia</a></dd></div>
+ </dl><div class="actions"><a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=Dom+Felipe+Barbearia+Porto" target="_blank" rel="noopener">Ver no mapa</a></div></div>
+</div></section>
+</main>
+<nav class="bar" aria-label="Contacto rápido"><a class="btn" href="#marcar">Marcar</a><a class="btn alt" href="tel:+351913811881">Ligar</a></nav>
+<script src="../base.js"></script>
+</body></html>

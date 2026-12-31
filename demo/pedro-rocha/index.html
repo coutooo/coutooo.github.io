@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Pedro Rocha, Serviços de Jardinagem, Coimbra (proposta de site)</title>
+<meta name="description" content="Projetos de jardins e manutenção anual de espaços verdes em Coimbra.">
+<meta name="theme-color" content="#d5e8f0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+:root{--display:"Bricolage Grotesque",sans-serif;--body:"Bricolage Grotesque",sans-serif;--bg:#f7faf3;--ink:#17331d;--btn:#1d5a2c;--btn-ink:#fff;--on:#d63f6b;--on-ink:#fff;--r:1.7rem;--focus:#d63f6b;--chip:#7f9c84}
+h1,h2{font-weight:750;letter-spacing:-.03em}
+.hero{background:#d5e8f0;position:relative}
+.hero .wrap{padding-block:1.25rem 0}
+.brand{font-weight:700}
+h1{font-size:clamp(2.7rem,8vw,6rem);line-height:.98;margin-top:clamp(2rem,6vw,4.5rem);max-width:12ch}
+.hero p{font-size:1.2rem;margin-block:1.25rem 1.6rem;max-width:36ch}
+.garden{width:100%;height:clamp(13rem,30vw,24rem);margin-top:1rem}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite alternate}
+.sway.b{animation-delay:-3s}
+@keyframes sway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+section{padding-block:clamp(3.5rem,8vw,6.5rem)}
+h2{font-size:clamp(2rem,4.8vw,3.4rem)}
+.year{background:#1d5a2c;color:#fff;--focus:#fff}
+.year .intro{margin-top:1rem;color:#d7e8d5}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;margin-top:2.25rem}
+.months button{font:600 1rem/1 var(--body);min-height:3rem;border:0;border-radius:.8rem;background:#2f7040;color:#fff;cursor:pointer}
+.months button[aria-pressed=true]{background:#ffd23f;color:#17331d}
+.tasks{margin-top:2rem;display:grid;gap:1rem;min-height:15rem;align-content:start}
+.tasks h3{font-size:clamp(2.4rem,7vw,4.5rem);color:#ffd23f;letter-spacing:-.03em}
+.tasks li{font-size:1.25rem;line-height:1.4;padding-block:.7rem;border-top:1px solid #4d8a5c}
+.offer .wrap,.quote .wrap{display:grid;gap:2.5rem}
+.offer h3{font-size:1.6rem;letter-spacing:-.02em;margin-bottom:.5rem}
+.offer .two{display:grid;gap:2.25rem}
+.quote{background:#fbdde5}
+.quote h2+p{margin-top:1rem}
+footer{padding-block:3rem}
+footer a{font-weight:750;font-size:clamp(1.8rem,5vw,3rem);letter-spacing:-.03em}
+@media (min-width:48rem){
+ .months{grid-template-columns:repeat(12,1fr)}
+ .tasks{grid-template-columns:1fr 1.5fr;gap:3rem}
+ .offer .wrap,.quote .wrap{grid-template-columns:1fr 1.5fr;gap:4rem}
+}
+</style>
+</head>
+<body>
+<p class="notice">Proposta de site feita por <a href="https://coutooo.github.io/">Manuel Couto</a>. Não é o site oficial da empresa.</p>
+<header class="hero"><div class="wrap">
+ <div class="brand">Pedro Rocha, Serviços de Jardinagem</div>
+ <h1>Um jardim bonito o ano inteiro</h1>
+ <p>Projetos e manutenção de jardins em Coimbra, para casas, condomínios e empresas.</p>
+ <div class="actions"><a class="btn" href="#orcamento">Pedir orçamento</a><a class="btn alt" href="tel:+351915174140">915 174 140</a></div>
+</div>
+<svg class="garden" viewBox="0 0 1440 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <circle cx="1130" cy="96" r="56" fill="#ffd23f"/>
+ <path d="M0 250Q260 130 560 230T1100 200T1440 220V380H0Z" fill="#a9cf9b"/>
+ <g class="sway"><rect x="1012" y="170" width="16" height="130" fill="#6d4c33"/><circle cx="1020" cy="140" r="74" fill="#2f7a3e"/><circle cx="968" cy="176" r="46" fill="#3b8c4b"/><circle cx="1072" cy="178" r="50" fill="#3b8c4b"/></g>
+ <g class="sway b"><path d="M392 300C356 220 380 110 400 74C420 110 444 220 408 300Z" fill="#24602f"/><path d="M462 306C432 240 450 150 468 118C486 150 504 240 474 306Z" fill="#2f7a3e"/></g>
+ <path d="M0 312Q340 236 740 296T1440 276V380H0Z" fill="#5fa35f"/>
+ <g><circle cx="700" cy="262" r="62" fill="#24602f"/><circle cx="622" cy="284" r="48" fill="#2f7a3e"/><circle cx="780" cy="286" r="48" fill="#2f7a3e"/>
+ <g fill="#d63f6b"><circle cx="676" cy="236" r="12"/><circle cx="722" cy="222" r="12"/><circle cx="738" cy="266" r="12"/><circle cx="694" cy="280" r="12"/><circle cx="612" cy="262" r="11"/><circle cx="640" cy="296" r="11"/><circle cx="792" cy="262" r="11"/><circle cx="768" cy="300" r="11"/></g></g>
+ <path d="M0 348Q420 296 860 334T1440 318V380H0Z" fill="#1d5a2c"/>
+</svg></header>
+<main>
+<section class="year" id="ano"><div class="wrap">
+ <h2>O que o seu jardim pede este mês</h2>
+ <p class="intro">Com o plano anual, não tem de se lembrar de nada. Escolha um mês e veja o que é preciso fazer.</p>
+ <div class="months" role="group" aria-label="Meses"></div>
+ <div class="tasks" aria-live="polite"><h3>Janeiro</h3><ul><li>Podar árvores de folha caduca</li><li>Podar as roseiras</li><li>Limpar folhas e ramos caídos</li></ul></div>
+</div></section>
+<section class="offer"><div class="wrap">
+ <h2>Do primeiro desenho à poda de todos os anos</h2>
+ <div class="two">
+  <div><h3>Projeto de jardim</h3><p>Tem um terreno por arranjar ou um jardim cansado? Vamos ver o espaço e propomos plantas, relva e percursos que façam sentido para si.</p></div>
+  <div><h3>Manutenção anual</h3><p>Visitas regulares, com o trabalho certo em cada época. O jardim fica sempre cuidado e sabe com o que contar.</p></div>
+ </div>
+</div></section>
+<section class="quote" id="orcamento"><div class="wrap">
+ <div><h2>Peça um orçamento</h2><p>Se puder, junte uma fotografia do jardim na conversa. Ajuda muito.</p></div>
+ <form class="ask" data-wa="351915174140" data-template="Olá Pedro! Gostava de um orçamento para {o}. É para {tipo}[, em {zona}]. Posso enviar fotografias.">
+  <fieldset><legend>O que precisa?</legend><div class="chips">
+   <label><input type="radio" name="o" value="um jardim novo"><span>Jardim novo</span></label>
+   <label><input type="radio" name="o" value="manutenção anual" checked><span>Manutenção anual</span></label>
+   <label><input type="radio" name="o" value="um arranjo pontual"><span>Arranjo pontual</span></label>
+  </div></fieldset>
+  <fieldset><legend>Onde?</legend><div class="chips">
+   <label><input type="radio" name="tipo" value="uma casa" checked><span>Casa</span></label>
+   <label><input type="radio" name="tipo" value="um condomínio"><span>Condomínio</span></label>
+   <label><input type="radio" name="tipo" value="uma empresa"><span>Empresa</span></label>
+  </div></fieldset>
+  <div><label class="lab" for="zona">Localidade</label><input type="text" id="zona" name="zona" autocomplete="address-level2"></div>
+  <div class="bubble" aria-live="polite"><small>A sua mensagem</small><span data-preview></span></div>
+  <div class="actions"><a class="btn" data-send href="https://wa.me/351915174140" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>
+ </form>
+</div></section>
+</main>
+<footer><div class="wrap"><p>Coimbra e arredores</p><a href="tel:+351915174140">915 174 140</a><p style="margin-top:1rem"><a style="font-size:1rem;letter-spacing:0" href="https://www.facebook.com/PedroRochaJardinagem/" rel="noopener">Ver trabalhos no Facebook</a></p></div></footer>
+<nav class="bar" aria-label="Contacto rápido"><a class="btn" href="#orcamento">Orçamento</a><a class="btn alt" href="tel:+351915174140">Ligar</a></nav>
+<script src="../base.js"></script>
+<script>
+(() => {
+  const year = [
+    ['Janeiro', 'Podar árvores de folha caduca', 'Podar as roseiras', 'Limpar folhas e ramos caídos'],
+    ['Fevereiro', 'Acabar as podas de inverno', 'Adubar os canteiros', 'Preparar a terra para plantar'],
+    ['Março', 'Dar o primeiro corte à relva', 'Plantar arbustos', 'Arrancar ervas daninhas'],
+    ['Abril', 'Semear relva nas falhas', 'Plantar flores da época', 'Rever o sistema de rega'],
+    ['Maio', 'Cortar a relva com regularidade', 'Aparar as sebes', 'Começar a regar'],
+    ['Junho', 'Regar de manhã cedo', 'Retirar flores secas', 'Vigiar pragas'],
+    ['Julho', 'Deixar a relva um pouco mais alta', 'Ajustar a rega ao calor', 'Proteger as plantas novas'],
+    ['Agosto', 'Manter a rega em dia', 'Retirar flores e folhas secas', 'Vigiar pragas'],
+    ['Setembro', 'Recuperar a relva do verão', 'Semear as falhas', 'Aparar as sebes'],
+    ['Outubro', 'Plantar árvores e arbustos', 'Recolher folhas', 'Reduzir a rega'],
+    ['Novembro', 'Plantar bolbos de primavera', 'Recolher folhas', 'Proteger do frio as plantas sensíveis'],
+    ['Dezembro', 'Começar as podas de inverno', 'Limpar os canteiros', 'Planear o próximo ano']];
+  const box = document.querySelector('.months'), title = document.querySelector('.tasks h3'), list = document.querySelector('.tasks ul');
+  const show = i => {
+    const [name, ...tasks] = year[i];
+    title.textContent = name;
+    list.replaceChildren(...tasks.map(t => Object.assign(document.createElement('li'), { textContent: t })));
+    [...box.children].forEach((b, n) => b.setAttribute('aria-pressed', n === i));
+  };
+  year.forEach(([name], i) => {
+    const b = Object.assign(document.createElement('button'), { type: 'button', textContent: name.slice(0, 3) });
+    b.setAttribute('aria-label', name);
+    b.onclick = () => show(i);
+    box.append(b);
+  });
+  show(lisbon.month);
+})();
+</script>
+</body></html>

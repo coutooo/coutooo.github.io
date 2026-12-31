@@ -5,7 +5,7 @@
     // --- Turning the bottle: 40 pictures from the app's own 3D model
     const turn = document.querySelector('.turn');
     if (turn) {
-        const FRAMES = 40, W = 240, H = 981, canvas = turn.querySelector('canvas'), pen = canvas.getContext('2d');
+        const FRAMES = 40, W = 220, H = 981, canvas = turn.querySelector('canvas'), pen = canvas.getContext('2d');
         const hint = document.querySelector('.turn__hint'), sheet = new Image();
         let angle = 0, speed = 0, held = null, shown = -1, moving = 0;
         canvas.width = W; canvas.height = H;

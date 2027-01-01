@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Propostas de sites, Manuel Couto</title>
+<meta name="description" content="Propostas de sites para pequenos negócios.">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{color-scheme:light dark;--bg:#fbfbf9;--ink:#1a1c19;--soft:#5c6159;--line:#d9dbd4;--body:system-ui,-apple-system,"Segoe UI",sans-serif;--display:var(--body);--focus:#1b62c4}
+@media (prefers-color-scheme:dark){:root{--bg:#161815;--ink:#eff0ec;--soft:#a5aaa1;--line:#353931;--focus:#8fbcff}}
+main{width:min(100% - 2.5rem,46rem);margin-inline:auto;padding-block:clamp(2rem,8vw,5rem)}
+h1{font-size:clamp(1.75rem,1.4rem + 1.6vw,2.5rem);font-weight:700;letter-spacing:-.02em}
+.find{position:sticky;top:0;z-index:2;background:var(--bg);padding:1.25rem 0 .75rem}
+.find label{display:block;font-weight:600;margin-bottom:.4rem}
+.find input{width:100%;min-height:3.25rem;padding:.5rem 1rem;font:inherit;color:inherit;background:transparent;border:2px solid var(--soft);border-radius:.5rem}
+.find input::placeholder{color:var(--soft);opacity:1}
+#n{color:var(--soft);font-size:.9375rem;min-height:1.6em}
+li{display:flex;align-items:center;gap:1rem;border-bottom:1px solid var(--line);padding-block:1rem}
+li[hidden]{display:none}
+li::before{content:"";flex:none;width:2.5rem;height:2.5rem;border-radius:.375rem;background:var(--k);border:1px solid var(--line)}
+li div{flex:1;min-width:0}
+li a{display:block;font-weight:650;font-size:1.125rem;line-height:1.3;text-underline-offset:.2em;padding-block:.25rem}
+li span{display:block;color:var(--soft);font-size:.9375rem;line-height:1.45}
+li button{flex:none;min-width:7.5rem;min-height:2.75rem;padding:.4rem .9rem;font:inherit;font-size:.9375rem;font-weight:600;color:inherit;background:transparent;border:2px solid var(--line);border-radius:.5rem;cursor:pointer}
+li button:hover{border-color:var(--ink)}
+@media (max-width:30rem){li{flex-wrap:wrap}li button{width:100%}}
+@media (max-width:47.99rem){body{padding-bottom:0}}
+</style>
+</head>
+<body>
+<main>
+<h1>Propostas de sites</h1>
+<div class="find">
+<label for="q">Procurar</label>
+<input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Nome, terra, ramo ou telefone">
+</div>
+<p id="n" role="status"></p>
+<ul id="list">
+<li style="--k:#ffd400" data-k="sacavem lisboa loures canalizador canalizacao esgotos 961745872 961745873"><div><a href="a-solucao/">A Solução Desentupimentos</a><span>Desentupimentos, Sacavém</span></div></li>
+<li style="--k:#0f3a2e" data-k="barbeiro cabelo barba cabeleireiro 913811881"><div><a href="dom-felipe/">Dom Felipe Barbearia</a><span>Barbearia, Porto</span></div></li>
+<li style="--k:#b3123f" data-k="colares sintra cabeleireiro cabelo unhas manicure estetica salao 219282989 927959620"><div><a href="mucifal/">Instituto de Beleza do Mucifal</a><span>Cabelo, unhas e estética, Sintra</span></div></li>
+<li style="--k:#f0a324" data-k="cafe bolos padaria restaurante bifanas 265427156"><div><a href="oasis/">Oásis</a><span>Pastelaria, Setúbal</span></div></li>
+<li style="--k:#3f7d2c" data-k="jardineiro jardim jardins relva 915174140"><div><a href="pedro-rocha/">Pedro Rocha</a><span>Jardinagem, Coimbra</span></div></li>
+<li style="--k:#a8642a" data-k="veterinaria clinica animais cao gato banhos tosquias 912505204"><div><a href="vetevora/">Vetevora</a><span>Centro veterinário, Évora</span></div></li>
+</ul>
+</main>
+<script>
+const q=document.getElementById('q'),n=document.getElementById('n'),items=[...document.querySelectorAll('#list li')];
+const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+for(const li of items){
+  const a=li.querySelector('a');
+  li.text=plain(li.innerText+' '+li.dataset.k);
+  const b=document.createElement('button');
+  b.type='button';b.textContent='Copiar link';b.setAttribute('aria-label','Copiar link de '+a.textContent);
+  b.onclick=async()=>{
+    let ok=true;
+    try{await navigator.clipboard.writeText(a.href)}catch{ok=false}
+    if(ok){b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar link',1600)}
+    else prompt('Copia o link:',a.href);
+  };
+  li.append(b);
+}
+function search(){
+  let v=plain(q.value).trim();
+  // A phone number may be pasted with spaces or the country code.
+  if(/^[+\d\s().-]{3,}$/.test(v))v=v.replace(/\D/g,'').replace(/^(00)?351(?=\d)/,'');
+  const words=v.split(/\s+/);let c=0;
+  for(const li of items){const ok=words.every(w=>li.text.includes(w));li.hidden=!ok;c+=ok}
+  n.textContent=c?(c==1?'1 proposta':c+' propostas'):'Ainda não há proposta para “'+q.value.trim()+'”.';
+}
+q.oninput=search;
+q.onkeydown=e=>{if(e.key=='Enter'&&q.value.trim()){const li=items.find(l=>!l.hidden);if(li)location.href=li.querySelector('a').href}};
+search();
+</script>
+</body>
+</html>

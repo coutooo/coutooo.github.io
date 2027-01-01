@@ -13,17 +13,17 @@
 <style>
 :root{--display:Bevan,serif;--body:"Instrument Sans",sans-serif;--bg:#f1f5f0;--ink:#0f2b23;--btn:#c22f27;--btn-ink:#fff;--on:#0f3a2e;--on-ink:#fff;--r:0;--focus:#c22f27;--alt:#0f3a2e}
 h1,h2,h3{font-weight:400}
-.hero{background:#0f3a2e;display:grid;grid-template-columns:1.5rem 1fr 1.5rem;min-height:min(46rem,calc(100svh - 2.2rem))}
-.pole{background:repeating-linear-gradient(-45deg,#f1f5f0 0 16px,#c22f27 16px 32px,#f1f5f0 32px 48px,#24509a 48px 64px);background-size:90.51px 90.51px;animation:pole 5s linear infinite}
-@keyframes pole{to{background-position:0 -90.51px}}
-.label{align-self:center;justify-self:center;width:min(100% - 2rem,44rem);margin-block:2rem;background:#f1f5f0;color:#0f3a2e;padding:.6rem;text-align:center;clip-path:polygon(1.4rem 0,calc(100% - 1.4rem) 0,100% 1.4rem,100% calc(100% - 1.4rem),calc(100% - 1.4rem) 100%,1.4rem 100%,0 calc(100% - 1.4rem),0 1.4rem)}
-.label>div{border:2px solid #0f3a2e;padding:clamp(1.75rem,5vw,3.25rem) clamp(1rem,4vw,3rem);clip-path:inherit;display:grid;justify-items:center;gap:1.1rem}
-.label h1{font-size:clamp(2.9rem,10.5vw,6.2rem);line-height:.95}
-.label h1 small{display:block;font-style:italic;font-size:.36em;color:#c22f27;margin-top:.45em}
-.rule{display:flex;align-items:center;gap:1rem;width:100%}
-.rule::before,.rule::after{content:"";flex:1;border-top:2px solid}
-.label p{font-size:1.15rem}
-.label .actions{justify-content:center;margin-top:.5rem}
+.hero{background:#0f3a2e;color:#f1f5f0;--alt:#f1f5f0;min-height:min(50rem,calc(100svh - 2.2rem));display:flex;flex-direction:column;border-bottom:1.1rem solid;border-image:repeating-linear-gradient(-55deg,#f1f5f0 0 18px,#c22f27 18px 36px,#f1f5f0 36px 54px,#24509a 54px 72px) 18}
+.stage{position:relative;flex:1;display:grid;place-items:center;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage.on{cursor:none}
+h1{font-size:min(25vw,34svh);line-height:.98;text-align:center;padding:.3em 0 .34em}
+h1 span{display:table;margin-inline:auto}
+#espuma{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.razor{position:absolute;left:0;top:0;opacity:0;pointer-events:none;width:auto;max-width:none;transform-origin:0 0;transition:opacity .25s;filter:drop-shadow(-6px 12px 9px rgb(0 0 0/.35))}
+.under{display:grid;gap:1.5rem;padding-block:0 2rem}
+.under p{font-size:1.25rem;max-width:34ch}
+.again{font:inherit;color:inherit;background:none;border:0;padding:.4rem 0;text-decoration:underline;text-underline-offset:.25em;cursor:pointer;justify-self:start}
+@media (min-width:60rem){h1{font-size:min(13.7vw,44svh)}h1 span{display:inline}.under{grid-template-columns:1fr auto;align-items:end}.again{grid-column:1/-1;order:-1}}
 section{padding-block:clamp(3.5rem,8vw,6.5rem)}
 h2{font-size:clamp(1.9rem,4.6vw,3.2rem)}
 .menu{display:grid;gap:2.5rem}
@@ -41,7 +41,6 @@ h2{font-size:clamp(1.9rem,4.6vw,3.2rem)}
 .place dl{display:grid;gap:1.1rem}
 .place .actions{margin-top:1.75rem}
 @media (min-width:48rem){
- .hero{grid-template-columns:3.5rem 1fr 3.5rem}
  .menu,.book .wrap,.place .wrap{grid-template-columns:1fr 1.4fr;gap:4rem}
  .story .wrap{grid-template-columns:1.6fr 1fr;gap:4rem;align-items:end}
 }
@@ -50,14 +49,16 @@ h2{font-size:clamp(1.9rem,4.6vw,3.2rem)}
 <body>
 <p class="notice">Proposta de site feita por <a href="https://coutooo.github.io/">Manuel Couto</a>. Não é o site oficial da barbearia.</p>
 <header class="hero">
- <div class="pole" aria-hidden="true"></div>
- <div class="label"><div>
-  <h1>Dom Felipe<small>Barbearia</small></h1>
-  <div class="rule">Porto</div>
-  <p>Cabelo, barba e bigode à moda antiga, com toalha quente e uma hora só para si.</p>
-  <div class="actions"><a class="btn" href="#marcar">Marcar por WhatsApp</a><a class="btn alt" href="tel:+351913811881">913 811 881</a></div>
- </div></div>
- <div class="pole" aria-hidden="true"></div>
+ <div class="stage"><h1 aria-label="Dom Felipe Barbearia"><span>Dom</span> <span>Felipe</span></h1><canvas id="espuma" aria-hidden="true"></canvas>
+  <svg class="razor" viewBox="0 0 86 300" aria-hidden="true"><defs>
+   <linearGradient id="st"><stop offset="0" stop-color="#fbfdfd"/><stop offset=".13" stop-color="#8f9a9e"/><stop offset=".3" stop-color="#e9eeef"/><stop offset=".62" stop-color="#aab4b7"/><stop offset=".84" stop-color="#5d676b"/><stop offset="1" stop-color="#d9dfe0"/></linearGradient>
+   <linearGradient id="ho"><stop offset="0" stop-color="#1c0d08"/><stop offset=".25" stop-color="#7c3a1d"/><stop offset=".42" stop-color="#c77a45"/><stop offset=".6" stop-color="#6b2f16"/><stop offset="1" stop-color="#160a06"/></linearGradient></defs>
+   <path d="M44 128C60 150 70 196 64 292q-2 8-12 8t-12-8C42 220 40 170 26 136Z" fill="url(#ho)"/>
+   <path d="M0 4Q0 0 5 0H38q8 0 8 9V118l6 26q2 9-6 10-7 0-9-7l-6-19H4q-4 0-4-5Z" fill="url(#st)"/><path d="M0 4Q0 0 5 0H8V128H4q-4 0-4-5Z" fill="#fff" opacity=".65"/><path d="M36 6v116" stroke="#4c5559" stroke-width="1.4" opacity=".6"/>
+   <circle cx="45" cy="143" r="4.600" fill="#d9b25a"/><circle cx="44" cy="142" r="1.600" fill="#fff3cf"/><circle cx="53" cy="284" r="3.600" fill="#d9b25a"/></svg></div>
+ <div class="wrap under"><button class="again" type="button" data-espuma hidden>Mais espuma</button>
+  <p>Cabelo, barba e bigode à moda antiga, no Porto. Uma hora só para&nbsp;si.</p>
+  <div class="actions"><a class="btn" href="#marcar">Marcar por WhatsApp</a><a class="btn alt" href="tel:+351913811881">913 811 881</a></div></div>
 </header>
 <main>
 <section><div class="wrap menu">
@@ -109,4 +110,6 @@ h2{font-size:clamp(1.9rem,4.6vw,3.2rem)}
 </main>
 <nav class="bar" aria-label="Contacto rápido"><a class="btn" href="#marcar">Marcar</a><a class="btn alt" href="tel:+351913811881">Ligar</a></nav>
 <script src="../base.js"></script>
+<script src="../gl.js"></script>
+<script src="espuma.js"></script>
 </body></html>

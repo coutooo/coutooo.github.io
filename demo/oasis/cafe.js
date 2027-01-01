@@ -60,7 +60,9 @@
     kit.quad(project, vel.next, { v: vel.now, p: pres.now, e: E }); vel.swap();
     kit.quad(advect, disp.next, { v: vel.now, t: disp.now, dt, keep: idle > 2.2 ? Math.exp(-dt * 1.5) : 1, shift: 1 }); disp.swap();
   };
+  let ready = false; // nothing is measured or drawn before the web font arrives
   const frame = dt => {
+    if (!ready) return false;
     const s = cup.clientWidth; if (s !== size) { size = s; canvas.width = canvas.height = Math.min(1700, s * Math.min(devicePixelRatio || 1, 2)); }
     idle += dt; if (spin > .002) spin *= Math.exp(-dt * 1.9); else spin = 0;
     step(dt); kit.quad(show, null, { disp: disp.now, milk, vel: vel.now, spin, px: 2 / canvas.width });
@@ -69,5 +71,5 @@
   const wake = animate(cup, frame);
   const to = p => { const s = cup.clientWidth, f = v => ((v / s * 2 - 1) * 1.02 / R) * .5 + .5; return [f(p[0]), 1 - f(p[1])]; };
   drag(cup, { move(a, b) { queue.push([to(a), to(b)]); idle = 0; wake(); } });
-  document.fonts.load('100px Caprasimo', 'Oásis').then(() => { pour(); cup.classList.add('on'); new ResizeObserver(wake).observe(cup); wake(); });
+  document.fonts.load('100px Caprasimo', 'Oásis').catch(() => 0).then(() => { ready = true; pour(); cup.classList.add('on'); new ResizeObserver(wake).observe(cup); wake(); });
 })();

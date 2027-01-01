@@ -31,7 +31,9 @@
     grass.dirty = true;
   };
   const park = (p, angle) => { mower.style.opacity = 1; mower.style.width = `${unit * 1.25}px`; mower.style.transform = `translate(${p[0]}px,${p[1]}px) translate(-50%,-50%) rotate(${angle}rad)`; parked = 1.6; };
+  let ready = false; // nothing is measured or drawn before the web font arrives
   const frame = dt => {
+    if (!ready) return false;
     const r = stage.getBoundingClientRect(); if (grass.resize(r.width, r.height, 44)) { plant(); if (wave < 1) { const d = grass.field.data; for (let k = 2; k < d.length; k += 4) d[k] = 255; } }
     if (wave < 1) { const w = wave; wave = Math.min(1, wave + dt / 2.2); mow(w, wave + 1e-6); }
     if (!calm) t += dt; season = season.map((v, i) => v + (goal[i] - v) * (calm ? 1 : Math.min(1, dt * 2.2)));
@@ -47,5 +49,5 @@
     park(b, angle); grow.hidden = false; wake();
   } });
   grow.addEventListener('click', () => { plant(); wave = 1; grow.hidden = true; mower.style.opacity = 0; wake(); });
-  document.fonts.load('800 80px "Bricolage Grotesque"').then(() => { stage.classList.add('on'); new ResizeObserver(wake).observe(stage); wake(); });
+  document.fonts.load('800 80px "Bricolage Grotesque"').catch(() => 0).then(() => { ready = true; stage.classList.add('on'); new ResizeObserver(wake).observe(stage); wake(); });
 })();

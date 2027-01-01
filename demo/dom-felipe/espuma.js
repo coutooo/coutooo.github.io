@@ -43,7 +43,9 @@
     const s = stage.getBoundingClientRect();
     return lines.map((l, i) => { const q = l.getBoundingClientRect(); return { x0: q.left - s.left - size * .2, x1: q.right - s.left + size * (i === lines.length - 1 || lines[0].offsetTop !== lines[1].offsetTop ? .75 : .2), y: q.top - s.top + q.height * .5, tall: q.height * .98 }; });
   };
+  let ready = false; // nothing is measured or drawn before the web font arrives
   const frame = dt => {
+    if (!ready) return false;
     layout();
     if (intro) {
       const way = track(), total = way.length, before = intro.t; intro.t = Math.min(1, intro.t + dt / (1.15 * total));
@@ -72,5 +74,5 @@
     lather(); intro = pile = null; const w = track()[0]; place(w.x0, w.y, Math.min(size * .8, 130), false); wake();
     clearTimeout(turn); turn = setTimeout(() => { start(calm ? 1 : 0); wake(); }, 5000);
   });
-  document.fonts.load('80px Bevan').then(() => { stage.classList.add('on'); again.hidden = false; new ResizeObserver(wake).observe(stage); wake(); });
+  document.fonts.load('80px Bevan').catch(() => 0).then(() => { ready = true; stage.classList.add('on'); again.hidden = false; new ResizeObserver(wake).observe(stage); wake(); });
 })();
